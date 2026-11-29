@@ -1,7 +1,9 @@
 import copy
+import hashlib
 import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,18 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import benchmarks as b
 import sync_benchmarks as sync
+from scripts.homepage import render_homepage
 
 class PublishedBenchmarks(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT / 'benchmarks/NuExpansionHunter.json').read_text())
 
     def test_nonbenchmark_content_matches_original_site(self):
-        import hashlib
-        template = b.render((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        template = (ROOT / 'template.html').read_text()
         original_template = (ROOT / 'tests/nonbenchmark-template.sha256').read_text().strip()
-        template = re.sub(r'<div class="benchmark-table-wrap".*?</div>', '', template, flags=re.S)
-        template = re.sub(r'<p class="benchmark-note">.*?</p>', '', template, flags=re.S)
-        template = re.sub(r'(<th scope="row"><a href="#project-[^"]+">.*?</th>\s*<td>.*?</td>\s*<td>).*?(</td>)', r'\1\2', template, flags=re.S)
+        template = re.sub(r'\{\{(?:BENCHMARK_DATA_JSON|HERO_SPEEDUP|HERO_MEMORY_SAVING)\}\}', '', template)
         template = '\n'.join(line for line in template.splitlines() if line.strip())
         self.assertEqual(hashlib.sha256(template.encode()).hexdigest(), original_template)
 
@@ -81,15 +81,41 @@ class PublishedBenchmarks(unittest.TestCase):
 
     def test_only_placeholders_change(self):
         template = (ROOT / 'template.html').read_text()
-        rendered = b.render(template, ROOT / 'benchmarks')
-        pieces = re.split(r'\{\{BENCHMARK_[A-Z]+:[^}]+\}\}', template)
+        rendered = render_homepage(template, ROOT / 'benchmarks')
+        pieces = re.split(r'\{\{(?:BENCHMARK_DATA_JSON|HERO_SPEEDUP|HERO_MEMORY_SAVING)\}\}', template)
         cursor = 0
         for piece in pieces:
             pos = rendered.find(piece, cursor)
             self.assertGreaterEqual(pos, cursor)
             cursor = pos + len(piece)
-        self.assertNotIn('{{BENCHMARK_', rendered)
-        self.assertEqual(rendered, b.render(template, ROOT / 'benchmarks'))
+        self.assertNotIn('{{', rendered)
+        self.assertEqual(rendered, render_homepage(template, ROOT / 'benchmarks'))
+        self.assertIn('https://discord.gg/AEQjM3y5S', rendered)
+
+    def test_homepage_uses_every_published_row(self):
+        rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        payload = re.search(r'const benchmarkData = (\{.*\});', rendered).group(1)
+        panels = json.loads(payload)
+        for project, key in [('NuSTAR', 'nustar'), ('NuExpansionHunter', 'nuexp'),
+                             ('NuTRF', 'nutrf'), ('NuMAFFT', 'numafft')]:
+            source = json.loads((ROOT / 'benchmarks' / (project + '.json')).read_text())
+            self.assertEqual(len(panels[key]['rows']), len(source['rows']))
+            self.assertEqual(panels[key]['evidenceUrl'], source['evidence_url'])
+        self.assertEqual(panels['nuvcftools']['metrics']['speedup'], 'Pending')
+        self.assertNotIn('100% byte-for-byte output equivalence verified', rendered)
+
+    def test_homepage_escapes_published_text(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for project in b.PROJECTS:
+                source = ROOT / 'benchmarks' / (project + '.json')
+                (Path(directory) / source.name).write_bytes(source.read_bytes())
+            source = Path(directory) / 'NuSTAR.json'
+            data = json.loads(source.read_text())
+            data['rows'][0]['dataset'] = '</script><script>alert(1)</script>'
+            source.write_text(json.dumps(data))
+            rendered = render_homepage((ROOT / 'template.html').read_text(), directory)
+            self.assertNotIn('</script><script>alert(1)</script>', rendered)
+            self.assertIn('\\u003c/script\\u003e', rendered)
 
     def test_failed_fetch_does_not_write(self):
         before = {p: p.read_bytes() for p in (ROOT / 'benchmarks').glob('*.json')}

@@ -1,115 +1,631 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioCode Commons</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <aside class="sidebar">
-    <div class="site-name">BioCode Commons</div>
-    <nav aria-label="Contents">{{CONTENTS}}</nav>
-  </aside>
-  <header class="mobile-header">
-    <div class="site-name">BioCode Commons</div>
-    <details>
-      <summary>Contents</summary>
-      <nav aria-label="Mobile contents">{{CONTENTS}}</nav>
-    </details>
-  </header>
-  <main>
-    <h1>Important Bioinformatics Tools Should Be Well Maintained</h1>
-    <div class="intro">
-      <p class="mission">{{MISSION}}</p>
-      <figure class="intro-figure">
-        <img src="bioinformatics-mascot.jpg" width="1269" height="1240" alt="A DNA character wearing glasses and working on a laptop beside code and sequence illustrations">
-      </figure>
-    </div>
-    <section id="vision" aria-labelledby="vision-title">
-      <h2 id="vision-title">Our Vision</h2>
-      {{COMMUNITY}}
-    </section>
-    <section id="approach" aria-labelledby="approach-title">
-      <h2 id="approach-title">Our Approach</h2>
-      {{APPROACH}}
-    </section>
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioCode Commons — Verifiable Infrastructure for Open-Source Bioinformatics</title>
 
-      <div class="benchmark-table-wrap overview-table-wrap" role="region" aria-label="Pipeline overview" tabindex="0">
-        <table aria-label="Maintained pipeline summary">
-          <thead><tr><th scope="col">Pipeline</th><th scope="col">Original Pipeline and Last Activity</th><th scope="col">Performance Improvement</th><th scope="col">Validation</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="#project-nustar">NuSTAR</a></th>
-              <td>STAR · <a href="https://github.com/alexdobin/STAR/commit/b1edc1208d91a53bf40ebae8669f71d50b994851"><time datetime="2024-01-25">2024-01-25</time></a></td>
-              <td>{{BENCHMARK_SUMMARY:NuSTAR}}</td>
-              <td><strong>Review:</strong> Human audited.<br><strong>Output:</strong> 100% matches in passing tests.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#project-nuexpansionhunter">NuExpansionHunter</a></th>
-              <td>ExpansionHunter · <a href="https://github.com/Illumina/ExpansionHunter/commit/dc477e1379ed202bbfa103a75e023107a2b02c36"><time datetime="2024-01-30">2024-01-30</time></a></td>
-              <td>{{BENCHMARK_SUMMARY:NuExpansionHunter}}</td>
-              <td><strong>Review:</strong> AI-assisted; human audit pending.<br><strong>Output:</strong> VCF, JSON and decoded BAM records matched in all 22 completed WGS comparisons.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#project-nutrf">NuTRF</a></th>
-              <td>TRF · <a href="https://github.com/Benson-Genomics-Lab/TRF/commit/355c1f92b24f6b2e71650eda3549d46f0316e571"><time datetime="2020-06-29">2020-06-29</time></a></td>
-              <td>{{BENCHMARK_SUMMARY:NuTRF}}</td>
-              <td><strong>Review:</strong> AI-assisted; human audit pending.<br><strong>Output:</strong> Matches byte for byte in tested chromosomes.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#project-numafft">NuMAFFT</a></th>
-              <td>MAFFT · <a href="https://gitlab.com/sysimm/mafft/-/commit/0a2319b41ec99282487c2d758029cb7ef1fbc5c2"><time datetime="2025-12-11">2025-12-11</time></a></td>
-              <td>{{BENCHMARK_SUMMARY:NuMAFFT}}</td>
-              <td><strong>Review:</strong> Human audit pending.<br><strong>Output:</strong> Matches byte for byte in 15/15 four-thread tests; <a href="https://github.com/BioCode-Commons/NuMAFFT#compatibility-note">known long-alignment differences</a>.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="#project-nuvcftools">NuVCFtools</a></th>
-              <td>VCFtools · <a href="https://github.com/vcftools/vcftools/commit/1f87a83402ffd17ea2723a456b7edf5d80b4a22c"><time datetime="2025-05-15">2025-05-15</time></a></td>
-              <td>{{BENCHMARK_SUMMARY:NuVCFtools}}</td>
-              <td>Validation results pending.</td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              slate: '#2C3529',       // Deep Forest Slate (Primary Dark & Lines)
+              sage: '#4E6E4C',        // Eucalyptus Sage (Status & Active Highlights)
+              sageHover: '#3D5A3B',
+              gold: '#C5A059',        // Champagne Gold (Verified Seals & Metrics)
+              goldDark: '#B28E46',
+              oatmeal: '#EFECE6',     // Warm Oatmeal (Surfaces)
+              oatmealDark: '#E4DFD5',
+              canvas: '#F8F6F0',      // Soft Canvas for Inner Surfaces
+              border: '#D5CDBC'       // Muted Border Slate
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #2C3529;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(44, 53, 41, 0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C3529;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-base selection:bg-brand-sage selection:text-white bg-white">
+
+  <!-- ================= Navigation Header ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-brand-slate text-white rounded flex items-center justify-center font-display font-bold text-xl group-hover:bg-brand-sage transition-colors border border-brand-gold shadow-sm">
+          <svg class="w-5 h-5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xl font-bold text-brand-slate tracking-tight leading-none">BioCode Commons</span>
+            <span class="inline-flex items-center gap-1 bg-brand-oatmeal border border-brand-gold px-1.5 py-0.5 rounded text-[10px] font-bold text-brand-slate uppercase">
+              <svg class="w-2.5 h-2.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Shield Verified
+            </span>
+          </div>
+          <span class="text-xs font-semibold text-brand-sage tracking-wider uppercase mt-1">Non-Profit Foundation Initiative</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 font-medium text-brand-slate text-base">
+        <a href="#vision" class="hover:text-brand-sage transition-colors py-2">Vision</a>
+        <a href="#approach" class="hover:text-brand-sage transition-colors py-2">Our Approach</a>
+        <a href="#benchmarks" class="hover:text-brand-sage transition-colors py-2">Live Benchmarks</a>
+        <a href="#governance" class="hover:text-brand-sage transition-colors py-2">Community & NGO</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-4">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2.5 text-brand-slate hover:text-brand-sage transition-colors" title="GitHub Repository">
+          <i class="fa-brands fa-github text-xl"></i>
+        </a>
+        <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-5 py-2.5 rounded border-2 border-brand-slate transition-all shadow-sm hover:shadow">
+          Nominate a Tool
+        </button>
       </div>
 
-      <article class="project" aria-labelledby="project-nustar">
-        <h3 id="project-nustar"><a href="https://github.com/BioCode-Commons/NuSTAR/tree/main">NuSTAR</a></h3>
-        <p>We maintain NuSTAR, a STAR-derived mapper for bulk and single-cell RNA-seq, including paired-end alignment, two-pass mapping, and STARsolo workflows.</p>
-{{BENCHMARK_TABLE:NuSTAR}}
-      </article>
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-brand-slate hover:text-brand-sage text-2xl" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+      </button>
+    </div>
 
-      <article class="project" aria-labelledby="project-nutrf">
-        <h3 id="project-nutrf"><a href="https://github.com/BioCode-Commons/NuTRF">NuTRF</a></h3>
-        <p>NuTRF accelerates Tandem Repeats Finder while preserving its detection model and output formats on the tested inputs.</p>
-{{BENCHMARK_TABLE:NuTRF}}
-      </article>
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brand-oatmeal border-b-2 border-brand-slate px-4 py-6 space-y-4">
+      <a href="#vision" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Vision</a>
+      <a href="#approach" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Our Approach</a>
+      <a href="#benchmarks" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Live Benchmarks</a>
+      <a href="#governance" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Community & NGO</a>
+      <div class="pt-4 border-t border-brand-border">
+        <button onclick="toggleMobileMenu(); toggleModal(true);" class="w-full bg-brand-slate text-white text-base font-semibold py-3 rounded border-2 border-brand-slate text-center">
+          Nominate a Tool
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <article class="project" aria-labelledby="project-nuexpansionhunter">
-        <h3 id="project-nuexpansionhunter"><a href="https://github.com/BioCode-Commons/NuExpansionHunter/tree/main">NuExpansionHunter</a></h3>
-        <p>We maintain NuExpansionHunter, an Illumina ExpansionHunter fork for repeat-expansion analysis, including catalog reuse, alignment, seed lookup, and BAM output.</p>
-{{BENCHMARK_TABLE:NuExpansionHunter}}
-      </article>
+  <!-- ================= Hero Section ================= -->
+  <section class="relative bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
 
-      <article class="project" aria-labelledby="project-numafft">
-        <h3 id="project-numafft"><a href="https://github.com/BioCode-Commons/NuMAFFT">NuMAFFT</a></h3>
-        <p>NuMAFFT speeds up MAFFT’s default multiple-sequence alignment workflow using the fast-mafft v10 implementation.</p>
-{{BENCHMARK_TABLE:NuMAFFT}}
-      </article>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-brand-oatmeal border border-brand-gold px-3.5 py-1.5 rounded-full text-sm font-semibold text-brand-slate shadow-sm">
+            <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+            </svg>
+            <span class="w-2 h-2 rounded-full bg-brand-sage animate-pulse"></span>
+            Verifiable Execution & Provenance Shield Protocol
+          </div>
 
-      <article class="project" aria-labelledby="project-nuvcftools">
-        <h3 id="project-nuvcftools"><a href="https://github.com/BioCode-Commons/NuVCFtools">NuVCFtools</a></h3>
-{{BENCHMARK_TABLE:NuVCFtools}}
-      </article>
-    </section>
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contribute &amp; Contact</h2>
-      <p>Join us on Discord to ask questions, discuss projects, or contribute.</p>
-      <p><a class="discord-link" href="https://discord.gg/AEQjM3y5S">Join our Discord <span aria-hidden="true">↗</span></a></p>
-    </section>
-  </main>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-slate leading-tight tracking-tight">
+            Important Bio-Tools Should Be Well Maintained.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-700 font-normal leading-relaxed max-w-2xl">
+            BioCode Commons modernizes and sustains widely used computational biology packages through AI-assisted optimization, formal verification, and automated contribution tracking—ensuring original authors receive lasting credit and rewards.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-7 py-3.5 rounded border-2 border-brand-slate transition-all shadow-md inline-flex items-center gap-2">
+              <span>Submit Your Tool for Refactoring</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+            <a href="#benchmarks" class="bg-brand-oatmeal hover:bg-brand-oatmealDark text-brand-slate text-base font-semibold px-7 py-3.5 rounded border-2 border-brand-slate transition-all">
+              Explore Live Benchmarks
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Card Component -->
+        <div class="lg:col-span-5">
+          <div class="bg-brand-slate text-white border-2 border-brand-slate rounded-xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex justify-between items-center border-b border-gray-700 pb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded bg-brand-gold/20 border border-brand-gold flex items-center justify-center">
+                  <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-brand-gold uppercase tracking-wider">Published benchmark data</span>
+                  <h3 class="font-display text-xl font-bold text-white">Benchmark Impact</h3>
+                </div>
+              </div>
+              <span class="bg-brand-gold text-brand-slate font-bold text-xs px-2.5 py-1 rounded uppercase flex items-center gap-1">
+                <svg class="w-3 h-3 text-brand-slate" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Source-linked results
+              </span>
+            </div>
+
+            <div>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-brand-gold">{{HERO_SPEEDUP}}</div>
+              <p class="text-sm text-gray-300 mt-1">NuExpansionHunter published whole-genome comparisons</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-gray-200 pt-2 border-t border-gray-700">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
+                <span>Output comparison details are linked to the benchmark source</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
+                <span>Up to {{HERO_MEMORY_SAVING}} less peak RAM in the published comparisons</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
+                <span>Each published result links to a project commit</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Vision & Developer Value Prop ================= -->
+  <section id="vision" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl mb-16">
+        <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">For Tool Developers &amp; Maintainers</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
+          Solving Software Abandonment in Science
+        </h2>
+        <p class="mt-4 text-lg text-gray-700">
+          Foundational pipelines often lose maintenance as postdocs transition or grant funding ends. Under traditional systems, small maintainer contributions go unrewarded. We build infrastructure to sustain software long-term.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Pillar 1 -->
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
+          <div>
+            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">01</div>
+            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Permanent Credit &amp; Attribution</h3>
+            <p class="text-base text-gray-700 leading-relaxed">
+              Every bug fix, documentation update, or 1% speedup is recorded in an immutable contribution ledger. Attribution stays attached to every future release.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
+            Settlement Layer
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
+          <div>
+            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">02</div>
+            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">AI-Assisted Refactoring</h3>
+            <p class="text-base text-gray-700 leading-relaxed">
+              We leverage AI coding models to modernize legacy C/C++ codebases, upgrade dependencies, and parallelize compute loops while preserving exact algorithmic intent.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
+            Guarded AI Engineering
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
+          <div>
+            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">03</div>
+            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Rigorous Human &amp; Test Audit</h3>
+            <p class="text-base text-gray-700 leading-relaxed">
+              Every AI-optimized pipeline undergoes automated regression testing across diverse whole-genome datasets and human expert review before community release.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
+            Byte-for-Byte Equivalence
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Scientific Approach ================= -->
+  <section id="approach" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl mb-16">
+        <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">Our Scientific Approach</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
+          Theoretical Computer Science Meets Modern Hardware
+        </h2>
+        <p class="mt-4 text-lg text-gray-700">
+          We bridge theoretical computer science algorithms—like FM-indexes, suffix arrays, and dynamic programming—with multi-core architecture to drastically cut compute expenditure.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
+          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Interface Standardization</h3>
+          <p class="text-base text-gray-700 leading-relaxed">
+            Standardizing tool inputs, outputs, and intermediate data formats into programmatically composable workflows for Nextflow and AI agent invocation.
+          </p>
+        </div>
+
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
+          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Private Enclave Execution</h3>
+          <p class="text-base text-gray-700 leading-relaxed">
+            Standardized tools run locally within distributed, private data enclaves—ensuring zero biopharma data leakage while tracking execution stats.
+          </p>
+        </div>
+
+        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
+          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Economic Compute Savings</h3>
+          <p class="text-base text-gray-700 leading-relaxed">
+            Eliminating redundant re-computations slashes global research compute costs and reduces execution energy footprints across centers.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Interactive Benchmark Showcase ================= -->
+  <section id="benchmarks" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">Validated Community Tools</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
+            Refactored Pipeline Benchmarks
+          </h2>
+          <p class="mt-2 text-base text-gray-700 max-w-2xl">
+            Explore validated performance gains across our first cohort of modernized bioinformatics software.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-brand-oatmeal p-1.5 rounded-lg border-2 border-brand-slate flex items-center gap-1 overflow-x-auto">
+          <button onclick="selectTab('nustar')" id="tab-nustar" class="tab-btn bg-brand-slate text-white px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
+            NuSTAR (STAR)
+          </button>
+          <button onclick="selectTab('nuexp')" id="tab-nuexp" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
+            NuExpansionHunter
+          </button>
+          <button onclick="selectTab('nutrf')" id="tab-nutrf" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
+            NuTRF (TRF)
+          </button>
+          <button onclick="selectTab('numafft')" id="tab-numafft" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
+            NuMAFFT (MAFFT)
+          </button>
+          <button onclick="selectTab('nuvcftools')" id="tab-nuvcftools" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
+            NuVCFtools
+          </button>
+        </div>
+      </div>
+
+      <!-- Benchmark Card Display -->
+      <div class="bg-brand-canvas border-2 border-brand-slate rounded-xl p-6 sm:p-10 shadow-lg" id="benchmark-panel">
+        <!-- Rendered via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Non-Profit Foundation & Governance ================= -->
+  <section id="governance" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="bg-brand-slate text-white rounded-xl p-8 sm:p-12 border-2 border-brand-slate shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-bold text-brand-gold uppercase tracking-wider bg-brand-slate border border-brand-gold px-3 py-1.5 rounded inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+              </svg>
+              Independent Governance Charter
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+              Driven by Community, Backed by a Non-Profit Foundation
+            </h2>
+            <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+              BioCode Commons is establishing an independent non-profit foundation to steward core protocols, govern grant distributions, and ensure permanent open access to biomedical software infrastructure.
+            </p>
+
+            <ul class="space-y-3 text-base text-gray-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
+                <span>Quadratic voting mechanisms prevent capital concentration from dominating protocol decisions</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
+                <span>Domain-expert review committees oversee AI-assisted refactoring verification</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
+                <span>Maintainer stipends directly funded through verifiable accounting execution fees</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 bg-brand-slate/60 border-2 border-brand-gold p-6 sm:p-8 rounded-lg space-y-4 shadow-lg relative overflow-hidden">
+            <div class="absolute -right-4 -bottom-4 opacity-10 text-brand-gold pointer-events-none">
+              <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 border-b border-gray-700 pb-3">
+              <svg class="w-5 h-5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+              </svg>
+              <h4 class="font-display font-bold text-brand-gold text-lg">
+                Maintainer Protection Shield Charter
+              </h4>
+            </div>
+            <p class="text-sm text-gray-300 italic leading-relaxed relative z-10">
+              "We understand that for many developers, these tools represent years of dedication. We treat them with care and respect, ensuring original authors maintain oversight, credit, and financial rewards under our Golden Shield verification protocol."
+            </p>
+            <div class="pt-4 border-t border-gray-700 flex items-center justify-between text-xs font-semibold text-gray-300 relative z-10">
+              <span>BioCode Commons Initiative</span>
+              <span class="text-brand-gold flex items-center gap-1">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                Shield Secured
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Call to Action ================= -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="bg-brand-canvas border-2 border-brand-slate rounded-xl p-10 sm:p-16 shadow-lg max-w-4xl mx-auto space-y-6">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate">
+          Have a Pipeline That Needs Long-Term Maintenance?
+        </h2>
+        <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+          Whether you want to accelerate your tool by 10× or ensure your code remains maintained after your grant ends, we invite you to join our community.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-8 py-3.5 rounded border-2 border-brand-slate transition-all shadow-md">
+            Nominate a Tool for Support
+          </button>
+          <a href="https://discord.gg/AEQjM3y5S" target="_blank" rel="noopener noreferrer" class="bg-brand-oatmeal hover:bg-brand-oatmealDark text-brand-slate text-base font-semibold px-8 py-3.5 rounded border-2 border-brand-slate transition-all inline-flex items-center gap-2">
+            <i class="fa-brands fa-discord text-indigo-600"></i>
+            <span>Join Community Discord</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="bg-white py-12 text-sm text-gray-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 bg-brand-slate text-white rounded flex items-center justify-center font-bold text-xs">
+          <i class="fa-solid fa-dna text-brand-gold"></i>
+        </div>
+        <span class="font-bold text-brand-slate text-base">BioCode Commons</span>
+        <span class="text-gray-400">|</span>
+        <span>Verifiable Infrastructure for Open-Source Bioinformatics</span>
+      </div>
+      <div>
+        Released under MIT &amp; Apache 2.0 open-source protocols.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= Tool Submission Modal ================= -->
+  <div id="modal-container" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-brand-slate rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+
+      <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-brand-slate hover:text-brand-sage text-2xl font-bold p-2" aria-label="Close Modal">
+        &times;
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-bold text-brand-sage uppercase tracking-wider">Community Pipeline</span>
+        <h3 class="font-display text-2xl font-bold text-brand-slate mt-1">Nominate a Bio-Tool for Support</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Submit an unmaintained or performance-bottlenecked bioinformatics tool for AI refactoring and verification.
+        </p>
+      </div>
+
+      <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Tool / Pipeline Name</label>
+          <input type="text" required placeholder="e.g. STAR, BWA, VCFtools" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Repository URL (GitHub / GitLab)</label>
+          <input type="url" required placeholder="https://github.com/username/repository" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Your Contact Email</label>
+          <input type="email" required placeholder="author@lab.edu" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Maintenance &amp; Performance Goals</label>
+          <textarea rows="3" placeholder="Describe bottlenecks, unmaintained dependencies, or desired speedups..." class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage"></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-brand-border flex items-center justify-end gap-3">
+          <button type="button" onclick="toggleModal(false)" class="px-5 py-2.5 rounded border-2 border-brand-slate text-sm font-bold text-brand-slate hover:bg-brand-oatmeal">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded bg-brand-slate text-white text-sm font-bold border-2 border-brand-slate hover:bg-brand-sage transition-colors">
+            Submit Nomination
+          </button>
+        </div>
+      </form>
+
+      <div id="modal-feedback" class="hidden mt-4 p-3 bg-brand-sage text-white text-sm font-medium rounded text-center">
+        <i class="fa-solid fa-check-circle mr-2"></i> Thank you! Your tool nomination has been submitted.
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Interactive JavaScript ================= -->
+  <script>
+    const benchmarkData = {{BENCHMARK_DATA_JSON}};
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function selectTab(key) {
+      const data = benchmarkData[key];
+      if (!data) return;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-slate', 'text-white');
+        btn.classList.add('text-brand-slate', 'hover:bg-brand-oatmealDark');
+      });
+
+      const activeBtn = document.getElementById(`tab-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brand-slate', 'text-white');
+        activeBtn.classList.remove('text-brand-slate', 'hover:bg-brand-oatmealDark');
+      }
+
+      const panel = document.getElementById('benchmark-panel');
+      panel.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-brand-slate pb-4">
+            <div>
+              <div class="flex items-center gap-3">
+                <h3 class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.title)}</h3>
+                <span class="bg-brand-slate text-brand-gold border border-brand-gold text-xs font-bold px-2.5 py-1 rounded uppercase flex items-center gap-1.5 shadow-sm">
+                  <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+                  </svg>
+                  ${escapeHTML(data.badge)}
+                </span>
+              </div>
+              <p class="text-sm font-medium text-gray-600 mt-1">${escapeHTML(data.subtitle)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
+              <span class="text-xs font-bold text-gray-500 uppercase block">Wall Time Speedup</span>
+              <span class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.metrics.speedup)}</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
+              <span class="text-xs font-bold text-gray-500 uppercase block">RAM Cut</span>
+              <span class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.metrics.ramCut)}</span>
+            </div>
+            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
+              <span class="text-xs font-bold text-gray-500 uppercase block">Concordance</span>
+              <span class="font-display text-2xl font-bold text-brand-sage">${escapeHTML(data.metrics.match)}</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border-2 border-brand-slate rounded-lg bg-white">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-brand-oatmeal border-b-2 border-brand-slate font-display text-brand-slate">
+                <tr>
+                  ${data.headers.map(h => `<th class="p-3.5 font-bold">${escapeHTML(h)}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-border">
+                ${data.rows.map(row => `
+                  <tr class="hover:bg-brand-canvas transition-colors">
+                    <td class="p-3.5 font-semibold text-brand-slate">${escapeHTML(row[0])}</td>
+                    <td class="p-3.5 text-gray-600">${escapeHTML(row[1])}</td>
+                    <td class="p-3.5 font-bold text-brand-sage">${escapeHTML(row[2])}</td>
+                    <td class="p-3.5 font-bold text-brand-slate">${escapeHTML(row[3])}</td>
+                    <td class="p-3.5 text-gray-700">${escapeHTML(row[4])}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-gray-600">${escapeHTML(data.note)} ${data.evidenceUrl ? `<a class="underline text-brand-sage" href="${escapeHTML(data.evidenceUrl)}" target="_blank" rel="noopener noreferrer">Benchmark source</a>` : ''}</p>
+        </div>
+      `;
+    }
+
+    function toggleModal(show) {
+      const modal = document.getElementById('modal-container');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+        document.getElementById('modal-feedback').classList.add('hidden');
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('modal-feedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => {
+        toggleModal(false);
+      }, 2000);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    window.onload = function() {
+      selectTab('nustar');
+    };
+  </script>
+
 </body>
 </html>

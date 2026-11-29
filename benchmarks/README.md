@@ -1,12 +1,12 @@
 # Benchmark publication
 
-Source repositories: NuSTAR, NuExpansionHunter, NuTRF, NuMAFFT and NuVCFtools. Each maintains `benchmarks/published.json` on `main`; this directory is the initial validated snapshot. `scripts/benchmarks.py` defines the shared version-1 data contract. The renderer escapes text and links and computes ratios from measured values.
+Source repositories: NuSTAR, NuExpansionHunter, NuTRF, NuMAFFT and NuVCFtools. Each maintains `benchmarks/published.json` on `main`; this directory is the initial validated snapshot. `scripts/benchmarks.py` defines the shared version-1 data contract. `scripts/homepage.py` renders the merged homepage from those records, escapes text and links, and computes ratios from measured values.
 
 `Publish benchmark tables` fetches each main SHA, downloads that exact revision's data, validates all source records, builds the site and deploys it through GitHub Pages. A dispatch payload cannot select a repository, revision or executable. Concurrent publication runs are serialized and always read current main. Publication runs on repository dispatch, manual request and hourly fallback. It never executes benchmark programs.
 
 The workflow uploads `benchmark-provenance` with the exact source revisions and published records. Automated runs do not commit generated HTML back to main. For local preview, run `python3 scripts/sync_benchmarks.py` then `python3 build.py`; without fetching, the build uses the checked-in snapshot. Run `python3 -m unittest discover -s tests -v` before changing the publisher.
 
-Only benchmark rows, table headers, captions, benchmark notes and Performance Improvement cells are generated. Project descriptions, Validation cells, upstream activity dates and the rest of the page remain in `template.html`.
+The benchmark panels and NuExpansionHunter hero figures are generated from validated records. The page layout and other copy remain in `template.html`. Edit that template, then run `python3 build.py`; do not hand-edit the generated `index.html`, because the publication workflow rebuilds it.
 
 The Pages source is **GitHub Actions**. The private **BioCode Benchmark Publisher** GitHub App belongs to the organization and is installed only on this website repository. It has Actions write permission and mandatory Metadata read permission, with no Contents or Workflows write permission. Each source workflow creates a token restricted to this installation, triggers `benchmarks.yml` on `main`, and revokes the token at job completion. Hourly polling remains a fallback.
 
