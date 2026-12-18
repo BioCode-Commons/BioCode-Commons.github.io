@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import benchmarks as b
 import sync_benchmarks as sync
-from scripts.homepage import load_tools, render_homepage, TOOLS_FILE
+from scripts.homepage import load_tools, paired_totals, render_homepage, tested_tools, TOOLS_FILE
 
 PLACEHOLDERS = r'\{\{(?:TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|HERO_DEMO)\}\}'
 
@@ -98,6 +98,7 @@ class PublishedBenchmarks(unittest.TestCase):
         rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
         articles = {re.search(r'id="tool-([a-z]+)"', a).group(1): a
                     for a in rendered.split('<tbody class="tool"')[1:]}
+        revisions = json.loads((ROOT / 'benchmarks/sources.json').read_text())
         for tool in load_tools():
             self.assertIn(tool['name'].lower(), articles)
         for project in b.PROJECTS:
@@ -109,6 +110,70 @@ class PublishedBenchmarks(unittest.TestCase):
                 continue
             self.assertEqual(article.count('<th scope="row">'), len(source['rows']))
             self.assertIn(source['evidence_url'], article)
+            self.assertIn(f"/{project}/blob/{revisions[project]}/benchmarks/published.json", article)
+
+    def test_verification_totals_count_both_programs_and_repetitions(self):
+        # Node times already sum all samples. Include repeat runs in counts and hours.
+        scope = {'batches': [dict(label='test', pairs=4, threads=8, repeats=3,
+                                   baseline_seconds=300, candidate_seconds=150)]}
+        self.assertEqual(paired_totals(scope), (12, 3))
+        tools = tested_tools(load_tools())
+        totals = {t['name']: paired_totals(t['output_check']['scale']) for t in tools}
+        self.assertEqual({name: row[0] for name, row in totals.items()},
+                         {'NuBWA': 180, 'NuExpansionHunter': 64, 'NuMAFFT': 21, 'NuTRF': 27})
+        self.assertAlmostEqual(totals['NuBWA'][1], 19805.385, places=3)
+        self.assertAlmostEqual(sum(row[1] for row in totals.values()), 22145.863, places=3)
+        rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        self.assertIn('<strong>≈22,100</strong>', rendered)
+        self.assertIn('<strong>292</strong>', rendered)
+        self.assertIn('180 paired runs · ≈19,800 core-hours', rendered)
+        for t in tools:
+            self.assertIn(f'<th scope="row"><a href="{t["output_check"]["source"]}">', rendered)
+
+    def test_partial_proof_includes_scope_and_evidence(self):
+        data = json.loads(TOOLS_FILE.read_text())
+        proof = next(t['formal'] for t in data['tools'] if t['name'] == 'NuExpansionHunter')
+        self.assertEqual(proof['status'], 'partial')
+        rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        row = rendered.split('id="detail-nuexpansionhunter"')[1].split('</dl>')[0]
+        self.assertIn(proof['source'], row)
+        self.assertIn(proof['text'], row)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            for field in ('source', 'text'):
+                with patch.dict(proof, {field: None}):
+                    path.write_text(json.dumps(data))
+                    with self.assertRaises(ValueError):
+                        load_tools(path)
+
+    def test_invalid_timing_batches(self):
+        batch = dict(label='test', pairs=1, threads=8, repeats=3,
+                     baseline_seconds=300, candidate_seconds=150)
+        for change in ({'pairs': True}, {'pairs': 0}, {'threads': 0.5}, {'repeats': -1},
+                       {'baseline_seconds': float('inf')}, {'candidate_seconds': 0}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                paired_totals({'batches': [{**batch, **change}]})
+        for batches in ([], [batch, batch]):
+            with self.assertRaises(ValueError):
+                paired_totals({'batches': batches})
+
+    def test_project_scope_and_evidence(self):
+        tools = {t['name']: t for t in load_tools()}
+        self.assertEqual(set(tools), {'Krinon', 'NuBWA', 'NuExpansionHunter', 'NuMAFFT',
+                                      'NuSTAR', 'NuTRF', 'NuVCFtools', 'RuGATK', 'RuHTSJDK'})
+        for name in ('NuSTAR', 'RuGATK', 'RuHTSJDK'):
+            self.assertIsNone(tools[name]['output_check']['scale'])
+            self.assertIsNotNone(tools[name]['output_check']['source'])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            for name, change in [('NuBWA', {'source': tools['NuBWA']['repo'] + '/blob/main/BENCHMARK.md'}),
+                                 ('RuGATK', {'source': None}),
+                                 ('NuSTAR', {'scale': tools['NuBWA']['output_check']['scale']})]:
+                data = copy.deepcopy(tools)
+                data[name]['output_check'].update(change)
+                path.write_text(json.dumps({'tools': list(data.values())}))
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    load_tools(path)
 
     def test_registry_rules(self):
         tools = load_tools()
@@ -133,7 +198,7 @@ class PublishedBenchmarks(unittest.TestCase):
 
     def test_homepage_escapes_published_text(self):
         with tempfile.TemporaryDirectory() as directory:
-            for project in b.PROJECTS:
+            for project in (*b.PROJECTS, 'sources'):
                 source = ROOT / 'benchmarks' / (project + '.json')
                 (Path(directory) / source.name).write_bytes(source.read_bytes())
             source = Path(directory) / 'NuSTAR.json'

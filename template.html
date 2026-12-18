@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css?v={{STYLES_VERSION}}">
+  <noscript>
+    <style>
+      .demo, .chevron { display: none; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .tools-table .detail-row[hidden] { display: table-row !important; }
+      @media (max-width: 60rem) { .tools-table .detail-row[hidden] { display: block !important; } }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,33 +55,39 @@
             <a class="button button-ghost" href="https://github.com/BioCode-Commons">View on GitHub</a>
           </div>
         </div>
-        <figure class="demo" aria-hidden="true">
+        <figure class="demo" aria-label="Example output comparison">
           <div class="demo-head">
             <span class="demo-title"><b data-demo="tool"></b><span data-demo="format"></span></span>
-            <span class="demo-verdict">✓ identical</span>
+            <span class="demo-verdict">✓ matched</span>
           </div>
-          <div class="demo-run" data-role="original">
+          <div class="demo-run" aria-hidden="true" data-role="original">
             <div class="demo-label"><span data-demo="original"></span><span class="demo-state"></span></div>
             <div class="demo-bar"><i></i></div>
             <div class="demo-line"></div>
           </div>
-          <div class="demo-run" data-role="optimized">
+          <div class="demo-run" aria-hidden="true" data-role="optimized">
             <div class="demo-label"><span data-demo="optimized"></span><span class="demo-state"></span></div>
             <div class="demo-bar"><i></i></div>
             <div class="demo-line"></div>
           </div>
-          <div class="demo-foot"><span data-demo="summary"></span><span class="demo-dots"></span></div>
-          <figcaption>Shortened example output. Speed is the published median.</figcaption>
+          <div class="demo-foot">
+            <span data-demo="summary"></span>
+            <div class="demo-controls">
+              <span class="demo-dots"></span>
+              <button type="button" class="motion-toggle" aria-label="Pause animations">Pause</button>
+            </div>
+          </div>
+          <figcaption>Illustrative output. Speedup is the median of published measurements.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="values" aria-label="What we stand for">
       <div class="wrap values-grid">
-        <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for tools whose authors have moved on.</p></div>
+        <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for the software researchers rely on.</p></div>
         <div class="value"><span class="value-mark nt-c"></span><h2>Optimized</h2><p>Modern hardware and better algorithms.</p></div>
         <div class="value"><span class="value-mark nt-g"></span><h2>Verified</h2><p>Output checked against the original program.</p></div>
-        <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>Original authors and every contributor keep lasting credit.</p></div>
+        <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>We cite original authors and are building a record of contributions.</p></div>
       </div>
     </section>
 
@@ -81,7 +95,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="tools-title">Tools</h2>
-          <p class="section-meta">{{TOOL_COUNT}} tools · {{COMPARISON_COUNT}} published benchmark comparisons · select a row for details</p>
+          <p class="section-meta">{{TOOL_COUNT}} tools · {{COMPARISON_COUNT}} published timing comparisons · select a row for details</p>
         </div>
         <div class="table-card">
           <table class="tools-table">
@@ -93,7 +107,7 @@
                   <span class="th-label">Speedup vs original</span>
                   <span class="scale" aria-hidden="true">{{SCALE_TICKS}}</span>
                 </th>
-                <th scope="col" class="col-check">Same output</th>
+                <th scope="col" class="col-check">Output check</th>
                 <th scope="col" class="col-formal">Formal proof</th>
                 <th scope="col" class="col-more"><span class="visually-hidden">Details</span></th>
               </tr>
@@ -101,7 +115,7 @@
 {{TOOL_ROWS}}
           </table>
         </div>
-        <p class="table-note">Speedup: bar shows the range of wall-time ratios across published comparisons (log scale), and the dot shows the median. Every figure links to evidence pinned to a commit.</p>
+        <p class="table-note">Each bar shows the range of speedups on a log scale. The dot marks the median. Expand a tool for measurements, output checks and source reports.</p>
       </div>
     </section>
 
@@ -115,25 +129,28 @@
             <div class="verify-visual" aria-hidden="true">
               <span class="file">original</span><span class="op">=</span><span class="file file-new">optimized</span>
             </div>
-            <h3>Real-data testing</h3>
-            <p>Both versions run on the same real datasets. Outputs must match, byte for byte or record for record.</p>
-{{TEST_SCALE}}
-            <p class="scale-note">Published so far. Runs pair the original and our version on the same input, hardware and thread count. Core-hours are wall time × threads for both versions, summed from each repository's benchmark tables.</p>
+            <h3>Output testing</h3>
+            <p>We run both programs on the same inputs and compare the outputs byte for byte or record by record. Each report describes what matched and where the comparison applies.</p>
           </article>
           <article class="verify-card">
             <div class="verify-visual" aria-hidden="true">
-              <span class="proof">∀ input: f′(x) = f(x)</span>
+              <span class="proof">∀ x ∈ D, f′(x) = f(x)</span>
             </div>
             <h3>Formal verification</h3>
-            <p>Proofs that optimized routines compute exactly what the originals do, for every input within stated bounds.</p>
-            <span class="pill pill-pending">In progress</span>
+            <p>A proof covers every input within its stated bounds. NuExpansionHunter has proofs for selected routines. The scope of each proof is listed in the project report.</p>
+            <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md">NuExpansionHunter proof obligations</a>
           </article>
         </div>
+        <article class="verify-card verify-card-scale">
+          <h3>Matching outputs on tested inputs</h3>
+{{TEST_SCALE}}
+          <p class="scale-note">Each pair compares both programs on the same input. Counts include repeat runs, so they differ from the timing rows above. Estimated core-hours sum elapsed time × threads for both programs before rounding. For NuMAFFT and NuTRF, we multiply the reported median times by three to account for repeated runs.</p>
+        </article>
         <ol class="pipeline" aria-label="How a tool moves through the process">
           <li><span>01</span>Pinned upstream release</li>
           <li><span>02</span>Refactor &amp; optimize</li>
           <li><span>03</span>Human review</li>
-          <li><span>04</span>Real-data testing</li>
+          <li><span>04</span>Output testing</li>
           <li><span>05</span>Published evidence</li>
         </ol>
       </div>
@@ -145,17 +162,17 @@
         <div class="involved-grid">
           <a class="involved-card" href="#tools">
             <h3>Use the tools</h3>
-            <p>Same command lines. Report any output difference.</p>
+            <p>Find a repository, check compatibility or report a difference in output.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="involved-card" href="https://github.com/BioCode-Commons">
+          <a class="involved-card" href="https://github.com/BioCode-Commons/BioCode-Commons.github.io/issues/new?title=Tool%20maintenance%20inquiry">
             <h3>Maintain a tool?</h3>
-            <p>We’d like to help sustain it, with you involved.</p>
+            <p>Open a public GitHub issue to discuss working together.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="involved-card" href="https://github.com/BioCode-Commons">
+          <a class="involved-card" href="https://github.com/search?q=org%3ABioCode-Commons+is%3Aopen&amp;type=issues">
             <h3>Contribute</h3>
-            <p>Fixes, tests, data and speedups, all credited.</p>
+            <p>Browse open issues across our projects to find fixes and tests to work on.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -166,7 +183,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="brand brand-small"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="34" height="9" rx="4.5" fill="#2fbf71"/><rect x="18" y="21" width="40" height="9" rx="4.5" fill="#3d8bfd"/><rect x="10" y="34" width="32" height="9" rx="4.5" fill="#f2a93b"/><rect x="22" y="47" width="36" height="9" rx="4.5" fill="#ef5b5b"/></svg>BioCode Commons</span>
-      <span>Open source. Each tool keeps its original license.</span>
+      <span>See each repository for license terms.</span>
     </div>
   </footer>
 
@@ -187,38 +204,63 @@
       });
     });
 
+    // The headline and example share one pause control.
+    var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motion = document.querySelector('.motion-toggle');
+    function updateMotionButton() {
+      motion.textContent = paused ? 'Play' : 'Pause';
+      motion.setAttribute('aria-label', motion.textContent + ' animations');
+    }
+    updateMotionButton();
+
     // Rotating first word of the headline.
     (function () {
       var box = document.querySelector('.rotator');
-      if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!box) return;
       var word = box.querySelector('.rotator-word');
       var words = box.getAttribute('data-words').split('|');
-      var probe = document.createElement('span');
-      probe.className = 'rotator-probe';
-      box.parentNode.appendChild(probe);
-      function widthOf(text) { probe.textContent = text; return probe.getBoundingClientRect().width; }
+      // Measure the visible word itself. A separate nowrap probe can widen the page.
+      function fitWord() {
+        // Relative units track the heading immediately when the viewport changes.
+        box.style.width = word.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize) + 'em';
+      }
       var i = 0;
-      box.style.width = widthOf(words[0]) + 'px';
+      fitWord();
+      if (document.fonts) document.fonts.ready.then(fitWord);
+      function endTransition() { box.classList.remove('is-changing'); }
+      addEventListener('resize', endTransition);
+      box.addEventListener('transitionend', function (event) {
+        if (event.propertyName === 'width') endTransition();
+      });
       setInterval(function () {
+        if (paused) return;
         i = (i + 1) % words.length;
         word.classList.add('is-out');
         setTimeout(function () {
+          box.classList.add('is-changing');
           word.textContent = words[i];
-          box.style.width = widthOf(words[i]) + 'px';
+          fitWord();
           word.classList.remove('is-out');
           word.classList.add('is-in');
           requestAnimationFrame(function () { requestAnimationFrame(function () { word.classList.remove('is-in'); }); });
         }, 280);
       }, 2800);
-      addEventListener('resize', function () { box.style.width = widthOf(words[i]) + 'px'; });
     })();
 
-    // Hero demo: published tools write the same output as the original, faster.
+    // Illustrate the output checks alongside measured median speedups.
     (function () {
       var slides = {{HERO_DEMO}};
       var demo = document.querySelector('.demo');
-      if (!demo || !slides.length) return;
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!slides.length) {
+        demo.hidden = true;
+        paused = true;
+        return;
+      }
+      motion.addEventListener('click', function () {
+        paused = !paused;
+        updateMotionButton();
+        show(index);
+      });
       var runs = demo.querySelectorAll('.demo-run');
       var dots = demo.querySelector('.demo-dots');
       var BASE = 4.2;  // seconds for the original to finish
@@ -227,7 +269,7 @@
       slides.forEach(function (slide, n) {
         var dot = document.createElement('button');
         dot.type = 'button';
-        dot.tabIndex = -1;
+        dot.setAttribute('aria-label', 'Show ' + slide.tool + ' example');
         dot.addEventListener('click', function () { show(n); });
         dots.appendChild(dot);
       });
@@ -259,8 +301,10 @@
         demo.querySelector('[data-demo="original"]').textContent = slide.original;
         demo.querySelector('[data-demo="optimized"]').textContent = slide.tool;
         demo.querySelector('[data-demo="summary"]').textContent =
-          'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
-        Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === n); });
+          'median ' + slide.speedup + '× faster · matched on ' + slide.amount;
+        Array.prototype.forEach.call(dots.children, function (d, k) {
+          d.setAttribute('aria-pressed', String(k === n));
+        });
         demo.classList.remove('is-done');
         var durations = [BASE, Math.max(BASE / slide.speedup, 0.3)];
         var chars = [];
@@ -277,7 +321,7 @@
           var t = (now - start) / 1000;
           var finished = 0;
           runs.forEach(function (run, r) {
-            var p = still ? 1 : Math.min(t / durations[r], 1);
+            var p = paused ? 1 : Math.min(t / durations[r], 1);
             run.querySelector('.demo-bar i').style.width = (p * 100) + '%';
             var shown = Math.round(p * chars[r].length);
             for (var k = 0; k < chars[r].length; k++) chars[r][k].classList.toggle('on', k < shown);
@@ -291,7 +335,7 @@
           });
           if (finished === runs.length) {
             demo.classList.add('is-done');
-            if (!still) timer = setTimeout(function () { show((index + 1) % slides.length); }, 3200);
+            if (!paused) timer = setTimeout(function () { show((index + 1) % slides.length); }, 3200);
             return;
           }
           frame = requestAnimationFrame(tick);
@@ -312,7 +356,7 @@
         var tallLine = 0, tallSummary = 0, tallTitle = 0;
         slides.forEach(function (slide) {
           line.textContent = slide.line;
-          summary.textContent = 'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
+          summary.textContent = 'median ' + slide.speedup + '× faster · matched on ' + slide.amount;
           tool.textContent = slide.tool; format.textContent = slide.format;
           tallLine = Math.max(tallLine, line.getBoundingClientRect().height);
           tallSummary = Math.max(tallSummary, summary.getBoundingClientRect().height);

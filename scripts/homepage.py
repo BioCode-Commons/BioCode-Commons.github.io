@@ -8,6 +8,7 @@ import hashlib
 import html
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -23,11 +24,15 @@ SCALE_TICKS = (1, 2, 5, 10, 20)
 
 # status -> (short label, long label, tone)
 OUTPUT_CHECK = {
-    'identical': ('Identical', 'Matches the original', 'ok'),
+    'identical': ('Matched', 'Matched on tested inputs', 'ok'),
+    'passed': ('Passed', 'Checks passed on reported workloads', 'pending'),
+    'partial': ('Partial', 'Selected components tested', 'pending'),
+    'differences': ('Gaps', 'Known compatibility gaps', 'pending'),
     'not_published': ('Not yet', 'Not yet published', 'none'),
     'not_applicable': ('n/a', 'No changes to compare yet', 'none'),
 }
 FORMAL = {
+    'partial': ('Partial', 'Selected routines proved', 'pending'),
     'not_published': ('Not yet', 'Not yet published', 'none'),
 }
 ICONS = {
@@ -58,19 +63,34 @@ def load_tools(path=TOOLS_FILE):
     names = [tool['name'] for tool in tools]
     if names != sorted(names, key=str.lower) or len(set(names)) != len(names):
         raise ValueError('List tools once each, alphabetically')
-    linked = {tool['benchmark'] for tool in tools if tool['benchmark']}
-    if linked != set(PROJECTS):
+    linked = [tool['benchmark'] for tool in tools if tool['benchmark']]
+    if sorted(linked) != sorted(PROJECTS):
         raise ValueError('Every published benchmark project needs exactly one registry entry')
     for tool in tools:
-        if tool['output_check']['status'] not in OUTPUT_CHECK:
-            raise ValueError(f"Unknown output-check status for {tool['name']}")
-        if tool['output_check']['status'] == 'identical' and not (
-                tool['output_check'].get('amount') and tool['output_check'].get('scale')):
-            raise ValueError(f"Say how much data {tool['name']}'s output check covered")
+        name = tool['name']
+        if tool['benchmark'] and tool['benchmark'] != name:
+            raise ValueError(f'Benchmark project mismatch for {name}')
+        check = tool['output_check']
+        if check['status'] not in OUTPUT_CHECK:
+            raise ValueError(f'Unknown output-check status for {name}')
+        if check['status'] not in ('not_published', 'not_applicable') and not check['source']:
+            raise ValueError(f'Missing output-check evidence for {name}')
+        formal = tool['formal']
+        if formal['status'] not in FORMAL:
+            raise ValueError(f'Unknown formal-verification status for {name}')
+        if formal['status'] == 'partial' and not (formal.get('source') and formal.get('text')):
+            raise ValueError(f'Provide proof scope and evidence for {name}')
+        for source in (check['source'], tool['repo_benchmark_url'], formal.get('source')):
+            if source and not re.fullmatch(re.escape(tool['repo']) + r'/blob/[0-9a-f]{40}/.+', source):
+                raise ValueError(f'Pin the {name} report to a full commit SHA')
+        if check['status'] == 'identical':
+            if not check['amount'] or not check['scale']:
+                raise ValueError(f'Missing comparison scope for {name}')
+            paired_totals(check['scale'])
+        elif check['scale'] is not None:
+            raise ValueError(f'Only documented output matches count toward totals ({name})')
         if bool(tool['based_on']) != bool(tool['credit']):
             raise ValueError(f"Credit the original authors of {tool['name']}")
-        if tool['formal']['status'] not in FORMAL:
-            raise ValueError(f"Unknown formal-verification status for {tool['name']}")
     return tools
 
 
@@ -147,30 +167,61 @@ def tested_tools(tools):
     return [t for t in tools if t['output_check']['status'] == 'identical']
 
 
+def paired_totals(scope):
+    """Sum the same comparisons for both measures. Round only for display."""
+    batches = scope.get('batches')
+    if not isinstance(batches, list) or not batches:
+        raise ValueError('Expected timing batches for matched outputs')
+    pairs = core_seconds = 0
+    seen = set()
+    for batch in batches:
+        label = batch.get('label')
+        if not label or label in seen:
+            raise ValueError('Each timing batch needs a distinct label')
+        seen.add(label)
+        for key in ('threads', 'pairs', 'repeats'):
+            if type(batch.get(key)) is not int or batch[key] <= 0:
+                raise ValueError(f'{key} must be a positive integer')
+        for key in ('baseline_seconds', 'candidate_seconds'):
+            value = batch.get(key)
+            if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f'{key} must be finite and positive')
+        pairs += batch['pairs'] * batch['repeats']
+        # Durations are already summed across the pairs in one repetition.
+        seconds = batch['baseline_seconds'] + batch['candidate_seconds']
+        core_seconds += seconds * batch['threads'] * batch['repeats']
+    return pairs, core_seconds / 3600
+
+
 def round_hours(hours):
-    if hours >= 1000:
-        return f'≈{round(hours, -2):,.0f}'
-    return f'{hours:,}'
+    return f'≈{round(hours, -2 if hours >= 1000 else 0):,.0f}'
 
 
 def test_scale(tools):
     tested = tested_tools(tools)
-    runs = sum(t['output_check']['scale']['runs'] for t in tested)
-    hours = sum(t['output_check']['scale']['core_hours'] for t in tested)
+    rows = []
+    runs = hours = 0
+    for tool in tested:
+        check = tool['output_check']
+        scope = check['scale']
+        count, estimate = paired_totals(scope)
+        runs += count
+        hours += estimate
+        hours_label = 'core-hour' if round(estimate) == 1 else 'core-hours'
+        rows.append(
+            f'<tr><th scope="row">{link(check["source"], tool["name"])}</th>'
+            f'<td>{esc(scope["data"])}<span>{esc(scope["hardware"])}</span></td>'
+            f'<td class="num" data-label="pairs">{count}</td>'
+            f'<td class="num" data-label="{hours_label}">{round_hours(estimate)}</td></tr>')
     stats = (f'<div class="scale-stats">'
              f'<div><strong>{round_hours(hours)}</strong><span>core-hours</span></div>'
-             f'<div><strong>{runs}</strong><span>paired runs</span></div>'
-             f'<div><strong>{len(tested)}</strong><span>tools, every output identical</span></div>'
+             f'<div><strong>{runs:,}</strong><span>paired runs</span></div>'
+             f'<div><strong>{len(tested)}</strong><span>tools with matched outputs</span></div>'
              f'</div>')
-    rows = '\n'.join(
-        f'<tr><th scope="row">{esc(t["name"])}</th>'
-        f'<td>{esc(t["output_check"]["scale"]["data"])}<span>{esc(t["output_check"]["scale"]["hardware"])}</span></td>'
-        f'<td class="num" data-label="runs">{t["output_check"]["scale"]["runs"]}</td>'
-        f'<td class="num" data-label="core-hours">{round_hours(t["output_check"]["scale"]["core_hours"])}</td></tr>'
-        for t in tested)
-    table = (f'<table class="scale-table"><thead><tr><th scope="col">Tool</th><th scope="col">Data</th>'
-             f'<th scope="col" class="num">Runs</th><th scope="col" class="num">Core-hours</th></tr></thead>'
-             f'<tbody>{rows}</tbody></table>')
+    table = (f'<table class="scale-table" aria-label="Paired runs with matching outputs"><thead><tr>'
+             f'<th scope="col">Tool</th><th scope="col">Data</th>'
+             f'<th scope="col" class="num">Pairs</th><th scope="col" class="num">Core-hours</th></tr></thead>'
+             f'<tbody>{"".join(rows)}</tbody></table>')
     return stats + '\n' + table
 
 
@@ -194,21 +245,29 @@ def credit_block(tool):
     credit = tool['credit']
     if not credit:
         return ''
-    label = 'Paper' if 'doi.org' in credit['paper'] else 'Citation'
+    label = {'doi.org': 'Paper', 'github.com': 'Upstream repository'}.get(
+        urlsplit(credit['paper']).hostname, 'Citation')
     return (f'<p class="detail-credit"><span>Original work</span>{esc(credit["text"])} '
             f'{link(credit["paper"], label)}</p>')
 
 
-def detail_row(tool, record, original, slug):
+def detail_row(tool, record, original, slug, revision):
     check = tool['output_check']
     _, check_long, check_tone = OUTPUT_CHECK[check['status']]
-    _, formal_long, formal_tone = FORMAL[tool['formal']['status']]
+    formal = tool['formal']
+    _, formal_long, formal_tone = FORMAL[formal['status']]
+    proof = ''
+    if formal['status'] == 'partial':
+        proof = f'<span>{esc(formal["text"])} {link(formal["source"], "Proof obligations")}</span>'
     source = ' ' + link(check['source'], 'Source') if check['source'] else ''
-    scale = check.get('scale')
-    scale_line = (f'<span class="detail-scale">{scale["runs"]} paired runs · '
-                  f'{round_hours(scale["core_hours"])} core-hours · {esc(scale["hardware"])}</span>'
-                  if scale else '')
-    links = [link(tool['repo'], 'Repository', 'button-link')]
+    scale_line = ''
+    if check['scale']:
+        runs, hours = paired_totals(check['scale'])
+        hours_label = 'core-hour' if round(hours) == 1 else 'core-hours'
+        scale_line = (f'<span class="detail-scale">{runs} paired runs · {round_hours(hours)} {hours_label} · '
+                      f'{esc(check["scale"]["hardware"])}</span>')
+    links = [link(tool['repo'], 'Repository', 'button-link'),
+             link(tool['repo'] + '/issues/new', 'Report an issue', 'button-link')]
     speed = ''
     measurements = ''
     if published(record):
@@ -218,31 +277,36 @@ def detail_row(tool, record, original, slug):
                  f'{esc(memory_text(record))}</p>')
         links.append(link(record['evidence_url'],
                           f'Evidence @ {commit_of(record["evidence_url"])}', 'button-link'))
+        if not re.fullmatch('[0-9a-f]{40}', revision):
+            raise ValueError('Pin the benchmark snapshot to a full commit SHA')
+        data_url = f'{tool["repo"]}/blob/{revision}/benchmarks/published.json'
         measurements = f'''
               <details class="measurements">
                 <summary>All {len(record['rows'])} measurements</summary>
+                <p class="benchmark-note">{link(data_url, 'Timing data @ ' + revision[:7])}</p>
 {render_table(record)}
               </details>'''
     elif tool['repo_benchmark_url']:
         links.append(link(tool['repo_benchmark_url'], 'Results in repository', 'button-link'))
+    description = f'<p class="detail-description">{esc(tool["description"])}</p>'
+    details = '\n                  '.join(block for block in (description, speed, credit_block(tool)) if block)
     return f'''          <tr class="detail-row" id="detail-{slug}" hidden>
             <td colspan="6">
               <div class="detail">
                 <div class="detail-main">
-                  <p class="detail-description">{esc(tool['description'])}</p>
-                  {speed}{credit_block(tool)}
+                  {details}
                   <div class="detail-links">{''.join(links)}</div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-{check_tone}">{ICONS[check_tone]}{esc(check_long)}</span><span>{esc(check['text'])}{source}</span>{scale_line}</dd></div>
-                  <div><dt>Formal verification</dt><dd><span class="status status-{formal_tone}">{ICONS[formal_tone]}{esc(formal_long)}</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-{check_tone}">{ICONS[check_tone]}{esc(check_long)}</span><span>{esc(check['text'])}{source}</span>{scale_line}</dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-{formal_tone}">{ICONS[formal_tone]}{esc(formal_long)}</span>{proof}</dd></div>
                 </dl>
               </div>{measurements}
             </td>
           </tr>'''
 
 
-def tool_rows(tool, record):
+def tool_rows(tool, record, revision):
     based = tool['based_on']
     original = based['name'] if based else 'the reference tool'
     slug = esc(tool['name'].lower())
@@ -266,7 +330,7 @@ def tool_rows(tool, record):
             {status_cell('col-formal', FORMAL, tool['formal']['status'])}
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
-{detail_row(tool, record, original, slug)}
+{detail_row(tool, record, original, slug, revision)}
         </tbody>'''
 
 
@@ -279,11 +343,13 @@ def load_records(directory):
 
 def render_homepage(template, directory, tools_path=TOOLS_FILE):
     records = load_records(directory)
+    revisions = json.loads((Path(directory) / 'sources.json').read_text())
     tools = load_tools(tools_path)
     comparisons = sum(len(r['rows']) for r in records.values() if published(r))
     styles = (ROOT / 'styles.css').read_bytes()
     values = {
-        'TOOL_ROWS': '\n'.join(tool_rows(t, records.get(t['benchmark'])) for t in tools),
+        'TOOL_ROWS': '\n'.join(tool_rows(t, records.get(t['benchmark']), revisions.get(t['benchmark'], ''))
+                               for t in tools),
         'SCALE_TICKS': scale_ticks(),
         'TOOL_COUNT': str(len(tools)),
         'TEST_SCALE': test_scale(tools),

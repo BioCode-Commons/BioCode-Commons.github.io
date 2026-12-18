@@ -13,7 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=68667bc4a8">
+  <link rel="stylesheet" href="styles.css?v=97a30cc5f1">
+  <noscript>
+    <style>
+      .demo, .chevron { display: none; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .tools-table .detail-row[hidden] { display: table-row !important; }
+      @media (max-width: 60rem) { .tools-table .detail-row[hidden] { display: block !important; } }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,33 +55,39 @@
             <a class="button button-ghost" href="https://github.com/BioCode-Commons">View on GitHub</a>
           </div>
         </div>
-        <figure class="demo" aria-hidden="true">
+        <figure class="demo" aria-label="Example output comparison">
           <div class="demo-head">
             <span class="demo-title"><b data-demo="tool"></b><span data-demo="format"></span></span>
-            <span class="demo-verdict">✓ identical</span>
+            <span class="demo-verdict">✓ matched</span>
           </div>
-          <div class="demo-run" data-role="original">
+          <div class="demo-run" aria-hidden="true" data-role="original">
             <div class="demo-label"><span data-demo="original"></span><span class="demo-state"></span></div>
             <div class="demo-bar"><i></i></div>
             <div class="demo-line"></div>
           </div>
-          <div class="demo-run" data-role="optimized">
+          <div class="demo-run" aria-hidden="true" data-role="optimized">
             <div class="demo-label"><span data-demo="optimized"></span><span class="demo-state"></span></div>
             <div class="demo-bar"><i></i></div>
             <div class="demo-line"></div>
           </div>
-          <div class="demo-foot"><span data-demo="summary"></span><span class="demo-dots"></span></div>
-          <figcaption>Shortened example output. Speed is the published median.</figcaption>
+          <div class="demo-foot">
+            <span data-demo="summary"></span>
+            <div class="demo-controls">
+              <span class="demo-dots"></span>
+              <button type="button" class="motion-toggle" aria-label="Pause animations">Pause</button>
+            </div>
+          </div>
+          <figcaption>Illustrative output. Speedup is the median of published measurements.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="values" aria-label="What we stand for">
       <div class="wrap values-grid">
-        <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for tools whose authors have moved on.</p></div>
+        <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for the software researchers rely on.</p></div>
         <div class="value"><span class="value-mark nt-c"></span><h2>Optimized</h2><p>Modern hardware and better algorithms.</p></div>
         <div class="value"><span class="value-mark nt-g"></span><h2>Verified</h2><p>Output checked against the original program.</p></div>
-        <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>Original authors and every contributor keep lasting credit.</p></div>
+        <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>We cite original authors and are building a record of contributions.</p></div>
       </div>
     </section>
 
@@ -81,7 +95,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="tools-title">Tools</h2>
-          <p class="section-meta">7 tools · 82 published benchmark comparisons · select a row for details</p>
+          <p class="section-meta">9 tools · 82 published timing comparisons · select a row for details</p>
         </div>
         <div class="table-card">
           <table class="tools-table">
@@ -93,7 +107,7 @@
                   <span class="th-label">Speedup vs original</span>
                   <span class="scale" aria-hidden="true"><span style="left:0.00%">1×</span><span style="left:21.53%">2×</span><span style="left:50.00%">5×</span><span style="left:71.53%">10×</span><span style="left:93.07%">20×</span></span>
                 </th>
-                <th scope="col" class="col-check">Same output</th>
+                <th scope="col" class="col-check">Output check</th>
                 <th scope="col" class="col-formal">Formal proof</th>
                 <th scope="col" class="col-more"><span class="visually-hidden">Details</span></th>
               </tr>
@@ -107,7 +121,7 @@
               </button>
             </th>
             <td class="col-origin"><span class="muted">New aligner</span></td>
-            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/Krinon#current-performance">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
+            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/Krinon/blob/4bba22cc8196140c63557b5f50951ae90db03525/README.md#current-performance">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
             <td class="col-check"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
@@ -117,11 +131,10 @@
               <div class="detail">
                 <div class="detail-main">
                   <p class="detail-description">An RNA-seq aligner with modular seed search, window clustering and alignment stitching, benchmarked against STAR.</p>
-                  
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/Krinon">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/Krinon#current-performance">Results in repository</a></div>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/Krinon">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/Krinon/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/Krinon/blob/4bba22cc8196140c63557b5f50951ae90db03525/README.md#current-performance">Results in repository</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span><span>No output comparison with STAR has been published yet.</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span><span>No output comparison with STAR has been published yet.</span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
@@ -137,8 +150,8 @@
               </button>
             </th>
             <td class="col-origin"><a href="https://github.com/bwa-mem2/bwa-mem2">BWA-MEM2 2.3</a><span class="credit">Vasimuddin et al., 2019</span></td>
-            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
-            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">95 whole genomes</span></td>
+            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
+            <td class="col-check"><span class="status status-ok" title="Matched on tested inputs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched</span><span class="status-amount">95 whole genomes</span></td>
             <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
@@ -148,10 +161,10 @@
                 <div class="detail-main">
                   <p class="detail-description">A drop-in replacement for bwa-mem2 mem that reads existing BWA-MEM2 indexes, and can go from paired FASTQ to a sorted, indexed BAM in one process.</p>
                   <p class="detail-credit"><span>Original work</span>BWA-MEM2 by Md. Vasimuddin, Sanchit Misra, Heng Li and Srinivas Aluru, building on BWA-MEM by Heng Li. <a href="https://doi.org/10.1109/IPDPS.2019.00041">Paper</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Results in repository</a></div>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md">Results in repository</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>105 BAMs from 95 whole-genome samples had the same records, in the same order, as stock BWA-MEM2. So did a full 30× HG002 run: all 835 million records. <a href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Source</a></span><span class="detail-scale">180 paired runs · ≈18,800 core-hours · AMD EPYC 9634 nodes, 32 and 80 threads</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched on tested inputs</span><span>BAM records matched BWA-MEM2 in the same order across 105 runs on 95 genomes. The count also includes 74 runs with an earlier build and a separate 30× HG002 comparison. <a href="https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md">Source</a></span><span class="detail-scale">180 paired runs · ≈19,800 core-hours · AMD EPYC 9634 nodes, 32 and 80 threads</span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
@@ -168,8 +181,8 @@
             </th>
             <td class="col-origin"><a href="https://github.com/Illumina/ExpansionHunter">ExpansionHunter 5.0.0</a><span class="credit">Dolzhenko et al., 2019</span></td>
             <td class="col-speed"><div class="speed" title="64 published comparisons against ExpansionHunter 5.0.0: 9.34× to 19.62× faster wall time, median 10.66×"><span class="speed-track"><span class="speed-range" style="left:69.41%;width:23.06%"></span><span class="speed-median" style="left:73.53%"></span></span><span class="speed-value">9.3–19.6×</span></div></td>
-            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">23 whole genomes</span></td>
-            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-check"><span class="status status-ok" title="Matched on tested inputs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched</span><span class="status-amount">23 whole genomes</span></td>
+            <td class="col-formal"><span class="status status-pending" title="Selected routines proved"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Partial</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
           <tr class="detail-row" id="detail-nuexpansionhunter" hidden>
@@ -177,16 +190,18 @@
               <div class="detail">
                 <div class="detail-main">
                   <p class="detail-description">A reimplementation of ExpansionHunter&#x27;s streaming mode for large repeat catalogs, estimating repeat sizes from BAM or CRAM files.</p>
-                  <p class="detail-speed"><strong>9.3–19.6×</strong> faster wall time than ExpansionHunter 5.0.0 (median 10.7×) · Peak RSS 82–91% lower</p><p class="detail-credit"><span>Original work</span>ExpansionHunter by Egor Dolzhenko and colleagues at Illumina. <a href="https://doi.org/10.1093/bioinformatics/btz431">Paper</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md">Evidence @ 51748b1</a></div>
+                  <p class="detail-speed"><strong>9.3–19.6×</strong> faster wall time than ExpansionHunter 5.0.0 (median 10.7×) · Peak RSS 82–91% lower</p>
+                  <p class="detail-credit"><span>Original work</span>ExpansionHunter by Egor Dolzhenko and colleagues at Illumina. <a href="https://doi.org/10.1093/bioinformatics/btz431">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md">Evidence @ 51748b1</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>64 runs on 23 whole genomes (39–77× coverage) matched the VCF, the JSON, the BAM header and the decoded BAM records of stock ExpansionHunter. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/main/docs/08_Benchmark.md">Source</a></span><span class="detail-scale">64 paired runs · ≈2,300 core-hours · AMD EPYC 9634 nodes, 4–32 threads</span></dd></div>
-                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched on tested inputs</span><span>All 64 completed pairs matched on VCF, JSON, BAM headers and decoded BAM records. The comparison ignores BAM record order. At 32 threads the original hit the memory limit on 9 of 21 genomes. Only completed pairs count toward speedups. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/docs/08_Benchmark.md">Source</a></span><span class="detail-scale">64 paired runs · ≈2,300 core-hours · AMD EPYC 9634 nodes, 4–32 threads</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-pending"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Selected routines proved</span><span>The proofs cover individual routines within stated bounds. They do not establish equivalence of the full program. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md">Proof obligations</a></span></dd></div>
                 </dl>
               </div>
               <details class="measurements">
                 <summary>All 64 measurements</summary>
+                <p class="benchmark-note"><a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/benchmarks/published.json">Timing data @ 8bee308</a></p>
         <div class="benchmark-table-wrap" role="region" aria-label="NuExpansionHunter benchmark results" tabindex="0">
           <table>
             <caption>NuExpansionHunter v1.1.0 versus stock ExpansionHunter v5.0.0 · GangSTR hg38 v13 (832,152 loci) · 64 completed whole-genome pairs across 23 genomes on AMD EPYC 9634 nodes with 188 GB RAM. Each pair used the same node, BAM, thread count and pinned CPUs. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md">v1.1.0 benchmark report</a></caption>
@@ -277,7 +292,7 @@
             </th>
             <td class="col-origin"><a href="https://mafft.cbrc.jp/alignment/software/">MAFFT 7.526</a><span class="credit">Katoh et al.</span></td>
             <td class="col-speed"><div class="speed" title="5 published comparisons against MAFFT 7.526: 3.04× to 10.91× faster wall time, median 4.24×"><span class="speed-track"><span class="speed-range" style="left:34.52%;width:39.71%"></span><span class="speed-median" style="left:44.88%"></span></span><span class="speed-value">3.0–10.9×</span></div></td>
-            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">5 datasets</span></td>
+            <td class="col-check"><span class="status status-ok" title="Matched on tested inputs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched</span><span class="status-amount">5 datasets</span></td>
             <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
@@ -286,16 +301,18 @@
               <div class="detail">
                 <div class="detail-main">
                   <p class="detail-description">MAFFT with the optimized FFT-NS-2 workflow from fast-mafft v10. The executable is still mafft.</p>
-                  <p class="detail-speed"><strong>3.0–10.9×</strong> faster wall time than MAFFT 7.526 (median 4.2×) · Peak RSS 22–68% lower</p><p class="detail-credit"><span>Original work</span>MAFFT by Kazutaka Katoh and collaborators. The optimized workflow is Yihan Hong’s fast-mafft v10. <a href="https://mafft.cbrc.jp/alignment/software/">Citation</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT/blob/4618b50d28fd59694541c60158b3a1be984e9687/BENCHMARKS.md">Evidence @ 4618b50</a></div>
+                  <p class="detail-speed"><strong>3.0–10.9×</strong> faster wall time than MAFFT 7.526 (median 4.2×) · Peak RSS 22–68% lower</p>
+                  <p class="detail-credit"><span>Original work</span>MAFFT by Kazutaka Katoh and collaborators. The optimized workflow is Yihan Hong’s fast-mafft v10. <a href="https://mafft.cbrc.jp/alignment/software/">Citation</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT/blob/4618b50d28fd59694541c60158b3a1be984e9687/BENCHMARKS.md">Evidence @ 4618b50</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>21 measured runs on 5 datasets (2 biological, 3 simulated) were byte-identical. Multithreaded runs can differ when an alignment exceeds 30,000 columns. <a href="https://github.com/BioCode-Commons/NuMAFFT/blob/main/BENCHMARKS.md">Source</a></span><span class="detail-scale">21 paired runs · 1 core-hours · Apple M1 Max, 1 and 4 threads</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched on tested inputs</span><span>Standard output matched byte for byte in all 21 runs on five datasets. Multithreaded runs can differ when an alignment exceeds 30,000 columns. <a href="https://github.com/BioCode-Commons/NuMAFFT/blob/7518240f47757d1c7ba87bef1f71a36ff230e1ee/BENCHMARKS.md">Source</a></span><span class="detail-scale">21 paired runs · ≈1 core-hour · Apple M1 Max, 1 and 4 threads</span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
               <details class="measurements">
                 <summary>All 5 measurements</summary>
+                <p class="benchmark-note"><a href="https://github.com/BioCode-Commons/NuMAFFT/blob/7518240f47757d1c7ba87bef1f71a36ff230e1ee/benchmarks/published.json">Timing data @ 7518240</a></p>
         <div class="benchmark-table-wrap" role="region" aria-label="NuMAFFT benchmark results" tabindex="0">
           <table>
             <caption>4 threads on Apple M1 Max; median of three runs. RSS is the largest child process.</caption>
@@ -326,7 +343,7 @@
             </th>
             <td class="col-origin"><a href="https://github.com/alexdobin/STAR">STAR 2.7.11b</a><span class="credit">Dobin et al., 2013</span></td>
             <td class="col-speed"><div class="speed" title="9 published comparisons against STAR 2.7.11b: 1.23× to 2.91× faster wall time, median 1.36×"><span class="speed-track"><span class="speed-range" style="left:6.53%;width:26.67%"></span><span class="speed-median" style="left:9.47%"></span></span><span class="speed-value">1.2–2.9×</span></div></td>
-            <td class="col-check"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-check"><span class="status status-pending" title="Checks passed on reported workloads"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Passed</span><span class="status-amount">9 workloads</span></td>
             <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
@@ -335,16 +352,18 @@
               <div class="detail">
                 <div class="detail-main">
                   <p class="detail-description">A reimplementation of STAR supporting single- and paired-end reads, two-pass mapping and STARsolo.</p>
-                  <p class="detail-speed"><strong>1.2–2.9×</strong> faster wall time than STAR 2.7.11b (median 1.4×) · Peak RSS 11–37% lower</p><p class="detail-credit"><span>Original work</span>STAR and STARsolo by Alexander Dobin and collaborators. <a href="https://doi.org/10.1093/bioinformatics/bts635">Paper</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md">Evidence @ 3da4657</a></div>
+                  <p class="detail-speed"><strong>1.2–2.9×</strong> faster wall time than STAR 2.7.11b (median 1.4×) · Peak RSS 11–37% lower</p>
+                  <p class="detail-credit"><span>Original work</span>STAR and STARsolo by Alexander Dobin and collaborators. <a href="https://doi.org/10.1093/bioinformatics/bts635">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md">Evidence @ 3da4657</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span><span>Output comparisons with STAR are planned and not yet published. <a href="https://github.com/BioCode-Commons/NuSTAR/blob/main/BENCHMARKS.md">Source</a></span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-pending"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Checks passed on reported workloads</span><span>NuSTAR reports passing checks on nine workloads. The report does not yet specify which comparisons used exact bytes or decoded records. <a href="https://github.com/BioCode-Commons/NuSTAR/blob/00467cd3f8fc8595f635d5c8ee35b26c9488411a/BENCHMARKS.md">Source</a></span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
               <details class="measurements">
                 <summary>All 9 measurements</summary>
+                <p class="benchmark-note"><a href="https://github.com/BioCode-Commons/NuSTAR/blob/00467cd3f8fc8595f635d5c8ee35b26c9488411a/benchmarks/published.json">Timing data @ 00467cd</a></p>
         <div class="benchmark-table-wrap" role="region" aria-label="NuSTAR benchmark results" tabindex="0">
           <table>
             <caption>32 threads on AMD EPYC 9634. <a href="https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md">Benchmark source</a>.</caption>
@@ -379,7 +398,7 @@
             </th>
             <td class="col-origin"><a href="https://github.com/Benson-Genomics-Lab/TRF">Tandem Repeats Finder 4.10.0</a><span class="credit">Benson, 1999</span></td>
             <td class="col-speed"><div class="speed" title="4 published comparisons against Tandem Repeats Finder 4.10.0: 4.35× to 6.22× faster wall time, median 5.07×"><span class="speed-track"><span class="speed-range" style="left:45.70%;width:11.08%"></span><span class="speed-median" style="left:50.46%"></span></span><span class="speed-value">4.4–6.2×</span></div></td>
-            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">3 human chromosomes</span></td>
+            <td class="col-check"><span class="status status-ok" title="Matched on tested inputs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched</span><span class="status-amount">3 human chromosomes</span></td>
             <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
             <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
           </tr>
@@ -388,16 +407,18 @@
               <div class="detail">
                 <div class="detail-main">
                   <p class="detail-description">TRF with faster period ranking and wraparound alignment. The executable is still trf and takes the same arguments.</p>
-                  <p class="detail-speed"><strong>4.4–6.2×</strong> faster wall time than Tandem Repeats Finder 4.10.0 (median 5.1×) · Peak RSS 0–1% higher</p><p class="detail-credit"><span>Original work</span>Tandem Repeats Finder by Gary Benson, with Yozen Hernandez, Yevgeniy Gelfand and Alfredo Rodriguez. <a href="https://doi.org/10.1093/nar/27.2.573">Paper</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF/blob/45f8f432b1f97661010e7ffdaa0e4efcfe690564/BENCHMARKS.md">Evidence @ 45f8f43</a></div>
+                  <p class="detail-speed"><strong>4.4–6.2×</strong> faster wall time than Tandem Repeats Finder 4.10.0 (median 5.1×) · Peak RSS 0–1% higher</p>
+                  <p class="detail-credit"><span>Original work</span>Tandem Repeats Finder by Gary Benson, with Yozen Hernandez, Yevgeniy Gelfand and Alfredo Rodriguez. <a href="https://doi.org/10.1093/nar/27.2.573">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF/issues/new">Report an issue</a><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF/blob/45f8f432b1f97661010e7ffdaa0e4efcfe690564/BENCHMARKS.md">Evidence @ 45f8f43</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>Whole chr1, chr20 and chr21 (360 Mb) in 9 configurations, plus a 61-case exact-output suite: output files, standard output, standard error and exit status matched byte for byte. <a href="https://github.com/BioCode-Commons/NuTRF/blob/main/BENCHMARKS.md">Source</a></span><span class="detail-scale">27 paired runs · 4 core-hours · AMD EPYC 9634, 1 core</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matched on tested inputs</span><span>Output files, standard output, standard error and exit status matched in 27 timed comparisons. A separate 61-case test suite also passed. <a href="https://github.com/BioCode-Commons/NuTRF/blob/240b8cd902b76248ee1211cd7531b2f8901295eb/BENCHMARKS.md">Source</a></span><span class="detail-scale">27 paired runs · ≈4 core-hours · AMD EPYC 9634, 1 core</span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
               <details class="measurements">
                 <summary>All 4 measurements</summary>
+                <p class="benchmark-note"><a href="https://github.com/BioCode-Commons/NuTRF/blob/240b8cd902b76248ee1211cd7531b2f8901295eb/benchmarks/published.json">Timing data @ 240b8cd</a></p>
         <div class="benchmark-table-wrap" role="region" aria-label="NuTRF benchmark results" tabindex="0">
           <table>
             <caption>1 core on AMD EPYC 9634; median of three runs.</caption>
@@ -437,10 +458,70 @@
                 <div class="detail-main">
                   <p class="detail-description">The BioCode Commons edition of VCFtools, the C++ and Perl toolkit for filtering and summarizing VCF files. The current release is the upstream implementation.</p>
                   <p class="detail-credit"><span>Original work</span>VCFtools by Adam Auton and Anthony Marcketta, with the Perl module by Petr Danecek. <a href="https://doi.org/10.1093/bioinformatics/btr330">Paper</a></p>
-                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuVCFtools">Repository</a></div>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuVCFtools">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuVCFtools/issues/new">Report an issue</a></div>
                 </div>
                 <dl class="detail-checks">
-                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>No changes to compare yet</span><span>No changes to the upstream code yet, so there is nothing to compare.</span></dd></div>
+                  <div><dt>Output comparison</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>No changes to compare yet</span><span>No changes to the upstream code yet, so there is nothing to compare.</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-rugatk">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-rugatk">
+                <span class="tool-name">RuGATK</span>
+                <span class="tool-task">Variant analysis</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/broadinstitute/gatk/tree/0cde69eed30339f5978cbb1ac6e5cf3662f9e1f8">GATK 4.7.0.0</a><span class="credit">GATK contributors</span></td>
+            <td class="col-speed"><span class="muted">Not yet published</span></td>
+            <td class="col-check"><span class="status status-pending" title="Selected components tested"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Partial</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-rugatk" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">An incremental Rust port of GATK for processing sequencing reads and variants.</p>
+                  <p class="detail-credit"><span>Original work</span>GATK 4.7.0.0 by the GATK contributors. <a href="https://github.com/broadinstitute/gatk">Upstream repository</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/RuGATK">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/RuGATK/issues/new">Report an issue</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Output comparison</dt><dd><span class="status status-pending"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Selected components tested</span><span>Tests compare selected components against GATK. Coverage varies by command. <a href="https://github.com/BioCode-Commons/RuGATK/blob/39ee6200f46028cee3f9c155fa6908d2a7fbbe88/README.md">Source</a></span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-ruhtsjdk">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-ruhtsjdk">
+                <span class="tool-name">RuHTSJDK</span>
+                <span class="tool-task">Genomic file I/O</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/samtools/htsjdk/tree/fb578787cd8aa2f5b3900b0f3150993d5841e013">HTSJDK 5.0.0</a><span class="credit">HTSJDK contributors</span></td>
+            <td class="col-speed"><span class="muted">Not yet published</span></td>
+            <td class="col-check"><span class="status status-pending" title="Known compatibility gaps"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Gaps</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-ruhtsjdk" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">A Rust port of the HTSJDK library for reading and writing genomic data, used by RuGATK.</p>
+                  <p class="detail-credit"><span>Original work</span>HTSJDK 5.0.0 by the HTSJDK contributors. <a href="https://github.com/samtools/htsjdk">Upstream repository</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/RuHTSJDK">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/RuHTSJDK/issues/new">Report an issue</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Output comparison</dt><dd><span class="status status-pending"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" /></svg>Known compatibility gaps</span><span>The project documents compatibility gaps in CRAM indexing and expression handling. <a href="https://github.com/BioCode-Commons/RuHTSJDK/blob/f3a1522d0d4efe1b9fd493b7022f0c6e0092dcc2/README.md">Source</a></span></dd></div>
                   <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
                 </dl>
               </div>
@@ -449,7 +530,7 @@
         </tbody>
           </table>
         </div>
-        <p class="table-note">Speedup: bar shows the range of wall-time ratios across published comparisons (log scale), and the dot shows the median. Every figure links to evidence pinned to a commit.</p>
+        <p class="table-note">Each bar shows the range of speedups on a log scale. The dot marks the median. Expand a tool for measurements, output checks and source reports.</p>
       </div>
     </section>
 
@@ -463,29 +544,29 @@
             <div class="verify-visual" aria-hidden="true">
               <span class="file">original</span><span class="op">=</span><span class="file file-new">optimized</span>
             </div>
-            <h3>Real-data testing</h3>
-            <p>Both versions run on the same real datasets. Outputs must match, byte for byte or record for record.</p>
-<div class="scale-stats"><div><strong>≈21,100</strong><span>core-hours</span></div><div><strong>292</strong><span>paired runs</span></div><div><strong>4</strong><span>tools, every output identical</span></div></div>
-<table class="scale-table"><thead><tr><th scope="col">Tool</th><th scope="col">Data</th><th scope="col" class="num">Runs</th><th scope="col" class="num">Core-hours</th></tr></thead><tbody><tr><th scope="row">NuBWA</th><td>95 whole genomes, FASTQ to sorted BAM, plus a full 30× HG002 (415 M read pairs)<span>AMD EPYC 9634 nodes, 32 and 80 threads</span></td><td class="num" data-label="runs">180</td><td class="num" data-label="core-hours">≈18,800</td></tr>
-<tr><th scope="row">NuExpansionHunter</th><td>23 whole genomes at 39–77× coverage, 832,152 repeat loci each<span>AMD EPYC 9634 nodes, 4–32 threads</span></td><td class="num" data-label="runs">64</td><td class="num" data-label="core-hours">≈2,300</td></tr>
-<tr><th scope="row">NuMAFFT</th><td>5 alignments of 579 to 7,350 sequences<span>Apple M1 Max, 1 and 4 threads</span></td><td class="num" data-label="runs">21</td><td class="num" data-label="core-hours">1</td></tr>
-<tr><th scope="row">NuTRF</th><td>Whole chr1, chr20 and chr21 (360 Mb), plus a 61-case exact-output suite<span>AMD EPYC 9634, 1 core</span></td><td class="num" data-label="runs">27</td><td class="num" data-label="core-hours">4</td></tr></tbody></table>
-            <p class="scale-note">Published so far. Runs pair the original and our version on the same input, hardware and thread count. Core-hours are wall time × threads for both versions, summed from each repository's benchmark tables.</p>
+            <h3>Output testing</h3>
+            <p>We run both programs on the same inputs and compare the outputs byte for byte or record by record. Each report describes what matched and where the comparison applies.</p>
           </article>
           <article class="verify-card">
             <div class="verify-visual" aria-hidden="true">
-              <span class="proof">∀ input: f′(x) = f(x)</span>
+              <span class="proof">∀ x ∈ D, f′(x) = f(x)</span>
             </div>
             <h3>Formal verification</h3>
-            <p>Proofs that optimized routines compute exactly what the originals do, for every input within stated bounds.</p>
-            <span class="pill pill-pending">In progress</span>
+            <p>A proof covers every input within its stated bounds. NuExpansionHunter has proofs for selected routines. The scope of each proof is listed in the project report.</p>
+            <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md">NuExpansionHunter proof obligations</a>
           </article>
         </div>
+        <article class="verify-card verify-card-scale">
+          <h3>Matching outputs on tested inputs</h3>
+<div class="scale-stats"><div><strong>≈22,100</strong><span>core-hours</span></div><div><strong>292</strong><span>paired runs</span></div><div><strong>4</strong><span>tools with matched outputs</span></div></div>
+<table class="scale-table" aria-label="Paired runs with matching outputs"><thead><tr><th scope="col">Tool</th><th scope="col">Data</th><th scope="col" class="num">Pairs</th><th scope="col" class="num">Core-hours</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md">NuBWA</a></th><td>95 whole genomes (105 runs), 74 earlier runs and one 30× HG002 run<span>AMD EPYC 9634 nodes, 32 and 80 threads</span></td><td class="num" data-label="pairs">180</td><td class="num" data-label="core-hours">≈19,800</td></tr><tr><th scope="row"><a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/docs/08_Benchmark.md">NuExpansionHunter</a></th><td>23 whole genomes at 39–77× coverage, 832,152 repeat loci each<span>AMD EPYC 9634 nodes, 4–32 threads</span></td><td class="num" data-label="pairs">64</td><td class="num" data-label="core-hours">≈2,300</td></tr><tr><th scope="row"><a href="https://github.com/BioCode-Commons/NuMAFFT/blob/7518240f47757d1c7ba87bef1f71a36ff230e1ee/BENCHMARKS.md">NuMAFFT</a></th><td>5 alignments (2 biological, 3 simulated), 579 to 7,350 sequences<span>Apple M1 Max, 1 and 4 threads</span></td><td class="num" data-label="pairs">21</td><td class="num" data-label="core-hour">≈1</td></tr><tr><th scope="row"><a href="https://github.com/BioCode-Commons/NuTRF/blob/240b8cd902b76248ee1211cd7531b2f8901295eb/BENCHMARKS.md">NuTRF</a></th><td>Human chromosomes 1, 20 and 21 (360 Mb), 9 configurations<span>AMD EPYC 9634, 1 core</span></td><td class="num" data-label="pairs">27</td><td class="num" data-label="core-hours">≈4</td></tr></tbody></table>
+          <p class="scale-note">Each pair compares both programs on the same input. Counts include repeat runs, so they differ from the timing rows above. Estimated core-hours sum elapsed time × threads for both programs before rounding. For NuMAFFT and NuTRF, we multiply the reported median times by three to account for repeated runs.</p>
+        </article>
         <ol class="pipeline" aria-label="How a tool moves through the process">
           <li><span>01</span>Pinned upstream release</li>
           <li><span>02</span>Refactor &amp; optimize</li>
           <li><span>03</span>Human review</li>
-          <li><span>04</span>Real-data testing</li>
+          <li><span>04</span>Output testing</li>
           <li><span>05</span>Published evidence</li>
         </ol>
       </div>
@@ -497,17 +578,17 @@
         <div class="involved-grid">
           <a class="involved-card" href="#tools">
             <h3>Use the tools</h3>
-            <p>Same command lines. Report any output difference.</p>
+            <p>Find a repository, check compatibility or report a difference in output.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="involved-card" href="https://github.com/BioCode-Commons">
+          <a class="involved-card" href="https://github.com/BioCode-Commons/BioCode-Commons.github.io/issues/new?title=Tool%20maintenance%20inquiry">
             <h3>Maintain a tool?</h3>
-            <p>We’d like to help sustain it, with you involved.</p>
+            <p>Open a public GitHub issue to discuss working together.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="involved-card" href="https://github.com/BioCode-Commons">
+          <a class="involved-card" href="https://github.com/search?q=org%3ABioCode-Commons+is%3Aopen&amp;type=issues">
             <h3>Contribute</h3>
-            <p>Fixes, tests, data and speedups, all credited.</p>
+            <p>Browse open issues across our projects to find fixes and tests to work on.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -518,7 +599,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="brand brand-small"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="34" height="9" rx="4.5" fill="#2fbf71"/><rect x="18" y="21" width="40" height="9" rx="4.5" fill="#3d8bfd"/><rect x="10" y="34" width="32" height="9" rx="4.5" fill="#f2a93b"/><rect x="22" y="47" width="36" height="9" rx="4.5" fill="#ef5b5b"/></svg>BioCode Commons</span>
-      <span>Open source. Each tool keeps its original license.</span>
+      <span>See each repository for license terms.</span>
     </div>
   </footer>
 
@@ -539,38 +620,63 @@
       });
     });
 
+    // The headline and example share one pause control.
+    var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motion = document.querySelector('.motion-toggle');
+    function updateMotionButton() {
+      motion.textContent = paused ? 'Play' : 'Pause';
+      motion.setAttribute('aria-label', motion.textContent + ' animations');
+    }
+    updateMotionButton();
+
     // Rotating first word of the headline.
     (function () {
       var box = document.querySelector('.rotator');
-      if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!box) return;
       var word = box.querySelector('.rotator-word');
       var words = box.getAttribute('data-words').split('|');
-      var probe = document.createElement('span');
-      probe.className = 'rotator-probe';
-      box.parentNode.appendChild(probe);
-      function widthOf(text) { probe.textContent = text; return probe.getBoundingClientRect().width; }
+      // Measure the visible word itself. A separate nowrap probe can widen the page.
+      function fitWord() {
+        // Relative units track the heading immediately when the viewport changes.
+        box.style.width = word.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize) + 'em';
+      }
       var i = 0;
-      box.style.width = widthOf(words[0]) + 'px';
+      fitWord();
+      if (document.fonts) document.fonts.ready.then(fitWord);
+      function endTransition() { box.classList.remove('is-changing'); }
+      addEventListener('resize', endTransition);
+      box.addEventListener('transitionend', function (event) {
+        if (event.propertyName === 'width') endTransition();
+      });
       setInterval(function () {
+        if (paused) return;
         i = (i + 1) % words.length;
         word.classList.add('is-out');
         setTimeout(function () {
+          box.classList.add('is-changing');
           word.textContent = words[i];
-          box.style.width = widthOf(words[i]) + 'px';
+          fitWord();
           word.classList.remove('is-out');
           word.classList.add('is-in');
           requestAnimationFrame(function () { requestAnimationFrame(function () { word.classList.remove('is-in'); }); });
         }, 280);
       }, 2800);
-      addEventListener('resize', function () { box.style.width = widthOf(words[i]) + 'px'; });
     })();
 
-    // Hero demo: published tools write the same output as the original, faster.
+    // Illustrate the output checks alongside measured median speedups.
     (function () {
       var slides = [{"tool":"NuExpansionHunter","original":"ExpansionHunter 5.0.0","format":"VCF record","line":"chr4 3074877 . C \u003cSTR17\u003e,\u003cSTR21\u003e . PASS REPID=HTT;RU=CAG GT:REPCN 1/2:17/21","speedup":10.7,"amount":"23 whole genomes"},{"tool":"NuMAFFT","original":"MAFFT 7.526","format":"aligned FASTA","line":"\u003eseq_0042  aucgg-cuaag--ucgauuc-agcu-gaucc-ga","speedup":4.2,"amount":"5 datasets"},{"tool":"NuTRF","original":"Tandem Repeats Finder 4.10.0","format":".dat record","line":"10001 10468 6 78.0 6 95 3 801 33 50 0 16 1.46 TAACCC","speedup":5.1,"amount":"3 human chromosomes"}];
       var demo = document.querySelector('.demo');
-      if (!demo || !slides.length) return;
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!slides.length) {
+        demo.hidden = true;
+        paused = true;
+        return;
+      }
+      motion.addEventListener('click', function () {
+        paused = !paused;
+        updateMotionButton();
+        show(index);
+      });
       var runs = demo.querySelectorAll('.demo-run');
       var dots = demo.querySelector('.demo-dots');
       var BASE = 4.2;  // seconds for the original to finish
@@ -579,7 +685,7 @@
       slides.forEach(function (slide, n) {
         var dot = document.createElement('button');
         dot.type = 'button';
-        dot.tabIndex = -1;
+        dot.setAttribute('aria-label', 'Show ' + slide.tool + ' example');
         dot.addEventListener('click', function () { show(n); });
         dots.appendChild(dot);
       });
@@ -611,8 +717,10 @@
         demo.querySelector('[data-demo="original"]').textContent = slide.original;
         demo.querySelector('[data-demo="optimized"]').textContent = slide.tool;
         demo.querySelector('[data-demo="summary"]').textContent =
-          'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
-        Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === n); });
+          'median ' + slide.speedup + '× faster · matched on ' + slide.amount;
+        Array.prototype.forEach.call(dots.children, function (d, k) {
+          d.setAttribute('aria-pressed', String(k === n));
+        });
         demo.classList.remove('is-done');
         var durations = [BASE, Math.max(BASE / slide.speedup, 0.3)];
         var chars = [];
@@ -629,7 +737,7 @@
           var t = (now - start) / 1000;
           var finished = 0;
           runs.forEach(function (run, r) {
-            var p = still ? 1 : Math.min(t / durations[r], 1);
+            var p = paused ? 1 : Math.min(t / durations[r], 1);
             run.querySelector('.demo-bar i').style.width = (p * 100) + '%';
             var shown = Math.round(p * chars[r].length);
             for (var k = 0; k < chars[r].length; k++) chars[r][k].classList.toggle('on', k < shown);
@@ -643,7 +751,7 @@
           });
           if (finished === runs.length) {
             demo.classList.add('is-done');
-            if (!still) timer = setTimeout(function () { show((index + 1) % slides.length); }, 3200);
+            if (!paused) timer = setTimeout(function () { show((index + 1) % slides.length); }, 3200);
             return;
           }
           frame = requestAnimationFrame(tick);
@@ -664,7 +772,7 @@
         var tallLine = 0, tallSummary = 0, tallTitle = 0;
         slides.forEach(function (slide) {
           line.textContent = slide.line;
-          summary.textContent = 'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
+          summary.textContent = 'median ' + slide.speedup + '× faster · matched on ' + slide.amount;
           tool.textContent = slide.tool; format.textContent = slide.format;
           tallLine = Math.max(tallLine, line.getBoundingClientRect().height);
           tallSummary = Math.max(tallSummary, summary.getBoundingClientRect().height);

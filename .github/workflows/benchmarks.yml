@@ -7,7 +7,16 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['benchmarks/**', 'scripts/**', 'build.py', 'template.html', '.github/workflows/benchmarks.yml']
+    paths:
+      - 'benchmarks/**'
+      - 'content/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'build.py'
+      - 'template.html'
+      - 'styles.css'
+      - 'favicon.svg'
+      - '.github/workflows/benchmarks.yml'
 permissions:
   contents: read
 concurrency:
@@ -37,6 +46,7 @@ jobs:
         with:
           path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

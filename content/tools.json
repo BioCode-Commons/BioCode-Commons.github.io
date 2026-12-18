@@ -1,5 +1,5 @@
 {
-  "_comment": "Tool registry for the homepage. Listed alphabetically: the site gives no tool priority. Claims in output_check must be supported by the linked source. Speed figures come only from validated records in benchmarks/ (key: benchmark); tools without a record show none. credit: the original authors, quoted from each repository’s acknowledgments or citation section. output_check.amount: how much data the published output check covered. demo: a shortened example output line for the hero animation (illustrative, not a measured record). output_check.scale: the published runs behind the output check. runs counts paired runs (original and ours on the same input); core_hours is wall time × threads for both versions, summed from the repository tables and rounded.",
+  "_comment": "List tools alphabetically. Use the original project's authors or contributor group for credit. Speeds use validated benchmark feeds. Demo lines illustrate the output format. Output checks use separately reviewed, pinned reports. Each timing batch covers distinct pairs or configurations at one thread count. Seconds total both columns separately for one repetition (sum of medians for repeated measurements). Count all repetitions.",
   "tools": [
     {
       "name": "Krinon",
@@ -8,7 +8,7 @@
       "repo": "https://github.com/BioCode-Commons/Krinon",
       "description": "An RNA-seq aligner with modular seed search, window clustering and alignment stitching, benchmarked against STAR.",
       "benchmark": null,
-      "repo_benchmark_url": "https://github.com/BioCode-Commons/Krinon#current-performance",
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/Krinon/blob/4bba22cc8196140c63557b5f50951ae90db03525/README.md#current-performance",
       "output_check": {
         "status": "not_published",
         "text": "No output comparison with STAR has been published yet.",
@@ -32,17 +32,57 @@
       "repo": "https://github.com/BioCode-Commons/NuBWA",
       "description": "A drop-in replacement for bwa-mem2 mem that reads existing BWA-MEM2 indexes, and can go from paired FASTQ to a sorted, indexed BAM in one process.",
       "benchmark": null,
-      "repo_benchmark_url": "https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md",
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md",
       "output_check": {
         "status": "identical",
-        "text": "105 BAMs from 95 whole-genome samples had the same records, in the same order, as stock BWA-MEM2. So did a full 30× HG002 run: all 835 million records.",
-        "source": "https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md",
+        "text": "BAM records matched BWA-MEM2 in the same order across 105 runs on 95 genomes. The count also includes 74 runs with an earlier build and a separate 30× HG002 comparison.",
+        "source": "https://github.com/BioCode-Commons/NuBWA/blob/2795f5074c9efd75b374e7f3397b29db66305e01/BENCHMARK.md",
         "amount": "95 whole genomes",
         "scale": {
-          "data": "95 whole genomes, FASTQ to sorted BAM, plus a full 30× HG002 (415 M read pairs)",
-          "runs": 180,
-          "core_hours": 18800,
-          "hardware": "AMD EPYC 9634 nodes, 32 and 80 threads"
+          "data": "95 whole genomes (105 runs), 74 earlier runs and one 30× HG002 run",
+          "hardware": "AMD EPYC 9634 nodes, 32 and 80 threads",
+          "batches": [
+            {
+              "label": "Node group 1",
+              "threads": 32,
+              "pairs": 42,
+              "baseline_seconds": 345644,
+              "candidate_seconds": 66773,
+              "repeats": 1
+            },
+            {
+              "label": "Node group 2",
+              "threads": 32,
+              "pairs": 32,
+              "baseline_seconds": 305772,
+              "candidate_seconds": 60832,
+              "repeats": 1
+            },
+            {
+              "label": "Node group 3",
+              "threads": 32,
+              "pairs": 31,
+              "baseline_seconds": 257281,
+              "candidate_seconds": 49803,
+              "repeats": 1
+            },
+            {
+              "label": "Earlier build",
+              "threads": 80,
+              "pairs": 74,
+              "baseline_seconds": 364290,
+              "candidate_seconds": 87295,
+              "repeats": 1
+            },
+            {
+              "label": "HG002",
+              "threads": 32,
+              "pairs": 1,
+              "baseline_seconds": 11345.29,
+              "candidate_seconds": 1693.01,
+              "repeats": 1
+            }
+          ]
         }
       },
       "formal": {
@@ -69,18 +109,52 @@
       "repo_benchmark_url": null,
       "output_check": {
         "status": "identical",
-        "text": "64 runs on 23 whole genomes (39–77× coverage) matched the VCF, the JSON, the BAM header and the decoded BAM records of stock ExpansionHunter.",
-        "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/main/docs/08_Benchmark.md",
+        "text": "All 64 completed pairs matched on VCF, JSON, BAM headers and decoded BAM records. The comparison ignores BAM record order. At 32 threads the original hit the memory limit on 9 of 21 genomes. Only completed pairs count toward speedups.",
+        "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/docs/08_Benchmark.md",
         "amount": "23 whole genomes",
         "scale": {
           "data": "23 whole genomes at 39–77× coverage, 832,152 repeat loci each",
-          "runs": 64,
-          "core_hours": 2300,
-          "hardware": "AMD EPYC 9634 nodes, 4–32 threads"
+          "hardware": "AMD EPYC 9634 nodes, 4–32 threads",
+          "batches": [
+            {
+              "label": "4 threads",
+              "threads": 4,
+              "pairs": 8,
+              "baseline_seconds": 180583,
+              "candidate_seconds": 18470.83,
+              "repeats": 1
+            },
+            {
+              "label": "8 threads",
+              "threads": 8,
+              "pairs": 21,
+              "baseline_seconds": 270262,
+              "candidate_seconds": 26397.75,
+              "repeats": 1
+            },
+            {
+              "label": "16 threads",
+              "threads": 16,
+              "pairs": 23,
+              "baseline_seconds": 165676,
+              "candidate_seconds": 14985.51,
+              "repeats": 1
+            },
+            {
+              "label": "32 threads",
+              "threads": 32,
+              "pairs": 12,
+              "baseline_seconds": 69727,
+              "candidate_seconds": 3663.49,
+              "repeats": 1
+            }
+          ]
         }
       },
       "formal": {
-        "status": "not_published"
+        "status": "partial",
+        "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md",
+        "text": "The proofs cover individual routines within stated bounds. They do not establish equivalence of the full program."
       },
       "credit": {
         "short": "Dolzhenko et al.",
@@ -106,14 +180,30 @@
       "repo_benchmark_url": null,
       "output_check": {
         "status": "identical",
-        "text": "21 measured runs on 5 datasets (2 biological, 3 simulated) were byte-identical. Multithreaded runs can differ when an alignment exceeds 30,000 columns.",
-        "source": "https://github.com/BioCode-Commons/NuMAFFT/blob/main/BENCHMARKS.md",
+        "text": "Standard output matched byte for byte in all 21 runs on five datasets. Multithreaded runs can differ when an alignment exceeds 30,000 columns.",
+        "source": "https://github.com/BioCode-Commons/NuMAFFT/blob/7518240f47757d1c7ba87bef1f71a36ff230e1ee/BENCHMARKS.md",
         "amount": "5 datasets",
         "scale": {
-          "data": "5 alignments of 579 to 7,350 sequences",
-          "runs": 21,
-          "core_hours": 1,
-          "hardware": "Apple M1 Max, 1 and 4 threads"
+          "data": "5 alignments (2 biological, 3 simulated), 579 to 7,350 sequences",
+          "hardware": "Apple M1 Max, 1 and 4 threads",
+          "batches": [
+            {
+              "label": "Single-threaded",
+              "threads": 1,
+              "pairs": 2,
+              "baseline_seconds": 42.863,
+              "candidate_seconds": 13.412,
+              "repeats": 3
+            },
+            {
+              "label": "Multithreaded",
+              "threads": 4,
+              "pairs": 5,
+              "baseline_seconds": 259.853,
+              "candidate_seconds": 31.713,
+              "repeats": 3
+            }
+          ]
         }
       },
       "formal": {
@@ -142,10 +232,10 @@
       "benchmark": "NuSTAR",
       "repo_benchmark_url": null,
       "output_check": {
-        "status": "not_published",
-        "text": "Output comparisons with STAR are planned and not yet published.",
-        "source": "https://github.com/BioCode-Commons/NuSTAR/blob/main/BENCHMARKS.md",
-        "amount": null,
+        "status": "passed",
+        "text": "NuSTAR reports passing checks on nine workloads. The report does not yet specify which comparisons used exact bytes or decoded records.",
+        "source": "https://github.com/BioCode-Commons/NuSTAR/blob/00467cd3f8fc8595f635d5c8ee35b26c9488411a/BENCHMARKS.md",
+        "amount": "9 workloads",
         "scale": null
       },
       "formal": {
@@ -172,14 +262,22 @@
       "repo_benchmark_url": null,
       "output_check": {
         "status": "identical",
-        "text": "Whole chr1, chr20 and chr21 (360 Mb) in 9 configurations, plus a 61-case exact-output suite: output files, standard output, standard error and exit status matched byte for byte.",
-        "source": "https://github.com/BioCode-Commons/NuTRF/blob/main/BENCHMARKS.md",
+        "text": "Output files, standard output, standard error and exit status matched in 27 timed comparisons. A separate 61-case test suite also passed.",
+        "source": "https://github.com/BioCode-Commons/NuTRF/blob/240b8cd902b76248ee1211cd7531b2f8901295eb/BENCHMARKS.md",
         "amount": "3 human chromosomes",
         "scale": {
-          "data": "Whole chr1, chr20 and chr21 (360 Mb), plus a 61-case exact-output suite",
-          "runs": 27,
-          "core_hours": 4,
-          "hardware": "AMD EPYC 9634, 1 core"
+          "data": "Human chromosomes 1, 20 and 21 (360 Mb), 9 configurations",
+          "hardware": "AMD EPYC 9634, 1 core",
+          "batches": [
+            {
+              "label": "Chromosome benchmarks",
+              "threads": 1,
+              "pairs": 9,
+              "baseline_seconds": 3807.4,
+              "candidate_seconds": 686.1,
+              "repeats": 3
+            }
+          ]
         }
       },
       "formal": {
@@ -222,6 +320,64 @@
         "text": "VCFtools by Adam Auton and Anthony Marcketta, with the Perl module by Petr Danecek.",
         "paper": "https://doi.org/10.1093/bioinformatics/btr330",
         "year": 2011
+      },
+      "demo": null
+    },
+    {
+      "name": "RuGATK",
+      "task": "Variant analysis",
+      "based_on": {
+        "name": "GATK 4.7.0.0",
+        "url": "https://github.com/broadinstitute/gatk/tree/0cde69eed30339f5978cbb1ac6e5cf3662f9e1f8"
+      },
+      "repo": "https://github.com/BioCode-Commons/RuGATK",
+      "description": "An incremental Rust port of GATK for processing sequencing reads and variants.",
+      "benchmark": null,
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "partial",
+        "text": "Tests compare selected components against GATK. Coverage varies by command.",
+        "source": "https://github.com/BioCode-Commons/RuGATK/blob/39ee6200f46028cee3f9c155fa6908d2a7fbbe88/README.md",
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "GATK contributors",
+        "text": "GATK 4.7.0.0 by the GATK contributors.",
+        "paper": "https://github.com/broadinstitute/gatk",
+        "year": null
+      },
+      "demo": null
+    },
+    {
+      "name": "RuHTSJDK",
+      "task": "Genomic file I/O",
+      "based_on": {
+        "name": "HTSJDK 5.0.0",
+        "url": "https://github.com/samtools/htsjdk/tree/fb578787cd8aa2f5b3900b0f3150993d5841e013"
+      },
+      "repo": "https://github.com/BioCode-Commons/RuHTSJDK",
+      "description": "A Rust port of the HTSJDK library for reading and writing genomic data, used by RuGATK.",
+      "benchmark": null,
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "differences",
+        "text": "The project documents compatibility gaps in CRAM indexing and expression handling.",
+        "source": "https://github.com/BioCode-Commons/RuHTSJDK/blob/f3a1522d0d4efe1b9fd493b7022f0c6e0092dcc2/README.md",
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "HTSJDK contributors",
+        "text": "HTSJDK 5.0.0 by the HTSJDK contributors.",
+        "paper": "https://github.com/samtools/htsjdk",
+        "year": null
       },
       "demo": null
     }
