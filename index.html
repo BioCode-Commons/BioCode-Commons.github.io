@@ -1,631 +1,688 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BioCode Commons — Verifiable Infrastructure for Open-Source Bioinformatics</title>
-
-  <!-- Tailwind CSS & Google Fonts -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioCode Commons</title>
+  <meta name="description" content="Widely used bioinformatics tools, maintained, made faster, and checked against the original programs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BioCode Commons">
+  <meta property="og:description" content="Faster tools. Same answers. Widely used bioinformatics software, maintained, sped up and checked against the original.">
+  <meta name="theme-color" content="#0b1a28">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              slate: '#2C3529',       // Deep Forest Slate (Primary Dark & Lines)
-              sage: '#4E6E4C',        // Eucalyptus Sage (Status & Active Highlights)
-              sageHover: '#3D5A3B',
-              gold: '#C5A059',        // Champagne Gold (Verified Seals & Metrics)
-              goldDark: '#B28E46',
-              oatmeal: '#EFECE6',     // Warm Oatmeal (Surfaces)
-              oatmealDark: '#E4DFD5',
-              canvas: '#F8F6F0',      // Soft Canvas for Inner Surfaces
-              border: '#D5CDBC'       // Muted Border Slate
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      background-color: #FFFFFF;
-      color: #2C3529;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .modal-backdrop {
-      background-color: rgba(44, 53, 41, 0.7);
-      backdrop-filter: blur(4px);
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #EFECE6;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2C3529;
-      border-radius: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=68667bc4a8">
 </head>
-<body class="font-sans antialiased text-base selection:bg-brand-sage selection:text-white bg-white">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ================= Navigation Header ================= -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 bg-brand-slate text-white rounded flex items-center justify-center font-display font-bold text-xl group-hover:bg-brand-sage transition-colors border border-brand-gold shadow-sm">
-          <svg class="w-5 h-5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="font-display text-xl font-bold text-brand-slate tracking-tight leading-none">BioCode Commons</span>
-            <span class="inline-flex items-center gap-1 bg-brand-oatmeal border border-brand-gold px-1.5 py-0.5 rounded text-[10px] font-bold text-brand-slate uppercase">
-              <svg class="w-2.5 h-2.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Shield Verified
-            </span>
-          </div>
-          <span class="text-xs font-semibold text-brand-sage tracking-wider uppercase mt-1">Non-Profit Foundation Initiative</span>
-        </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="34" height="9" rx="4.5" fill="#2fbf71"/><rect x="18" y="21" width="40" height="9" rx="4.5" fill="#3d8bfd"/><rect x="10" y="34" width="32" height="9" rx="4.5" fill="#f2a93b"/><rect x="22" y="47" width="36" height="9" rx="4.5" fill="#ef5b5b"/></svg>
+        BioCode Commons
       </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-8 font-medium text-brand-slate text-base">
-        <a href="#vision" class="hover:text-brand-sage transition-colors py-2">Vision</a>
-        <a href="#approach" class="hover:text-brand-sage transition-colors py-2">Our Approach</a>
-        <a href="#benchmarks" class="hover:text-brand-sage transition-colors py-2">Live Benchmarks</a>
-        <a href="#governance" class="hover:text-brand-sage transition-colors py-2">Community & NGO</a>
+      <nav aria-label="Main">
+        <a href="#tools">Tools</a>
+        <a href="#verification">Verification</a>
+        <a href="#involved">Get involved</a>
+        <a class="nav-github" href="https://github.com/BioCode-Commons">GitHub</a>
       </nav>
-
-      <!-- Action Buttons -->
-      <div class="hidden sm:flex items-center gap-4">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2.5 text-brand-slate hover:text-brand-sage transition-colors" title="GitHub Repository">
-          <i class="fa-brands fa-github text-xl"></i>
-        </a>
-        <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-5 py-2.5 rounded border-2 border-brand-slate transition-all shadow-sm hover:shadow">
-          Nominate a Tool
-        </button>
-      </div>
-
-      <!-- Mobile Menu Toggle -->
-      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-brand-slate hover:text-brand-sage text-2xl" aria-label="Toggle Navigation">
-        <i class="fa-solid fa-bars" id="menu-icon"></i>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-brand-oatmeal border-b-2 border-brand-slate px-4 py-6 space-y-4">
-      <a href="#vision" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Vision</a>
-      <a href="#approach" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Our Approach</a>
-      <a href="#benchmarks" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Live Benchmarks</a>
-      <a href="#governance" onclick="toggleMobileMenu()" class="block font-semibold text-brand-slate text-lg hover:text-brand-sage">Community & NGO</a>
-      <div class="pt-4 border-t border-brand-border">
-        <button onclick="toggleMobileMenu(); toggleModal(true);" class="w-full bg-brand-slate text-white text-base font-semibold py-3 rounded border-2 border-brand-slate text-center">
-          Nominate a Tool
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- ================= Hero Section ================= -->
-  <section class="relative bg-white py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 bg-brand-oatmeal border border-brand-gold px-3.5 py-1.5 rounded-full text-sm font-semibold text-brand-slate shadow-sm">
-            <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-            </svg>
-            <span class="w-2 h-2 rounded-full bg-brand-sage animate-pulse"></span>
-            Verifiable Execution & Provenance Shield Protocol
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-slate leading-tight tracking-tight">
-            Important Bio-Tools Should Be Well Maintained.
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>
+            <span class="visually-hidden">Faster, maintained, modernized, open tools. Same answers.</span>
+            <span aria-hidden="true"><span class="headline-line"><span class="rotator" data-words="Faster|Maintained|Modernized|Open"><span class="rotator-word">Faster</span></span> tools.</span><span class="headline-line accent">Same answers.</span></span>
           </h1>
-
-          <p class="text-lg sm:text-xl text-gray-700 font-normal leading-relaxed max-w-2xl">
-            BioCode Commons modernizes and sustains widely used computational biology packages through AI-assisted optimization, formal verification, and automated contribution tracking—ensuring original authors receive lasting credit and rewards.
-          </p>
-
-          <div class="flex flex-wrap gap-4 pt-2">
-            <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-7 py-3.5 rounded border-2 border-brand-slate transition-all shadow-md inline-flex items-center gap-2">
-              <span>Submit Your Tool for Refactoring</span>
-              <i class="fa-solid fa-arrow-right text-sm"></i>
-            </button>
-            <a href="#benchmarks" class="bg-brand-oatmeal hover:bg-brand-oatmealDark text-brand-slate text-base font-semibold px-7 py-3.5 rounded border-2 border-brand-slate transition-all">
-              Explore Live Benchmarks
-            </a>
+          <p>We maintain widely used bioinformatics software, speed it up, and check its output against the original.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tools">Browse the tools</a>
+            <a class="button button-ghost" href="https://github.com/BioCode-Commons">View on GitHub</a>
           </div>
         </div>
+        <figure class="demo" aria-hidden="true">
+          <div class="demo-head">
+            <span class="demo-title"><b data-demo="tool"></b><span data-demo="format"></span></span>
+            <span class="demo-verdict">✓ identical</span>
+          </div>
+          <div class="demo-run" data-role="original">
+            <div class="demo-label"><span data-demo="original"></span><span class="demo-state"></span></div>
+            <div class="demo-bar"><i></i></div>
+            <div class="demo-line"></div>
+          </div>
+          <div class="demo-run" data-role="optimized">
+            <div class="demo-label"><span data-demo="optimized"></span><span class="demo-state"></span></div>
+            <div class="demo-bar"><i></i></div>
+            <div class="demo-line"></div>
+          </div>
+          <div class="demo-foot"><span data-demo="summary"></span><span class="demo-dots"></span></div>
+          <figcaption>Shortened example output. Speed is the published median.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <!-- Hero Card Component -->
-        <div class="lg:col-span-5">
-          <div class="bg-brand-slate text-white border-2 border-brand-slate rounded-xl p-6 sm:p-8 shadow-2xl space-y-6">
-            <div class="flex justify-between items-center border-b border-gray-700 pb-4">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded bg-brand-gold/20 border border-brand-gold flex items-center justify-center">
-                  <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-                  </svg>
+    <section class="values" aria-label="What we stand for">
+      <div class="wrap values-grid">
+        <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for tools whose authors have moved on.</p></div>
+        <div class="value"><span class="value-mark nt-c"></span><h2>Optimized</h2><p>Modern hardware and better algorithms.</p></div>
+        <div class="value"><span class="value-mark nt-g"></span><h2>Verified</h2><p>Output checked against the original program.</p></div>
+        <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>Original authors and every contributor keep lasting credit.</p></div>
+      </div>
+    </section>
+
+    <section id="tools" class="section section-tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tools-title">Tools</h2>
+          <p class="section-meta">7 tools · 82 published benchmark comparisons · select a row for details</p>
+        </div>
+        <div class="table-card">
+          <table class="tools-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-tool">Tool</th>
+                <th scope="col" class="col-origin">Based on</th>
+                <th scope="col" class="col-speed">
+                  <span class="th-label">Speedup vs original</span>
+                  <span class="scale" aria-hidden="true"><span style="left:0.00%">1×</span><span style="left:21.53%">2×</span><span style="left:50.00%">5×</span><span style="left:71.53%">10×</span><span style="left:93.07%">20×</span></span>
+                </th>
+                <th scope="col" class="col-check">Same output</th>
+                <th scope="col" class="col-formal">Formal proof</th>
+                <th scope="col" class="col-more"><span class="visually-hidden">Details</span></th>
+              </tr>
+            </thead>
+        <tbody class="tool" id="tool-krinon">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-krinon">
+                <span class="tool-name">Krinon</span>
+                <span class="tool-task">RNA-seq read alignment</span>
+              </button>
+            </th>
+            <td class="col-origin"><span class="muted">New aligner</span></td>
+            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/Krinon#current-performance">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
+            <td class="col-check"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-krinon" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">An RNA-seq aligner with modular seed search, window clustering and alignment stitching, benchmarked against STAR.</p>
+                  
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/Krinon">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/Krinon#current-performance">Results in repository</a></div>
                 </div>
-                <div>
-                  <span class="text-xs font-bold text-brand-gold uppercase tracking-wider">Published benchmark data</span>
-                  <h3 class="font-display text-xl font-bold text-white">Benchmark Impact</h3>
-                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span><span>No output comparison with STAR has been published yet.</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
               </div>
-              <span class="bg-brand-gold text-brand-slate font-bold text-xs px-2.5 py-1 rounded uppercase flex items-center gap-1">
-                <svg class="w-3 h-3 text-brand-slate" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Source-linked results
-              </span>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-nubwa">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-nubwa">
+                <span class="tool-name">NuBWA</span>
+                <span class="tool-task">Short-read DNA alignment</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/bwa-mem2/bwa-mem2">BWA-MEM2 2.3</a><span class="credit">Vasimuddin et al., 2019</span></td>
+            <td class="col-speed"><a class="repo-result" href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Reported in repository<span aria-hidden="true"> ↗</span></a></td>
+            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">95 whole genomes</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-nubwa" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">A drop-in replacement for bwa-mem2 mem that reads existing BWA-MEM2 indexes, and can go from paired FASTQ to a sorted, indexed BAM in one process.</p>
+                  <p class="detail-credit"><span>Original work</span>BWA-MEM2 by Md. Vasimuddin, Sanchit Misra, Heng Li and Srinivas Aluru, building on BWA-MEM by Heng Li. <a href="https://doi.org/10.1109/IPDPS.2019.00041">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Results in repository</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>105 BAMs from 95 whole-genome samples had the same records, in the same order, as stock BWA-MEM2. So did a full 30× HG002 run: all 835 million records. <a href="https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md">Source</a></span><span class="detail-scale">180 paired runs · ≈18,800 core-hours · AMD EPYC 9634 nodes, 32 and 80 threads</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-nuexpansionhunter">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-nuexpansionhunter">
+                <span class="tool-name">NuExpansionHunter</span>
+                <span class="tool-task">Repeat expansion genotyping</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/Illumina/ExpansionHunter">ExpansionHunter 5.0.0</a><span class="credit">Dolzhenko et al., 2019</span></td>
+            <td class="col-speed"><div class="speed" title="64 published comparisons against ExpansionHunter 5.0.0: 9.34× to 19.62× faster wall time, median 10.66×"><span class="speed-track"><span class="speed-range" style="left:69.41%;width:23.06%"></span><span class="speed-median" style="left:73.53%"></span></span><span class="speed-value">9.3–19.6×</span></div></td>
+            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">23 whole genomes</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-nuexpansionhunter" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">A reimplementation of ExpansionHunter&#x27;s streaming mode for large repeat catalogs, estimating repeat sizes from BAM or CRAM files.</p>
+                  <p class="detail-speed"><strong>9.3–19.6×</strong> faster wall time than ExpansionHunter 5.0.0 (median 10.7×) · Peak RSS 82–91% lower</p><p class="detail-credit"><span>Original work</span>ExpansionHunter by Egor Dolzhenko and colleagues at Illumina. <a href="https://doi.org/10.1093/bioinformatics/btz431">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md">Evidence @ 51748b1</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>64 runs on 23 whole genomes (39–77× coverage) matched the VCF, the JSON, the BAM header and the decoded BAM records of stock ExpansionHunter. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/main/docs/08_Benchmark.md">Source</a></span><span class="detail-scale">64 paired runs · ≈2,300 core-hours · AMD EPYC 9634 nodes, 4–32 threads</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+              <details class="measurements">
+                <summary>All 64 measurements</summary>
+        <div class="benchmark-table-wrap" role="region" aria-label="NuExpansionHunter benchmark results" tabindex="0">
+          <table>
+            <caption>NuExpansionHunter v1.1.0 versus stock ExpansionHunter v5.0.0 · GangSTR hg38 v13 (832,152 loci) · 64 completed whole-genome pairs across 23 genomes on AMD EPYC 9634 nodes with 188 GB RAM. Each pair used the same node, BAM, thread count and pinned CPUs. <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md">v1.1.0 benchmark report</a></caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Dataset / Task</th><th scope="col" rowspan="2">Cores / Threads</th><th scope="colgroup" colspan="2">Wall time (s)</th><th scope="col" rowspan="2">Speedup</th><th scope="colgroup" colspan="2">Peak RSS (GiB)</th></tr>
+              <tr><th scope="col">ExpansionHunter</th><th scope="col">NuExpansionHunter</th><th scope="col">ExpansionHunter</th><th scope="col">NuExpansionHunter</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ERR1955394</th><td>4 threads</td><td>20,978.0</td><td>2,150.9</td><td>9.753×</td><td>71.77</td><td>7.86</td></tr>
+              <tr><th scope="row">ERR1955394</th><td>8 threads</td><td>10,618.0</td><td>1,082.6</td><td>9.808×</td><td>72.02</td><td>8.78</td></tr>
+              <tr><th scope="row">ERR1955394</th><td>16 threads</td><td>5,807.0</td><td>549.8</td><td>10.562×</td><td>84.05</td><td>10.61</td></tr>
+              <tr><th scope="row">ERR1955394</th><td>32 threads</td><td>5,121.0</td><td>278.2</td><td>18.407×</td><td>155.39</td><td>14.31</td></tr>
+              <tr><th scope="row">ERR1955395</th><td>8 threads</td><td>13,238.0</td><td>1,272.9</td><td>10.400×</td><td>72.21</td><td>8.79</td></tr>
+              <tr><th scope="row">ERR1955395</th><td>16 threads</td><td>7,542.0</td><td>647.1</td><td>11.655×</td><td>82.20</td><td>10.64</td></tr>
+              <tr><th scope="row">ERR1955395</th><td>32 threads</td><td>6,427.0</td><td>327.5</td><td>19.622×</td><td>164.21</td><td>14.34</td></tr>
+              <tr><th scope="row">ERR1955396</th><td>8 threads</td><td>12,306.0</td><td>1,221.7</td><td>10.073×</td><td>72.09</td><td>8.81</td></tr>
+              <tr><th scope="row">ERR1955396</th><td>16 threads</td><td>6,554.0</td><td>619.7</td><td>10.577×</td><td>72.51</td><td>10.61</td></tr>
+              <tr><th scope="row">ERR1955396</th><td>32 threads</td><td>5,675.0</td><td>311.6</td><td>18.210×</td><td>148.10</td><td>14.25</td></tr>
+              <tr><th scope="row">ERR1955398</th><td>8 threads</td><td>14,453.0</td><td>1,436.9</td><td>10.058×</td><td>72.10</td><td>8.97</td></tr>
+              <tr><th scope="row">ERR1955398</th><td>16 threads</td><td>7,732.0</td><td>728.9</td><td>10.607×</td><td>74.74</td><td>10.81</td></tr>
+              <tr><th scope="row">ERR1955398</th><td>32 threads</td><td>6,920.0</td><td>365.5</td><td>18.931×</td><td>163.64</td><td>14.47</td></tr>
+              <tr><th scope="row">ERR1955399</th><td>4 threads</td><td>20,468.0</td><td>2,191.6</td><td>9.339×</td><td>71.46</td><td>7.93</td></tr>
+              <tr><th scope="row">ERR1955399</th><td>8 threads</td><td>10,426.0</td><td>1,093.7</td><td>9.533×</td><td>71.54</td><td>8.84</td></tr>
+              <tr><th scope="row">ERR1955399</th><td>16 threads</td><td>5,888.0</td><td>553.0</td><td>10.647×</td><td>81.78</td><td>10.64</td></tr>
+              <tr><th scope="row">ERR1955399</th><td>32 threads</td><td>5,314.0</td><td>275.7</td><td>19.272×</td><td>142.45</td><td>14.33</td></tr>
+              <tr><th scope="row">ERR1955400</th><td>4 threads</td><td>21,120.0</td><td>2,176.4</td><td>9.704×</td><td>71.42</td><td>7.85</td></tr>
+              <tr><th scope="row">ERR1955400</th><td>8 threads</td><td>10,704.0</td><td>1,092.0</td><td>9.802×</td><td>71.51</td><td>8.75</td></tr>
+              <tr><th scope="row">ERR1955400</th><td>16 threads</td><td>5,820.0</td><td>556.8</td><td>10.452×</td><td>83.04</td><td>10.57</td></tr>
+              <tr><th scope="row">ERR1955400</th><td>32 threads</td><td>5,201.0</td><td>280.2</td><td>18.564×</td><td>151.91</td><td>14.14</td></tr>
+              <tr><th scope="row">ERR1955401</th><td>4 threads</td><td>23,135.0</td><td>2,331.8</td><td>9.922×</td><td>71.81</td><td>8.06</td></tr>
+              <tr><th scope="row">ERR1955401</th><td>8 threads</td><td>11,717.0</td><td>1,173.5</td><td>9.984×</td><td>71.89</td><td>8.97</td></tr>
+              <tr><th scope="row">ERR1955401</th><td>16 threads</td><td>6,448.0</td><td>594.3</td><td>10.850×</td><td>76.85</td><td>10.77</td></tr>
+              <tr><th scope="row">ERR1955401</th><td>32 threads</td><td>5,648.0</td><td>298.1</td><td>18.947×</td><td>152.30</td><td>14.42</td></tr>
+              <tr><th scope="row">ERR1955402</th><td>8 threads</td><td>11,493.0</td><td>1,149.7</td><td>9.996×</td><td>72.01</td><td>8.89</td></tr>
+              <tr><th scope="row">ERR1955402</th><td>16 threads</td><td>6,465.0</td><td>585.3</td><td>11.045×</td><td>82.26</td><td>10.70</td></tr>
+              <tr><th scope="row">ERR1955402</th><td>32 threads</td><td>5,609.0</td><td>294.1</td><td>19.070×</td><td>154.96</td><td>14.36</td></tr>
+              <tr><th scope="row">ERR1955403</th><td>16 threads</td><td>7,368.0</td><td>675.3</td><td>10.911×</td><td>79.66</td><td>10.80</td></tr>
+              <tr><th scope="row">ERR1955405</th><td>8 threads</td><td>14,150.0</td><td>1,383.0</td><td>10.231×</td><td>73.07</td><td>9.29</td></tr>
+              <tr><th scope="row">ERR1955405</th><td>16 threads</td><td>7,716.0</td><td>704.2</td><td>10.957×</td><td>82.41</td><td>11.11</td></tr>
+              <tr><th scope="row">ERR1955405</th><td>32 threads</td><td>6,913.0</td><td>356.7</td><td>19.379×</td><td>170.74</td><td>14.78</td></tr>
+              <tr><th scope="row">ERR1955406</th><td>8 threads</td><td>11,626.0</td><td>1,107.3</td><td>10.499×</td><td>71.33</td><td>8.45</td></tr>
+              <tr><th scope="row">ERR1955406</th><td>16 threads</td><td>6,313.0</td><td>565.4</td><td>11.166×</td><td>84.41</td><td>10.26</td></tr>
+              <tr><th scope="row">ERR1955406</th><td>32 threads</td><td>5,603.0</td><td>286.8</td><td>19.534×</td><td>158.74</td><td>13.92</td></tr>
+              <tr><th scope="row">ERR1955409</th><td>8 threads</td><td>11,069.0</td><td>1,130.8</td><td>9.789×</td><td>71.89</td><td>8.91</td></tr>
+              <tr><th scope="row">ERR1955409</th><td>16 threads</td><td>6,142.0</td><td>574.9</td><td>10.683×</td><td>88.79</td><td>10.71</td></tr>
+              <tr><th scope="row">ERR1955409</th><td>32 threads</td><td>5,532.0</td><td>289.5</td><td>19.109×</td><td>157.92</td><td>14.36</td></tr>
+              <tr><th scope="row">SRR21753323</th><td>4 threads</td><td>23,126.0</td><td>2,352.3</td><td>9.831×</td><td>73.90</td><td>9.27</td></tr>
+              <tr><th scope="row">SRR21753323</th><td>8 threads</td><td>11,672.0</td><td>1,177.1</td><td>9.916×</td><td>74.59</td><td>10.17</td></tr>
+              <tr><th scope="row">SRR21753323</th><td>16 threads</td><td>6,273.0</td><td>600.0</td><td>10.454×</td><td>75.58</td><td>11.91</td></tr>
+              <tr><th scope="row">SRR21753323</th><td>32 threads</td><td>5,764.0</td><td>299.4</td><td>19.253×</td><td>163.45</td><td>15.53</td></tr>
+              <tr><th scope="row">SRR21753324</th><td>8 threads</td><td>11,299.0</td><td>1,134.0</td><td>9.964×</td><td>73.54</td><td>9.66</td></tr>
+              <tr><th scope="row">SRR21753324</th><td>16 threads</td><td>6,538.0</td><td>579.9</td><td>11.275×</td><td>107.77</td><td>11.48</td></tr>
+              <tr><th scope="row">SRR21753325</th><td>4 threads</td><td>20,591.0</td><td>2,121.9</td><td>9.704×</td><td>72.49</td><td>8.64</td></tr>
+              <tr><th scope="row">SRR21753325</th><td>8 threads</td><td>10,420.0</td><td>1,062.0</td><td>9.812×</td><td>72.76</td><td>9.53</td></tr>
+              <tr><th scope="row">SRR21753325</th><td>16 threads</td><td>6,217.0</td><td>543.7</td><td>11.434×</td><td>105.85</td><td>11.35</td></tr>
+              <tr><th scope="row">SRR21753326</th><td>4 threads</td><td>21,054.0</td><td>2,100.3</td><td>10.024×</td><td>72.25</td><td>8.22</td></tr>
+              <tr><th scope="row">SRR21753326</th><td>8 threads</td><td>10,658.0</td><td>1,055.7</td><td>10.096×</td><td>72.65</td><td>9.14</td></tr>
+              <tr><th scope="row">SRR21753326</th><td>16 threads</td><td>6,086.0</td><td>539.2</td><td>11.287×</td><td>101.25</td><td>10.98</td></tr>
+              <tr><th scope="row">SRR21753327</th><td>8 threads</td><td>12,378.0</td><td>1,167.6</td><td>10.601×</td><td>80.88</td><td>12.70</td></tr>
+              <tr><th scope="row">SRR21753327</th><td>16 threads</td><td>6,659.0</td><td>600.0</td><td>11.099×</td><td>82.34</td><td>14.52</td></tr>
+              <tr><th scope="row">SRR21753328</th><td>4 threads</td><td>30,111.0</td><td>3,045.7</td><td>9.886×</td><td>76.47</td><td>10.39</td></tr>
+              <tr><th scope="row">SRR21753328</th><td>8 threads</td><td>15,205.0</td><td>1,522.8</td><td>9.985×</td><td>76.89</td><td>11.31</td></tr>
+              <tr><th scope="row">SRR21753328</th><td>16 threads</td><td>8,510.0</td><td>773.2</td><td>11.007×</td><td>110.27</td><td>13.12</td></tr>
+              <tr><th scope="row">SRR7205168</th><td>8 threads</td><td>15,148.0</td><td>1,394.1</td><td>10.866×</td><td>72.57</td><td>8.94</td></tr>
+              <tr><th scope="row">SRR7205168</th><td>16 threads</td><td>8,266.0</td><td>707.2</td><td>11.689×</td><td>84.75</td><td>10.76</td></tr>
+              <tr><th scope="row">SRR7205171</th><td>8 threads</td><td>21,013.0</td><td>1,935.8</td><td>10.855×</td><td>72.63</td><td>9.20</td></tr>
+              <tr><th scope="row">SRR7205171</th><td>16 threads</td><td>10,962.0</td><td>974.0</td><td>11.255×</td><td>76.04</td><td>11.04</td></tr>
+              <tr><th scope="row">SRR7205174</th><td>8 threads</td><td>10,757.0</td><td>1,021.6</td><td>10.529×</td><td>74.11</td><td>9.89</td></tr>
+              <tr><th scope="row">SRR7205174</th><td>16 threads</td><td>5,828.0</td><td>523.3</td><td>11.136×</td><td>86.97</td><td>11.70</td></tr>
+              <tr><th scope="row">SRR7205175</th><td>8 threads</td><td>19,912.0</td><td>1,782.9</td><td>11.168×</td><td>72.09</td><td>8.97</td></tr>
+              <tr><th scope="row">SRR7205175</th><td>16 threads</td><td>10,526.0</td><td>903.5</td><td>11.651×</td><td>78.23</td><td>10.78</td></tr>
+              <tr><th scope="row">SRR7205176</th><td>16 threads</td><td>10,016.0</td><td>886.9</td><td>11.293×</td><td>73.59</td><td>10.71</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="benchmark-note">Geometric mean speedups were 9.77× at 4 threads (8 pairs), 10.18× at 8 (21 pairs), and 11.02× at 16 (23 pairs). At 32 threads, stock v5.0.0 hit the 172 GiB memory cap on 9 of 21 genomes. NuExpansionHunter was 19.02× faster on the 12 completed pairs and 9.7–10.5× faster on five genomes against v5.0.0 rebuilt with jemalloc and libdeflate. All 64 completed pairs matched the VCF, JSON, BAM header, and decoded BAM record multiset.</p>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-numafft">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-numafft">
+                <span class="tool-name">NuMAFFT</span>
+                <span class="tool-task">Multiple sequence alignment</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://mafft.cbrc.jp/alignment/software/">MAFFT 7.526</a><span class="credit">Katoh et al.</span></td>
+            <td class="col-speed"><div class="speed" title="5 published comparisons against MAFFT 7.526: 3.04× to 10.91× faster wall time, median 4.24×"><span class="speed-track"><span class="speed-range" style="left:34.52%;width:39.71%"></span><span class="speed-median" style="left:44.88%"></span></span><span class="speed-value">3.0–10.9×</span></div></td>
+            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">5 datasets</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-numafft" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">MAFFT with the optimized FFT-NS-2 workflow from fast-mafft v10. The executable is still mafft.</p>
+                  <p class="detail-speed"><strong>3.0–10.9×</strong> faster wall time than MAFFT 7.526 (median 4.2×) · Peak RSS 22–68% lower</p><p class="detail-credit"><span>Original work</span>MAFFT by Kazutaka Katoh and collaborators. The optimized workflow is Yihan Hong’s fast-mafft v10. <a href="https://mafft.cbrc.jp/alignment/software/">Citation</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuMAFFT/blob/4618b50d28fd59694541c60158b3a1be984e9687/BENCHMARKS.md">Evidence @ 4618b50</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>21 measured runs on 5 datasets (2 biological, 3 simulated) were byte-identical. Multithreaded runs can differ when an alignment exceeds 30,000 columns. <a href="https://github.com/BioCode-Commons/NuMAFFT/blob/main/BENCHMARKS.md">Source</a></span><span class="detail-scale">21 paired runs · 1 core-hours · Apple M1 Max, 1 and 4 threads</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+              <details class="measurements">
+                <summary>All 5 measurements</summary>
+        <div class="benchmark-table-wrap" role="region" aria-label="NuMAFFT benchmark results" tabindex="0">
+          <table>
+            <caption>4 threads on Apple M1 Max; median of three runs. RSS is the largest child process.</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Dataset / Task</th><th scope="col" rowspan="2">Cores / Threads</th><th scope="colgroup" colspan="2">Wall time (s)</th><th scope="colgroup" colspan="2">Peak RSS (MiB)</th></tr>
+              <tr><th scope="col">MAFFT</th><th scope="col">NuMAFFT</th><th scope="col">MAFFT</th><th scope="col">NuMAFFT</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">RNASim · 579 RNA sequences</th><td>4 threads</td><td>10.100</td><td>2.382</td><td>542.3</td><td>423.2</td></tr>
+              <tr><th scope="row">RNASim · 2,000 RNA sequences</th><td>4 threads</td><td>43.292</td><td>8.562</td><td>1,172.5</td><td>660.2</td></tr>
+              <tr><th scope="row">Simulated protein · 2,000 sequences</th><td>4 threads</td><td>4.478</td><td>1.474</td><td>298.5</td><td>198.0</td></tr>
+              <tr><th scope="row">HomFam SDR · 3,000 protein sequences</th><td>4 threads</td><td>4.659</td><td>1.203</td><td>311.4</td><td>99.0</td></tr>
+              <tr><th scope="row">16S.T · 7,350 rRNA sequences</th><td>4 threads</td><td>197.324</td><td>18.092</td><td>4,671.8</td><td>2,554.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-nustar">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-nustar">
+                <span class="tool-name">NuSTAR</span>
+                <span class="tool-task">RNA-seq read alignment</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/alexdobin/STAR">STAR 2.7.11b</a><span class="credit">Dobin et al., 2013</span></td>
+            <td class="col-speed"><div class="speed" title="9 published comparisons against STAR 2.7.11b: 1.23× to 2.91× faster wall time, median 1.36×"><span class="speed-track"><span class="speed-range" style="left:6.53%;width:26.67%"></span><span class="speed-median" style="left:9.47%"></span></span><span class="speed-value">1.2–2.9×</span></div></td>
+            <td class="col-check"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-nustar" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">A reimplementation of STAR supporting single- and paired-end reads, two-pass mapping and STARsolo.</p>
+                  <p class="detail-speed"><strong>1.2–2.9×</strong> faster wall time than STAR 2.7.11b (median 1.4×) · Peak RSS 11–37% lower</p><p class="detail-credit"><span>Original work</span>STAR and STARsolo by Alexander Dobin and collaborators. <a href="https://doi.org/10.1093/bioinformatics/bts635">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md">Evidence @ 3da4657</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span><span>Output comparisons with STAR are planned and not yet published. <a href="https://github.com/BioCode-Commons/NuSTAR/blob/main/BENCHMARKS.md">Source</a></span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+              <details class="measurements">
+                <summary>All 9 measurements</summary>
+        <div class="benchmark-table-wrap" role="region" aria-label="NuSTAR benchmark results" tabindex="0">
+          <table>
+            <caption>32 threads on AMD EPYC 9634. <a href="https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md">Benchmark source</a>.</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Dataset / Task</th><th scope="col" rowspan="2">Cores / Threads</th><th scope="colgroup" colspan="2">Wall time (s)</th><th scope="colgroup" colspan="2">Peak RSS (GiB)</th></tr>
+              <tr><th scope="col">STAR</th><th scope="col">NuSTAR</th><th scope="col">STAR</th><th scope="col">NuSTAR</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Index construction</th><td>32 threads</td><td>1,094.262</td><td>375.877</td><td>70.013</td><td>47.798</td></tr>
+              <tr><th scope="row">Single-end · 535.7M reads</th><td>32 threads</td><td>658.994</td><td>503.396</td><td>33.481</td><td>29.918</td></tr>
+              <tr><th scope="row">Paired-end · 535.7M read pairs</th><td>32 threads</td><td>1,610.968</td><td>1,217.181</td><td>33.488</td><td>29.960</td></tr>
+              <tr><th scope="row">Paired overlap · 535.7M read pairs</th><td>32 threads</td><td>1,904.047</td><td>1,488.024</td><td>34.852</td><td>30.058</td></tr>
+              <tr><th scope="row">Two-pass Single-end· 535.7M reads</th><td>32 threads</td><td>1,644.326</td><td>1,212.230</td><td>49.496</td><td>40.929</td></tr>
+              <tr><th scope="row">Two-pass Paired-end· 535.7M reads</th><td>32 threads</td><td>4,241.699</td><td>2,926.378</td><td>50.198</td><td>41.421</td></tr>
+              <tr><th scope="row">Single-end with Sorted BAM· 535.7M reads</th><td>32 threads</td><td>926.828</td><td>751.109</td><td>100.798</td><td>75.024</td></tr>
+              <tr><th scope="row">Paired-end with Sorted BAM· 535.7M reads</th><td>32 threads</td><td>3,408.854</td><td>1,774.513</td><td>97.904</td><td>61.716</td></tr>
+              <tr><th scope="row">Solo counting · 66.6M RNA/barcode pairs</th><td>32 threads</td><td>121.487</td><td>84.823</td><td>35.938</td><td>32.100</td></tr>
+            </tbody>
+          </table>
+        </div>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-nutrf">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-nutrf">
+                <span class="tool-name">NuTRF</span>
+                <span class="tool-task">Tandem repeat detection</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/Benson-Genomics-Lab/TRF">Tandem Repeats Finder 4.10.0</a><span class="credit">Benson, 1999</span></td>
+            <td class="col-speed"><div class="speed" title="4 published comparisons against Tandem Repeats Finder 4.10.0: 4.35× to 6.22× faster wall time, median 5.07×"><span class="speed-track"><span class="speed-range" style="left:45.70%;width:11.08%"></span><span class="speed-median" style="left:50.46%"></span></span><span class="speed-value">4.4–6.2×</span></div></td>
+            <td class="col-check"><span class="status status-ok" title="Matches the original"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Identical</span><span class="status-amount">3 human chromosomes</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-nutrf" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">TRF with faster period ranking and wraparound alignment. The executable is still trf and takes the same arguments.</p>
+                  <p class="detail-speed"><strong>4.4–6.2×</strong> faster wall time than Tandem Repeats Finder 4.10.0 (median 5.1×) · Peak RSS 0–1% higher</p><p class="detail-credit"><span>Original work</span>Tandem Repeats Finder by Gary Benson, with Yozen Hernandez, Yevgeniy Gelfand and Alfredo Rodriguez. <a href="https://doi.org/10.1093/nar/27.2.573">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF">Repository</a><a class="button-link" href="https://github.com/BioCode-Commons/NuTRF/blob/45f8f432b1f97661010e7ffdaa0e4efcfe690564/BENCHMARKS.md">Evidence @ 45f8f43</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Matches the original</span><span>Whole chr1, chr20 and chr21 (360 Mb) in 9 configurations, plus a 61-case exact-output suite: output files, standard output, standard error and exit status matched byte for byte. <a href="https://github.com/BioCode-Commons/NuTRF/blob/main/BENCHMARKS.md">Source</a></span><span class="detail-scale">27 paired runs · 4 core-hours · AMD EPYC 9634, 1 core</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+              <details class="measurements">
+                <summary>All 4 measurements</summary>
+        <div class="benchmark-table-wrap" role="region" aria-label="NuTRF benchmark results" tabindex="0">
+          <table>
+            <caption>1 core on AMD EPYC 9634; median of three runs.</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Dataset / Task</th><th scope="col" rowspan="2">Cores / Threads</th><th scope="colgroup" colspan="2">Wall time (s)</th><th scope="colgroup" colspan="2">Peak RSS (MiB)</th></tr>
+              <tr><th scope="col">TRF</th><th scope="col">NuTRF</th><th scope="col">TRF</th><th scope="col">NuTRF</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">GRCh38 chr21 · max period 2000</th><td>1 core</td><td>194.2</td><td>34.5</td><td>215</td><td>218</td></tr>
+              <tr><th scope="row">GRCh38 chr21 · max period 500</th><td>1 core</td><td>109.4</td><td>24.2</td><td>173</td><td>173</td></tr>
+              <tr><th scope="row">GRCh38 chr20 · max period 2000</th><td>1 core</td><td>858.7</td><td>138.1</td><td>1,299</td><td>1,296</td></tr>
+              <tr><th scope="row">GRCh38 chr1 · max period 2000, -l 6</th><td>1 core</td><td>630.8</td><td>144.9</td><td>5,296</td><td>5,290</td></tr>
+            </tbody>
+          </table>
+        </div>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+        <tbody class="tool" id="tool-nuvcftools">
+          <tr class="tool-row">
+            <th scope="row" class="col-tool">
+              <button type="button" class="tool-toggle" aria-expanded="false" aria-controls="detail-nuvcftools">
+                <span class="tool-name">NuVCFtools</span>
+                <span class="tool-task">Variant file filtering and statistics</span>
+              </button>
+            </th>
+            <td class="col-origin"><a href="https://github.com/vcftools/vcftools">VCFtools</a><span class="credit">Danecek et al., 2011</span></td>
+            <td class="col-speed"><span class="muted">Not yet published</span></td>
+            <td class="col-check"><span class="status status-none" title="No changes to compare yet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>n/a</span></td>
+            <td class="col-formal"><span class="status status-none" title="Not yet published"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet</span></td>
+            <td class="col-more" aria-hidden="true"><span class="chevron"></span></td>
+          </tr>
+          <tr class="detail-row" id="detail-nuvcftools" hidden>
+            <td colspan="6">
+              <div class="detail">
+                <div class="detail-main">
+                  <p class="detail-description">The BioCode Commons edition of VCFtools, the C++ and Perl toolkit for filtering and summarizing VCF files. The current release is the upstream implementation.</p>
+                  <p class="detail-credit"><span>Original work</span>VCFtools by Adam Auton and Anthony Marcketta, with the Perl module by Petr Danecek. <a href="https://doi.org/10.1093/bioinformatics/btr330">Paper</a></p>
+                  <div class="detail-links"><a class="button-link" href="https://github.com/BioCode-Commons/NuVCFtools">Repository</a></div>
+                </div>
+                <dl class="detail-checks">
+                  <div><dt>Same output on real data</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>No changes to compare yet</span><span>No changes to the upstream code yet, so there is nothing to compare.</span></dd></div>
+                  <div><dt>Formal verification</dt><dd><span class="status status-none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg>Not yet published</span></dd></div>
+                </dl>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+          </table>
+        </div>
+        <p class="table-note">Speedup: bar shows the range of wall-time ratios across published comparisons (log scale), and the dot shows the median. Every figure links to evidence pinned to a commit.</p>
+      </div>
+    </section>
+
+    <section id="verification" class="section section-verify" aria-labelledby="verify-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="verify-title">Verification methods</h2>
+        </div>
+        <div class="verify-grid">
+          <article class="verify-card verify-card-data">
+            <div class="verify-visual" aria-hidden="true">
+              <span class="file">original</span><span class="op">=</span><span class="file file-new">optimized</span>
             </div>
-
-            <div>
-              <div class="font-display text-4xl sm:text-5xl font-bold text-brand-gold">9.34–19.62×</div>
-              <p class="text-sm text-gray-300 mt-1">NuExpansionHunter published whole-genome comparisons</p>
+            <h3>Real-data testing</h3>
+            <p>Both versions run on the same real datasets. Outputs must match, byte for byte or record for record.</p>
+<div class="scale-stats"><div><strong>≈21,100</strong><span>core-hours</span></div><div><strong>292</strong><span>paired runs</span></div><div><strong>4</strong><span>tools, every output identical</span></div></div>
+<table class="scale-table"><thead><tr><th scope="col">Tool</th><th scope="col">Data</th><th scope="col" class="num">Runs</th><th scope="col" class="num">Core-hours</th></tr></thead><tbody><tr><th scope="row">NuBWA</th><td>95 whole genomes, FASTQ to sorted BAM, plus a full 30× HG002 (415 M read pairs)<span>AMD EPYC 9634 nodes, 32 and 80 threads</span></td><td class="num" data-label="runs">180</td><td class="num" data-label="core-hours">≈18,800</td></tr>
+<tr><th scope="row">NuExpansionHunter</th><td>23 whole genomes at 39–77× coverage, 832,152 repeat loci each<span>AMD EPYC 9634 nodes, 4–32 threads</span></td><td class="num" data-label="runs">64</td><td class="num" data-label="core-hours">≈2,300</td></tr>
+<tr><th scope="row">NuMAFFT</th><td>5 alignments of 579 to 7,350 sequences<span>Apple M1 Max, 1 and 4 threads</span></td><td class="num" data-label="runs">21</td><td class="num" data-label="core-hours">1</td></tr>
+<tr><th scope="row">NuTRF</th><td>Whole chr1, chr20 and chr21 (360 Mb), plus a 61-case exact-output suite<span>AMD EPYC 9634, 1 core</span></td><td class="num" data-label="runs">27</td><td class="num" data-label="core-hours">4</td></tr></tbody></table>
+            <p class="scale-note">Published so far. Runs pair the original and our version on the same input, hardware and thread count. Core-hours are wall time × threads for both versions, summed from each repository's benchmark tables.</p>
+          </article>
+          <article class="verify-card">
+            <div class="verify-visual" aria-hidden="true">
+              <span class="proof">∀ input: f′(x) = f(x)</span>
             </div>
-
-            <ul class="space-y-3 text-sm text-gray-200 pt-2 border-t border-gray-700">
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
-                <span>Output comparison details are linked to the benchmark source</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
-                <span>Up to 91.3% less peak RAM in the published comparisons</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-check text-brand-sage font-bold mt-1"></i>
-                <span>Each published result links to a project commit</span>
-              </li>
-            </ul>
-          </div>
+            <h3>Formal verification</h3>
+            <p>Proofs that optimized routines compute exactly what the originals do, for every input within stated bounds.</p>
+            <span class="pill pill-pending">In progress</span>
+          </article>
         </div>
-
+        <ol class="pipeline" aria-label="How a tool moves through the process">
+          <li><span>01</span>Pinned upstream release</li>
+          <li><span>02</span>Refactor &amp; optimize</li>
+          <li><span>03</span>Human review</li>
+          <li><span>04</span>Real-data testing</li>
+          <li><span>05</span>Published evidence</li>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= Vision & Developer Value Prop ================= -->
-  <section id="vision" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="max-w-3xl mb-16">
-        <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">For Tool Developers &amp; Maintainers</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
-          Solving Software Abandonment in Science
-        </h2>
-        <p class="mt-4 text-lg text-gray-700">
-          Foundational pipelines often lose maintenance as postdocs transition or grant funding ends. Under traditional systems, small maintainer contributions go unrewarded. We build infrastructure to sustain software long-term.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-
-        <!-- Pillar 1 -->
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
-          <div>
-            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">01</div>
-            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Permanent Credit &amp; Attribution</h3>
-            <p class="text-base text-gray-700 leading-relaxed">
-              Every bug fix, documentation update, or 1% speedup is recorded in an immutable contribution ledger. Attribution stays attached to every future release.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
-            Settlement Layer
-          </div>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
-          <div>
-            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">02</div>
-            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">AI-Assisted Refactoring</h3>
-            <p class="text-base text-gray-700 leading-relaxed">
-              We leverage AI coding models to modernize legacy C/C++ codebases, upgrade dependencies, and parallelize compute loops while preserving exact algorithmic intent.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
-            Guarded AI Engineering
-          </div>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate flex flex-col justify-between hover:border-brand-sage transition-all">
-          <div>
-            <div class="w-10 h-10 bg-brand-oatmeal border-2 border-brand-slate rounded flex items-center justify-center font-bold text-brand-slate text-lg mb-6">03</div>
-            <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Rigorous Human &amp; Test Audit</h3>
-            <p class="text-base text-gray-700 leading-relaxed">
-              Every AI-optimized pipeline undergoes automated regression testing across diverse whole-genome datasets and human expert review before community release.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-brand-border text-xs font-bold text-brand-sage uppercase tracking-wider">
-            Byte-for-Byte Equivalence
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= Scientific Approach ================= -->
-  <section id="approach" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="max-w-3xl mb-16">
-        <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">Our Scientific Approach</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
-          Theoretical Computer Science Meets Modern Hardware
-        </h2>
-        <p class="mt-4 text-lg text-gray-700">
-          We bridge theoretical computer science algorithms—like FM-indexes, suffix arrays, and dynamic programming—with multi-core architecture to drastically cut compute expenditure.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
-          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Interface Standardization</h3>
-          <p class="text-base text-gray-700 leading-relaxed">
-            Standardizing tool inputs, outputs, and intermediate data formats into programmatically composable workflows for Nextflow and AI agent invocation.
-          </p>
-        </div>
-
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
-          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Private Enclave Execution</h3>
-          <p class="text-base text-gray-700 leading-relaxed">
-            Standardized tools run locally within distributed, private data enclaves—ensuring zero biopharma data leakage while tracking execution stats.
-          </p>
-        </div>
-
-        <div class="bg-brand-canvas p-8 rounded-lg border-2 border-brand-slate">
-          <h3 class="font-display text-xl font-bold text-brand-slate mb-3">Economic Compute Savings</h3>
-          <p class="text-base text-gray-700 leading-relaxed">
-            Eliminating redundant re-computations slashes global research compute costs and reduces execution energy footprints across centers.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= Interactive Benchmark Showcase ================= -->
-  <section id="benchmarks" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-        <div>
-          <span class="text-sm font-bold text-brand-sage uppercase tracking-wider block mb-2">Validated Community Tools</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate tracking-tight">
-            Refactored Pipeline Benchmarks
-          </h2>
-          <p class="mt-2 text-base text-gray-700 max-w-2xl">
-            Explore validated performance gains across our first cohort of modernized bioinformatics software.
-          </p>
-        </div>
-
-        <!-- Tabs -->
-        <div class="bg-brand-oatmeal p-1.5 rounded-lg border-2 border-brand-slate flex items-center gap-1 overflow-x-auto">
-          <button onclick="selectTab('nustar')" id="tab-nustar" class="tab-btn bg-brand-slate text-white px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
-            NuSTAR (STAR)
-          </button>
-          <button onclick="selectTab('nuexp')" id="tab-nuexp" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
-            NuExpansionHunter
-          </button>
-          <button onclick="selectTab('nutrf')" id="tab-nutrf" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
-            NuTRF (TRF)
-          </button>
-          <button onclick="selectTab('numafft')" id="tab-numafft" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
-            NuMAFFT (MAFFT)
-          </button>
-          <button onclick="selectTab('nuvcftools')" id="tab-nuvcftools" class="tab-btn text-brand-slate hover:bg-brand-oatmealDark px-4 py-2 rounded text-sm font-bold whitespace-nowrap transition-colors">
-            NuVCFtools
-          </button>
-        </div>
-      </div>
-
-      <!-- Benchmark Card Display -->
-      <div class="bg-brand-canvas border-2 border-brand-slate rounded-xl p-6 sm:p-10 shadow-lg" id="benchmark-panel">
-        <!-- Rendered via JS -->
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= Non-Profit Foundation & Governance ================= -->
-  <section id="governance" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="bg-brand-slate text-white rounded-xl p-8 sm:p-12 border-2 border-brand-slate shadow-2xl">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
-
-          <div class="lg:col-span-7 space-y-6">
-            <span class="text-xs font-bold text-brand-gold uppercase tracking-wider bg-brand-slate border border-brand-gold px-3 py-1.5 rounded inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-              </svg>
-              Independent Governance Charter
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-              Driven by Community, Backed by a Non-Profit Foundation
-            </h2>
-            <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-              BioCode Commons is establishing an independent non-profit foundation to steward core protocols, govern grant distributions, and ensure permanent open access to biomedical software infrastructure.
-            </p>
-
-            <ul class="space-y-3 text-base text-gray-200">
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
-                <span>Quadratic voting mechanisms prevent capital concentration from dominating protocol decisions</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
-                <span>Domain-expert review committees oversee AI-assisted refactoring verification</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-square text-brand-gold mt-1.5 text-xs"></i>
-                <span>Maintainer stipends directly funded through verifiable accounting execution fees</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lg:col-span-5 bg-brand-slate/60 border-2 border-brand-gold p-6 sm:p-8 rounded-lg space-y-4 shadow-lg relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 opacity-10 text-brand-gold pointer-events-none">
-              <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
-              </svg>
-            </div>
-            <div class="flex items-center gap-2 border-b border-gray-700 pb-3">
-              <svg class="w-5 h-5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-              </svg>
-              <h4 class="font-display font-bold text-brand-gold text-lg">
-                Maintainer Protection Shield Charter
-              </h4>
-            </div>
-            <p class="text-sm text-gray-300 italic leading-relaxed relative z-10">
-              "We understand that for many developers, these tools represent years of dedication. We treat them with care and respect, ensuring original authors maintain oversight, credit, and financial rewards under our Golden Shield verification protocol."
-            </p>
-            <div class="pt-4 border-t border-gray-700 flex items-center justify-between text-xs font-semibold text-gray-300 relative z-10">
-              <span>BioCode Commons Initiative</span>
-              <span class="text-brand-gold flex items-center gap-1">
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                Shield Secured
-              </span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= Call to Action ================= -->
-  <section class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="bg-brand-canvas border-2 border-brand-slate rounded-xl p-10 sm:p-16 shadow-lg max-w-4xl mx-auto space-y-6">
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-slate">
-          Have a Pipeline That Needs Long-Term Maintenance?
-        </h2>
-        <p class="text-lg text-gray-700 max-w-2xl mx-auto">
-          Whether you want to accelerate your tool by 10× or ensure your code remains maintained after your grant ends, we invite you to join our community.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-4">
-          <button onclick="toggleModal(true)" class="bg-brand-slate hover:bg-brand-sage text-white text-base font-semibold px-8 py-3.5 rounded border-2 border-brand-slate transition-all shadow-md">
-            Nominate a Tool for Support
-          </button>
-          <a href="https://discord.gg/AEQjM3y5S" target="_blank" rel="noopener noreferrer" class="bg-brand-oatmeal hover:bg-brand-oatmealDark text-brand-slate text-base font-semibold px-8 py-3.5 rounded border-2 border-brand-slate transition-all inline-flex items-center gap-2">
-            <i class="fa-brands fa-discord text-indigo-600"></i>
-            <span>Join Community Discord</span>
+    <section id="involved" class="section section-involved" aria-labelledby="involved-title">
+      <div class="wrap">
+        <h2 id="involved-title">Get involved</h2>
+        <div class="involved-grid">
+          <a class="involved-card" href="#tools">
+            <h3>Use the tools</h3>
+            <p>Same command lines. Report any output difference.</p>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="involved-card" href="https://github.com/BioCode-Commons">
+            <h3>Maintain a tool?</h3>
+            <p>We’d like to help sustain it, with you involved.</p>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="involved-card" href="https://github.com/BioCode-Commons">
+            <h3>Contribute</h3>
+            <p>Fixes, tests, data and speedups, all credited.</p>
+            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ================= Footer ================= -->
-  <footer class="bg-white py-12 text-sm text-gray-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-7 h-7 bg-brand-slate text-white rounded flex items-center justify-center font-bold text-xs">
-          <i class="fa-solid fa-dna text-brand-gold"></i>
-        </div>
-        <span class="font-bold text-brand-slate text-base">BioCode Commons</span>
-        <span class="text-gray-400">|</span>
-        <span>Verifiable Infrastructure for Open-Source Bioinformatics</span>
-      </div>
-      <div>
-        Released under MIT &amp; Apache 2.0 open-source protocols.
-      </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand brand-small"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="34" height="9" rx="4.5" fill="#2fbf71"/><rect x="18" y="21" width="40" height="9" rx="4.5" fill="#3d8bfd"/><rect x="10" y="34" width="32" height="9" rx="4.5" fill="#f2a93b"/><rect x="22" y="47" width="36" height="9" rx="4.5" fill="#ef5b5b"/></svg>BioCode Commons</span>
+      <span>Open source. Each tool keeps its original license.</span>
     </div>
   </footer>
 
-  <!-- ================= Tool Submission Modal ================= -->
-  <div id="modal-container" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white border-2 border-brand-slate rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-
-      <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-brand-slate hover:text-brand-sage text-2xl font-bold p-2" aria-label="Close Modal">
-        &times;
-      </button>
-
-      <div class="mb-6">
-        <span class="text-xs font-bold text-brand-sage uppercase tracking-wider">Community Pipeline</span>
-        <h3 class="font-display text-2xl font-bold text-brand-slate mt-1">Nominate a Bio-Tool for Support</h3>
-        <p class="text-sm text-gray-600 mt-1">
-          Submit an unmaintained or performance-bottlenecked bioinformatics tool for AI refactoring and verification.
-        </p>
-      </div>
-
-      <form onsubmit="handleFormSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Tool / Pipeline Name</label>
-          <input type="text" required placeholder="e.g. STAR, BWA, VCFtools" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Repository URL (GitHub / GitLab)</label>
-          <input type="url" required placeholder="https://github.com/username/repository" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Your Contact Email</label>
-          <input type="email" required placeholder="author@lab.edu" class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-brand-slate uppercase mb-1">Maintenance &amp; Performance Goals</label>
-          <textarea rows="3" placeholder="Describe bottlenecks, unmaintained dependencies, or desired speedups..." class="w-full bg-brand-oatmeal border-2 border-brand-slate rounded px-3.5 py-2 text-sm text-brand-slate focus:outline-none focus:border-brand-sage"></textarea>
-        </div>
-
-        <div class="pt-4 border-t border-brand-border flex items-center justify-end gap-3">
-          <button type="button" onclick="toggleModal(false)" class="px-5 py-2.5 rounded border-2 border-brand-slate text-sm font-bold text-brand-slate hover:bg-brand-oatmeal">
-            Cancel
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded bg-brand-slate text-white text-sm font-bold border-2 border-brand-slate hover:bg-brand-sage transition-colors">
-            Submit Nomination
-          </button>
-        </div>
-      </form>
-
-      <div id="modal-feedback" class="hidden mt-4 p-3 bg-brand-sage text-white text-sm font-medium rounded text-center">
-        <i class="fa-solid fa-check-circle mr-2"></i> Thank you! Your tool nomination has been submitted.
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= Interactive JavaScript ================= -->
   <script>
-    const benchmarkData = {"nustar":{"title":"NuSTAR","badge":"Published benchmark","subtitle":"32 threads on AMD EPYC 9634. Benchmark source.","metrics":{"speedup":"1.23–2.91×","ramCut":"10.5–37.0% less","match":"See source"},"headers":["Dataset / task · resources","Original wall (s)","Updated wall (s)","Speedup","Peak RSS (GiB)"],"rows":[["Index construction · 32 threads","1,094.262","375.877","2.911×","70.013 → 47.798 GiB"],["Single-end · 535.7M reads · 32 threads","658.994","503.396","1.309×","33.481 → 29.918 GiB"],["Paired-end · 535.7M read pairs · 32 threads","1,610.968","1,217.181","1.324×","33.488 → 29.960 GiB"],["Paired overlap · 535.7M read pairs · 32 threads","1,904.047","1,488.024","1.280×","34.852 → 30.058 GiB"],["Two-pass Single-end· 535.7M reads · 32 threads","1,644.326","1,212.230","1.356×","49.496 → 40.929 GiB"],["Two-pass Paired-end· 535.7M reads · 32 threads","4,241.699","2,926.378","1.449×","50.198 → 41.421 GiB"],["Single-end with Sorted BAM· 535.7M reads · 32 threads","926.828","751.109","1.234×","100.798 → 75.024 GiB"],["Paired-end with Sorted BAM· 535.7M reads · 32 threads","3,408.854","1,774.513","1.921×","97.904 → 61.716 GiB"],["Solo counting · 66.6M RNA/barcode pairs · 32 threads","121.487","84.823","1.432×","35.938 → 32.100 GiB"]],"note":"","evidenceUrl":"https://github.com/BioCode-Commons/NuSTAR/blob/3da465796b14f6f1e3f7ffb427d5b1a53fae8163/BENCHMARKS.md"},"nuexp":{"title":"NuExpansionHunter","badge":"Published benchmark","subtitle":"NuExpansionHunter v1.1.0 versus stock ExpansionHunter v5.0.0 · GangSTR hg38 v13 (832,152 loci) · 64 completed whole-genome pairs across 23 genomes on AMD EPYC 9634 nodes with 188 GB RAM. Each pair used the same node, BAM, thread count and pinned CPUs. v1.1.0 benchmark report","metrics":{"speedup":"9.34–19.62×","ramCut":"82.4–91.3% less","match":"See source"},"headers":["Dataset / task · resources","Original wall (s)","Updated wall (s)","Speedup","Peak RSS (GiB)"],"rows":[["ERR1955394 · 4 threads","20,978.0","2,150.9","9.753×","71.77 → 7.86 GiB"],["ERR1955394 · 8 threads","10,618.0","1,082.6","9.808×","72.02 → 8.78 GiB"],["ERR1955394 · 16 threads","5,807.0","549.8","10.562×","84.05 → 10.61 GiB"],["ERR1955394 · 32 threads","5,121.0","278.2","18.407×","155.39 → 14.31 GiB"],["ERR1955395 · 8 threads","13,238.0","1,272.9","10.400×","72.21 → 8.79 GiB"],["ERR1955395 · 16 threads","7,542.0","647.1","11.655×","82.20 → 10.64 GiB"],["ERR1955395 · 32 threads","6,427.0","327.5","19.622×","164.21 → 14.34 GiB"],["ERR1955396 · 8 threads","12,306.0","1,221.7","10.073×","72.09 → 8.81 GiB"],["ERR1955396 · 16 threads","6,554.0","619.7","10.577×","72.51 → 10.61 GiB"],["ERR1955396 · 32 threads","5,675.0","311.6","18.210×","148.10 → 14.25 GiB"],["ERR1955398 · 8 threads","14,453.0","1,436.9","10.058×","72.10 → 8.97 GiB"],["ERR1955398 · 16 threads","7,732.0","728.9","10.607×","74.74 → 10.81 GiB"],["ERR1955398 · 32 threads","6,920.0","365.5","18.931×","163.64 → 14.47 GiB"],["ERR1955399 · 4 threads","20,468.0","2,191.6","9.339×","71.46 → 7.93 GiB"],["ERR1955399 · 8 threads","10,426.0","1,093.7","9.533×","71.54 → 8.84 GiB"],["ERR1955399 · 16 threads","5,888.0","553.0","10.647×","81.78 → 10.64 GiB"],["ERR1955399 · 32 threads","5,314.0","275.7","19.272×","142.45 → 14.33 GiB"],["ERR1955400 · 4 threads","21,120.0","2,176.4","9.704×","71.42 → 7.85 GiB"],["ERR1955400 · 8 threads","10,704.0","1,092.0","9.802×","71.51 → 8.75 GiB"],["ERR1955400 · 16 threads","5,820.0","556.8","10.452×","83.04 → 10.57 GiB"],["ERR1955400 · 32 threads","5,201.0","280.2","18.564×","151.91 → 14.14 GiB"],["ERR1955401 · 4 threads","23,135.0","2,331.8","9.922×","71.81 → 8.06 GiB"],["ERR1955401 · 8 threads","11,717.0","1,173.5","9.984×","71.89 → 8.97 GiB"],["ERR1955401 · 16 threads","6,448.0","594.3","10.850×","76.85 → 10.77 GiB"],["ERR1955401 · 32 threads","5,648.0","298.1","18.947×","152.30 → 14.42 GiB"],["ERR1955402 · 8 threads","11,493.0","1,149.7","9.996×","72.01 → 8.89 GiB"],["ERR1955402 · 16 threads","6,465.0","585.3","11.045×","82.26 → 10.70 GiB"],["ERR1955402 · 32 threads","5,609.0","294.1","19.070×","154.96 → 14.36 GiB"],["ERR1955403 · 16 threads","7,368.0","675.3","10.911×","79.66 → 10.80 GiB"],["ERR1955405 · 8 threads","14,150.0","1,383.0","10.231×","73.07 → 9.29 GiB"],["ERR1955405 · 16 threads","7,716.0","704.2","10.957×","82.41 → 11.11 GiB"],["ERR1955405 · 32 threads","6,913.0","356.7","19.379×","170.74 → 14.78 GiB"],["ERR1955406 · 8 threads","11,626.0","1,107.3","10.499×","71.33 → 8.45 GiB"],["ERR1955406 · 16 threads","6,313.0","565.4","11.166×","84.41 → 10.26 GiB"],["ERR1955406 · 32 threads","5,603.0","286.8","19.534×","158.74 → 13.92 GiB"],["ERR1955409 · 8 threads","11,069.0","1,130.8","9.789×","71.89 → 8.91 GiB"],["ERR1955409 · 16 threads","6,142.0","574.9","10.683×","88.79 → 10.71 GiB"],["ERR1955409 · 32 threads","5,532.0","289.5","19.109×","157.92 → 14.36 GiB"],["SRR21753323 · 4 threads","23,126.0","2,352.3","9.831×","73.90 → 9.27 GiB"],["SRR21753323 · 8 threads","11,672.0","1,177.1","9.916×","74.59 → 10.17 GiB"],["SRR21753323 · 16 threads","6,273.0","600.0","10.454×","75.58 → 11.91 GiB"],["SRR21753323 · 32 threads","5,764.0","299.4","19.253×","163.45 → 15.53 GiB"],["SRR21753324 · 8 threads","11,299.0","1,134.0","9.964×","73.54 → 9.66 GiB"],["SRR21753324 · 16 threads","6,538.0","579.9","11.275×","107.77 → 11.48 GiB"],["SRR21753325 · 4 threads","20,591.0","2,121.9","9.704×","72.49 → 8.64 GiB"],["SRR21753325 · 8 threads","10,420.0","1,062.0","9.812×","72.76 → 9.53 GiB"],["SRR21753325 · 16 threads","6,217.0","543.7","11.434×","105.85 → 11.35 GiB"],["SRR21753326 · 4 threads","21,054.0","2,100.3","10.024×","72.25 → 8.22 GiB"],["SRR21753326 · 8 threads","10,658.0","1,055.7","10.096×","72.65 → 9.14 GiB"],["SRR21753326 · 16 threads","6,086.0","539.2","11.287×","101.25 → 10.98 GiB"],["SRR21753327 · 8 threads","12,378.0","1,167.6","10.601×","80.88 → 12.70 GiB"],["SRR21753327 · 16 threads","6,659.0","600.0","11.099×","82.34 → 14.52 GiB"],["SRR21753328 · 4 threads","30,111.0","3,045.7","9.886×","76.47 → 10.39 GiB"],["SRR21753328 · 8 threads","15,205.0","1,522.8","9.985×","76.89 → 11.31 GiB"],["SRR21753328 · 16 threads","8,510.0","773.2","11.007×","110.27 → 13.12 GiB"],["SRR7205168 · 8 threads","15,148.0","1,394.1","10.866×","72.57 → 8.94 GiB"],["SRR7205168 · 16 threads","8,266.0","707.2","11.689×","84.75 → 10.76 GiB"],["SRR7205171 · 8 threads","21,013.0","1,935.8","10.855×","72.63 → 9.20 GiB"],["SRR7205171 · 16 threads","10,962.0","974.0","11.255×","76.04 → 11.04 GiB"],["SRR7205174 · 8 threads","10,757.0","1,021.6","10.529×","74.11 → 9.89 GiB"],["SRR7205174 · 16 threads","5,828.0","523.3","11.136×","86.97 → 11.70 GiB"],["SRR7205175 · 8 threads","19,912.0","1,782.9","11.168×","72.09 → 8.97 GiB"],["SRR7205175 · 16 threads","10,526.0","903.5","11.651×","78.23 → 10.78 GiB"],["SRR7205176 · 16 threads","10,016.0","886.9","11.293×","73.59 → 10.71 GiB"]],"note":"Geometric mean speedups were 9.77× at 4 threads (8 pairs), 10.18× at 8 (21 pairs), and 11.02× at 16 (23 pairs). At 32 threads, stock v5.0.0 hit the 172 GiB memory cap on 9 of 21 genomes. NuExpansionHunter was 19.02× faster on the 12 completed pairs and 9.7–10.5× faster on five genomes against v5.0.0 rebuilt with jemalloc and libdeflate. All 64 completed pairs matched the VCF, JSON, BAM header, and decoded BAM record multiset.","evidenceUrl":"https://github.com/BioCode-Commons/NuExpansionHunter/blob/51748b123d5cc8cd2191787e49657289c2b2ef59/docs/08_Benchmark.md"},"nutrf":{"title":"NuTRF","badge":"Published benchmark","subtitle":"1 core on AMD EPYC 9634; median of three runs.","metrics":{"speedup":"4.35–6.22×","ramCut":"Varies; see rows","match":"See source"},"headers":["Dataset / task · resources","Original wall (s)","Updated wall (s)","Speedup","Peak RSS (MiB)"],"rows":[["GRCh38 chr21 · max period 2000 · 1 core","194.2","34.5","5.629×","215 → 218 MiB"],["GRCh38 chr21 · max period 500 · 1 core","109.4","24.2","4.521×","173 → 173 MiB"],["GRCh38 chr20 · max period 2000 · 1 core","858.7","138.1","6.218×","1,299 → 1,296 MiB"],["GRCh38 chr1 · max period 2000, -l 6 · 1 core","630.8","144.9","4.353×","5,296 → 5,290 MiB"]],"note":"","evidenceUrl":"https://github.com/BioCode-Commons/NuTRF/blob/45f8f432b1f97661010e7ffdaa0e4efcfe690564/BENCHMARKS.md"},"numafft":{"title":"NuMAFFT","badge":"Published benchmark","subtitle":"4 threads on Apple M1 Max; median of three runs. RSS is the largest child process.","metrics":{"speedup":"3.04–10.91×","ramCut":"22.0–68.2% less","match":"See source"},"headers":["Dataset / task · resources","Original wall (s)","Updated wall (s)","Speedup","Peak RSS (MiB)"],"rows":[["RNASim · 579 RNA sequences · 4 threads","10.100","2.382","4.240×","542.3 → 423.2 MiB"],["RNASim · 2,000 RNA sequences · 4 threads","43.292","8.562","5.056×","1,172.5 → 660.2 MiB"],["Simulated protein · 2,000 sequences · 4 threads","4.478","1.474","3.038×","298.5 → 198.0 MiB"],["HomFam SDR · 3,000 protein sequences · 4 threads","4.659","1.203","3.873×","311.4 → 99.0 MiB"],["16S.T · 7,350 rRNA sequences · 4 threads","197.324","18.092","10.907×","4,671.8 → 2,554.4 MiB"]],"note":"","evidenceUrl":"https://github.com/BioCode-Commons/NuMAFFT/blob/4618b50d28fd59694541c60158b3a1be984e9687/BENCHMARKS.md"},"nuvcftools":{"title":"NuVCFtools","badge":"Pending","subtitle":"No benchmark results published yet.","metrics":{"speedup":"Pending","ramCut":"Pending","match":"Pending"},"headers":["Dataset / task","Original wall (s)","Updated wall (s)","Speedup","Peak memory"],"rows":[["Pending","Pending","Pending","Pending","Pending"]],"note":"","evidenceUrl":""}};
+    // Expand a tool row to show its details.
+    document.querySelectorAll('.tool').forEach(function (group) {
+      var button = group.querySelector('.tool-toggle');
+      var detail = group.querySelector('.detail-row');
+      function toggle() {
+        var open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        detail.hidden = open;
+        group.classList.toggle('is-open', !open);
+      }
+      button.addEventListener('click', function (event) { event.stopPropagation(); toggle(); });
+      group.querySelector('.tool-row').addEventListener('click', function (event) {
+        if (!event.target.closest('a')) toggle();
+      });
+    });
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, character => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[character]);
-    }
+    // Rotating first word of the headline.
+    (function () {
+      var box = document.querySelector('.rotator');
+      if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var word = box.querySelector('.rotator-word');
+      var words = box.getAttribute('data-words').split('|');
+      var probe = document.createElement('span');
+      probe.className = 'rotator-probe';
+      box.parentNode.appendChild(probe);
+      function widthOf(text) { probe.textContent = text; return probe.getBoundingClientRect().width; }
+      var i = 0;
+      box.style.width = widthOf(words[0]) + 'px';
+      setInterval(function () {
+        i = (i + 1) % words.length;
+        word.classList.add('is-out');
+        setTimeout(function () {
+          word.textContent = words[i];
+          box.style.width = widthOf(words[i]) + 'px';
+          word.classList.remove('is-out');
+          word.classList.add('is-in');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { word.classList.remove('is-in'); }); });
+        }, 280);
+      }, 2800);
+      addEventListener('resize', function () { box.style.width = widthOf(words[i]) + 'px'; });
+    })();
 
-    function selectTab(key) {
-      const data = benchmarkData[key];
-      if (!data) return;
+    // Hero demo: published tools write the same output as the original, faster.
+    (function () {
+      var slides = [{"tool":"NuExpansionHunter","original":"ExpansionHunter 5.0.0","format":"VCF record","line":"chr4 3074877 . C \u003cSTR17\u003e,\u003cSTR21\u003e . PASS REPID=HTT;RU=CAG GT:REPCN 1/2:17/21","speedup":10.7,"amount":"23 whole genomes"},{"tool":"NuMAFFT","original":"MAFFT 7.526","format":"aligned FASTA","line":"\u003eseq_0042  aucgg-cuaag--ucgauuc-agcu-gaucc-ga","speedup":4.2,"amount":"5 datasets"},{"tool":"NuTRF","original":"Tandem Repeats Finder 4.10.0","format":".dat record","line":"10001 10468 6 78.0 6 95 3 801 33 50 0 16 1.46 TAACCC","speedup":5.1,"amount":"3 human chromosomes"}];
+      var demo = document.querySelector('.demo');
+      if (!demo || !slides.length) return;
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var runs = demo.querySelectorAll('.demo-run');
+      var dots = demo.querySelector('.demo-dots');
+      var BASE = 4.2;  // seconds for the original to finish
+      var index = 0, timer = null, frame = null;
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-brand-slate', 'text-white');
-        btn.classList.add('text-brand-slate', 'hover:bg-brand-oatmealDark');
+      slides.forEach(function (slide, n) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.tabIndex = -1;
+        dot.addEventListener('click', function () { show(n); });
+        dots.appendChild(dot);
       });
 
-      const activeBtn = document.getElementById(`tab-${key}`);
-      if (activeBtn) {
-        activeBtn.classList.add('bg-brand-slate', 'text-white');
-        activeBtn.classList.remove('text-brand-slate', 'hover:bg-brand-oatmealDark');
+      function colored(line) {
+        // Color whole tokens made only of bases or gaps; leave everything else plain.
+        var out = document.createDocumentFragment();
+        var parts = line.split(/([\s;=,:]+)/);
+        parts.forEach(function (token, p) {
+          // A token followed by ':' is a field name (e.g. VCF GT:REPCN), not sequence.
+          var bases = /^[ACGTUacgtu-]+$/.test(token) && !/^:/.test(parts[p + 1] || '');
+          for (var k = 0; k < token.length; k++) {
+            var c = document.createElement('span');
+            c.textContent = token[k];
+            var base = token[k].toLowerCase();
+            if (bases && base !== '-') c.className = 'nt nt-' + (base === 'u' ? 't' : base);
+            out.appendChild(c);
+          }
+        });
+        return out;
       }
 
-      const panel = document.getElementById('benchmark-panel');
-      panel.innerHTML = `
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-brand-slate pb-4">
-            <div>
-              <div class="flex items-center gap-3">
-                <h3 class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.title)}</h3>
-                <span class="bg-brand-slate text-brand-gold border border-brand-gold text-xs font-bold px-2.5 py-1 rounded uppercase flex items-center gap-1.5 shadow-sm">
-                  <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-                  </svg>
-                  ${escapeHTML(data.badge)}
-                </span>
-              </div>
-              <p class="text-sm font-medium text-gray-600 mt-1">${escapeHTML(data.subtitle)}</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4">
-            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
-              <span class="text-xs font-bold text-gray-500 uppercase block">Wall Time Speedup</span>
-              <span class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.metrics.speedup)}</span>
-            </div>
-            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
-              <span class="text-xs font-bold text-gray-500 uppercase block">RAM Cut</span>
-              <span class="font-display text-2xl font-bold text-brand-slate">${escapeHTML(data.metrics.ramCut)}</span>
-            </div>
-            <div class="bg-white p-4 rounded-lg border-2 border-brand-slate text-center">
-              <span class="text-xs font-bold text-gray-500 uppercase block">Concordance</span>
-              <span class="font-display text-2xl font-bold text-brand-sage">${escapeHTML(data.metrics.match)}</span>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto border-2 border-brand-slate rounded-lg bg-white">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-brand-oatmeal border-b-2 border-brand-slate font-display text-brand-slate">
-                <tr>
-                  ${data.headers.map(h => `<th class="p-3.5 font-bold">${escapeHTML(h)}</th>`).join('')}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-brand-border">
-                ${data.rows.map(row => `
-                  <tr class="hover:bg-brand-canvas transition-colors">
-                    <td class="p-3.5 font-semibold text-brand-slate">${escapeHTML(row[0])}</td>
-                    <td class="p-3.5 text-gray-600">${escapeHTML(row[1])}</td>
-                    <td class="p-3.5 font-bold text-brand-sage">${escapeHTML(row[2])}</td>
-                    <td class="p-3.5 font-bold text-brand-slate">${escapeHTML(row[3])}</td>
-                    <td class="p-3.5 text-gray-700">${escapeHTML(row[4])}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-          <p class="text-sm text-gray-600">${escapeHTML(data.note)} ${data.evidenceUrl ? `<a class="underline text-brand-sage" href="${escapeHTML(data.evidenceUrl)}" target="_blank" rel="noopener noreferrer">Benchmark source</a>` : ''}</p>
-        </div>
-      `;
-    }
-
-    function toggleModal(show) {
-      const modal = document.getElementById('modal-container');
-      if (show) {
-        modal.classList.remove('hidden');
-      } else {
-        modal.classList.add('hidden');
-        document.getElementById('modal-feedback').classList.add('hidden');
+      function show(n) {
+        clearTimeout(timer); cancelAnimationFrame(frame);
+        index = n;
+        var slide = slides[n];
+        demo.querySelector('[data-demo="tool"]').textContent = slide.tool;
+        demo.querySelector('[data-demo="format"]').textContent = slide.format;
+        demo.querySelector('[data-demo="original"]').textContent = slide.original;
+        demo.querySelector('[data-demo="optimized"]').textContent = slide.tool;
+        demo.querySelector('[data-demo="summary"]').textContent =
+          'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
+        Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === n); });
+        demo.classList.remove('is-done');
+        var durations = [BASE, Math.max(BASE / slide.speedup, 0.3)];
+        var chars = [];
+        runs.forEach(function (run, r) {
+          var line = run.querySelector('.demo-line');
+          line.textContent = '';
+          line.appendChild(colored(slide.line));
+          chars[r] = line.children;
+          run.classList.remove('is-finished');
+          run.querySelector('.demo-state').textContent = '';
+        });
+        var start = performance.now();
+        function tick(now) {
+          var t = (now - start) / 1000;
+          var finished = 0;
+          runs.forEach(function (run, r) {
+            var p = still ? 1 : Math.min(t / durations[r], 1);
+            run.querySelector('.demo-bar i').style.width = (p * 100) + '%';
+            var shown = Math.round(p * chars[r].length);
+            for (var k = 0; k < chars[r].length; k++) chars[r][k].classList.toggle('on', k < shown);
+            if (p >= 1) {
+              finished++;
+              if (!run.classList.contains('is-finished')) {
+                run.classList.add('is-finished');
+                run.querySelector('.demo-state').textContent = 'done';
+              }
+            }
+          });
+          if (finished === runs.length) {
+            demo.classList.add('is-done');
+            if (!still) timer = setTimeout(function () { show((index + 1) % slides.length); }, 3200);
+            return;
+          }
+          frame = requestAnimationFrame(tick);
+        }
+        frame = requestAnimationFrame(tick);
       }
-    }
-
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const feedback = document.getElementById('modal-feedback');
-      feedback.classList.remove('hidden');
-      setTimeout(() => {
-        toggleModal(false);
-      }, 2000);
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-
-    window.onload = function() {
-      selectTab('nustar');
-    };
+      // Reserve room for the tallest slide so the hero never changes height.
+      function reserve() {
+        var line = runs[0].querySelector('.demo-line');
+        var summary = demo.querySelector('[data-demo="summary"]');
+        var title = demo.querySelector('.demo-title');
+        var tool = title.querySelector('[data-demo="tool"]');
+        var format = title.querySelector('[data-demo="format"]');
+        var lines = demo.querySelectorAll('.demo-line');
+        var saved = [line.innerHTML, summary.textContent, tool.textContent, format.textContent];
+        Array.prototype.forEach.call(lines, function (l) { l.style.minHeight = ''; });
+        summary.style.minHeight = ''; title.style.minHeight = '';
+        var tallLine = 0, tallSummary = 0, tallTitle = 0;
+        slides.forEach(function (slide) {
+          line.textContent = slide.line;
+          summary.textContent = 'median ' + slide.speedup + '× faster · identical on ' + slide.amount;
+          tool.textContent = slide.tool; format.textContent = slide.format;
+          tallLine = Math.max(tallLine, line.getBoundingClientRect().height);
+          tallSummary = Math.max(tallSummary, summary.getBoundingClientRect().height);
+          tallTitle = Math.max(tallTitle, title.getBoundingClientRect().height);
+        });
+        line.innerHTML = saved[0];
+        summary.textContent = saved[1];
+        tool.textContent = saved[2]; format.textContent = saved[3];
+        Array.prototype.forEach.call(lines, function (l) { l.style.minHeight = tallLine + 'px'; });
+        summary.style.minHeight = tallSummary + 'px';
+        title.style.minHeight = tallTitle + 'px';
+      }
+      var resizeTimer = null;
+      addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(reserve, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+      reserve();
+      show(0);
+    })();
   </script>
-
 </body>
 </html>

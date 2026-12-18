@@ -11,16 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import benchmarks as b
 import sync_benchmarks as sync
-from scripts.homepage import render_homepage
+from scripts.homepage import load_tools, render_homepage, TOOLS_FILE
+
+PLACEHOLDERS = r'\{\{(?:TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|HERO_DEMO)\}\}'
 
 class PublishedBenchmarks(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT / 'benchmarks/NuExpansionHunter.json').read_text())
 
-    def test_nonbenchmark_content_matches_original_site(self):
+    def test_template_matches_reviewed_checksum(self):
+        # Update tests/nonbenchmark-template.sha256 deliberately when the template is redesigned.
         template = (ROOT / 'template.html').read_text()
         original_template = (ROOT / 'tests/nonbenchmark-template.sha256').read_text().strip()
-        template = re.sub(r'\{\{(?:BENCHMARK_DATA_JSON|HERO_SPEEDUP|HERO_MEMORY_SAVING)\}\}', '', template)
+        template = re.sub(PLACEHOLDERS, '', template)
         template = '\n'.join(line for line in template.splitlines() if line.strip())
         self.assertEqual(hashlib.sha256(template.encode()).hexdigest(), original_template)
 
@@ -82,7 +85,7 @@ class PublishedBenchmarks(unittest.TestCase):
     def test_only_placeholders_change(self):
         template = (ROOT / 'template.html').read_text()
         rendered = render_homepage(template, ROOT / 'benchmarks')
-        pieces = re.split(r'\{\{(?:BENCHMARK_DATA_JSON|HERO_SPEEDUP|HERO_MEMORY_SAVING)\}\}', template)
+        pieces = re.split(PLACEHOLDERS, template)
         cursor = 0
         for piece in pieces:
             pos = rendered.find(piece, cursor)
@@ -90,19 +93,43 @@ class PublishedBenchmarks(unittest.TestCase):
             cursor = pos + len(piece)
         self.assertNotIn('{{', rendered)
         self.assertEqual(rendered, render_homepage(template, ROOT / 'benchmarks'))
-        self.assertIn('https://discord.gg/AEQjM3y5S', rendered)
 
     def test_homepage_uses_every_published_row(self):
         rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
-        payload = re.search(r'const benchmarkData = (\{.*\});', rendered).group(1)
-        panels = json.loads(payload)
-        for project, key in [('NuSTAR', 'nustar'), ('NuExpansionHunter', 'nuexp'),
-                             ('NuTRF', 'nutrf'), ('NuMAFFT', 'numafft')]:
+        articles = {re.search(r'id="tool-([a-z]+)"', a).group(1): a
+                    for a in rendered.split('<tbody class="tool"')[1:]}
+        for tool in load_tools():
+            self.assertIn(tool['name'].lower(), articles)
+        for project in b.PROJECTS:
             source = json.loads((ROOT / 'benchmarks' / (project + '.json')).read_text())
-            self.assertEqual(len(panels[key]['rows']), len(source['rows']))
-            self.assertEqual(panels[key]['evidenceUrl'], source['evidence_url'])
-        self.assertEqual(panels['nuvcftools']['metrics']['speedup'], 'Pending')
-        self.assertNotIn('100% byte-for-byte output equivalence verified', rendered)
+            article = articles[project.lower()]
+            if source.get('status') == 'unpublished':
+                self.assertNotIn('class="speed"', article)
+                self.assertNotIn('<table>', article)
+                continue
+            self.assertEqual(article.count('<th scope="row">'), len(source['rows']))
+            self.assertIn(source['evidence_url'], article)
+
+    def test_registry_rules(self):
+        tools = load_tools()
+        self.assertEqual([t['name'] for t in tools], sorted((t['name'] for t in tools), key=str.lower))
+        with tempfile.TemporaryDirectory() as directory:
+            data = json.loads(TOOLS_FILE.read_text())
+            data['tools'][0]['output_check']['status'] = 'verified'
+            path = Path(directory) / 'tools.json'
+            path.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                load_tools(path)
+            data = json.loads(TOOLS_FILE.read_text())
+            data['tools'] = [t for t in data['tools'] if t['benchmark'] != 'NuTRF']
+            path.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                load_tools(path)
+            data = json.loads(TOOLS_FILE.read_text())
+            next(t for t in data['tools'] if t['name'] == 'NuSTAR')['credit'] = None
+            path.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                load_tools(path)
 
     def test_homepage_escapes_published_text(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -115,7 +142,7 @@ class PublishedBenchmarks(unittest.TestCase):
             source.write_text(json.dumps(data))
             rendered = render_homepage((ROOT / 'template.html').read_text(), directory)
             self.assertNotIn('</script><script>alert(1)</script>', rendered)
-            self.assertIn('\\u003c/script\\u003e', rendered)
+            self.assertIn('&lt;/script&gt;&lt;script&gt;', rendered)
 
     def test_failed_fetch_does_not_write(self):
         before = {p: p.read_bytes() for p in (ROOT / 'benchmarks').glob('*.json')}

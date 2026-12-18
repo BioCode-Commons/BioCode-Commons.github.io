@@ -1,0 +1,229 @@
+{
+  "_comment": "Tool registry for the homepage. Listed alphabetically: the site gives no tool priority. Claims in output_check must be supported by the linked source. Speed figures come only from validated records in benchmarks/ (key: benchmark); tools without a record show none. credit: the original authors, quoted from each repository’s acknowledgments or citation section. output_check.amount: how much data the published output check covered. demo: a shortened example output line for the hero animation (illustrative, not a measured record). output_check.scale: the published runs behind the output check. runs counts paired runs (original and ours on the same input); core_hours is wall time × threads for both versions, summed from the repository tables and rounded.",
+  "tools": [
+    {
+      "name": "Krinon",
+      "task": "RNA-seq read alignment",
+      "based_on": null,
+      "repo": "https://github.com/BioCode-Commons/Krinon",
+      "description": "An RNA-seq aligner with modular seed search, window clustering and alignment stitching, benchmarked against STAR.",
+      "benchmark": null,
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/Krinon#current-performance",
+      "output_check": {
+        "status": "not_published",
+        "text": "No output comparison with STAR has been published yet.",
+        "source": null,
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": null,
+      "demo": null
+    },
+    {
+      "name": "NuBWA",
+      "task": "Short-read DNA alignment",
+      "based_on": {
+        "name": "BWA-MEM2 2.3",
+        "url": "https://github.com/bwa-mem2/bwa-mem2"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuBWA",
+      "description": "A drop-in replacement for bwa-mem2 mem that reads existing BWA-MEM2 indexes, and can go from paired FASTQ to a sorted, indexed BAM in one process.",
+      "benchmark": null,
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md",
+      "output_check": {
+        "status": "identical",
+        "text": "105 BAMs from 95 whole-genome samples had the same records, in the same order, as stock BWA-MEM2. So did a full 30× HG002 run: all 835 million records.",
+        "source": "https://github.com/BioCode-Commons/NuBWA/blob/main/BENCHMARK.md",
+        "amount": "95 whole genomes",
+        "scale": {
+          "data": "95 whole genomes, FASTQ to sorted BAM, plus a full 30× HG002 (415 M read pairs)",
+          "runs": 180,
+          "core_hours": 18800,
+          "hardware": "AMD EPYC 9634 nodes, 32 and 80 threads"
+        }
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Vasimuddin et al.",
+        "text": "BWA-MEM2 by Md. Vasimuddin, Sanchit Misra, Heng Li and Srinivas Aluru, building on BWA-MEM by Heng Li.",
+        "paper": "https://doi.org/10.1109/IPDPS.2019.00041",
+        "year": 2019
+      },
+      "demo": null
+    },
+    {
+      "name": "NuExpansionHunter",
+      "task": "Repeat expansion genotyping",
+      "based_on": {
+        "name": "ExpansionHunter 5.0.0",
+        "url": "https://github.com/Illumina/ExpansionHunter"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuExpansionHunter",
+      "description": "A reimplementation of ExpansionHunter's streaming mode for large repeat catalogs, estimating repeat sizes from BAM or CRAM files.",
+      "benchmark": "NuExpansionHunter",
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "identical",
+        "text": "64 runs on 23 whole genomes (39–77× coverage) matched the VCF, the JSON, the BAM header and the decoded BAM records of stock ExpansionHunter.",
+        "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/main/docs/08_Benchmark.md",
+        "amount": "23 whole genomes",
+        "scale": {
+          "data": "23 whole genomes at 39–77× coverage, 832,152 repeat loci each",
+          "runs": 64,
+          "core_hours": 2300,
+          "hardware": "AMD EPYC 9634 nodes, 4–32 threads"
+        }
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Dolzhenko et al.",
+        "text": "ExpansionHunter by Egor Dolzhenko and colleagues at Illumina.",
+        "paper": "https://doi.org/10.1093/bioinformatics/btz431",
+        "year": 2019
+      },
+      "demo": {
+        "format": "VCF record",
+        "line": "chr4 3074877 . C <STR17>,<STR21> . PASS REPID=HTT;RU=CAG GT:REPCN 1/2:17/21"
+      }
+    },
+    {
+      "name": "NuMAFFT",
+      "task": "Multiple sequence alignment",
+      "based_on": {
+        "name": "MAFFT 7.526",
+        "url": "https://mafft.cbrc.jp/alignment/software/"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuMAFFT",
+      "description": "MAFFT with the optimized FFT-NS-2 workflow from fast-mafft v10. The executable is still mafft.",
+      "benchmark": "NuMAFFT",
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "identical",
+        "text": "21 measured runs on 5 datasets (2 biological, 3 simulated) were byte-identical. Multithreaded runs can differ when an alignment exceeds 30,000 columns.",
+        "source": "https://github.com/BioCode-Commons/NuMAFFT/blob/main/BENCHMARKS.md",
+        "amount": "5 datasets",
+        "scale": {
+          "data": "5 alignments of 579 to 7,350 sequences",
+          "runs": 21,
+          "core_hours": 1,
+          "hardware": "Apple M1 Max, 1 and 4 threads"
+        }
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Katoh et al.",
+        "text": "MAFFT by Kazutaka Katoh and collaborators. The optimized workflow is Yihan Hong’s fast-mafft v10.",
+        "paper": "https://mafft.cbrc.jp/alignment/software/",
+        "year": null
+      },
+      "demo": {
+        "format": "aligned FASTA",
+        "line": ">seq_0042  aucgg-cuaag--ucgauuc-agcu-gaucc-ga"
+      }
+    },
+    {
+      "name": "NuSTAR",
+      "task": "RNA-seq read alignment",
+      "based_on": {
+        "name": "STAR 2.7.11b",
+        "url": "https://github.com/alexdobin/STAR"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuSTAR",
+      "description": "A reimplementation of STAR supporting single- and paired-end reads, two-pass mapping and STARsolo.",
+      "benchmark": "NuSTAR",
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "not_published",
+        "text": "Output comparisons with STAR are planned and not yet published.",
+        "source": "https://github.com/BioCode-Commons/NuSTAR/blob/main/BENCHMARKS.md",
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Dobin et al.",
+        "text": "STAR and STARsolo by Alexander Dobin and collaborators.",
+        "paper": "https://doi.org/10.1093/bioinformatics/bts635",
+        "year": 2013
+      },
+      "demo": null
+    },
+    {
+      "name": "NuTRF",
+      "task": "Tandem repeat detection",
+      "based_on": {
+        "name": "Tandem Repeats Finder 4.10.0",
+        "url": "https://github.com/Benson-Genomics-Lab/TRF"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuTRF",
+      "description": "TRF with faster period ranking and wraparound alignment. The executable is still trf and takes the same arguments.",
+      "benchmark": "NuTRF",
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "identical",
+        "text": "Whole chr1, chr20 and chr21 (360 Mb) in 9 configurations, plus a 61-case exact-output suite: output files, standard output, standard error and exit status matched byte for byte.",
+        "source": "https://github.com/BioCode-Commons/NuTRF/blob/main/BENCHMARKS.md",
+        "amount": "3 human chromosomes",
+        "scale": {
+          "data": "Whole chr1, chr20 and chr21 (360 Mb), plus a 61-case exact-output suite",
+          "runs": 27,
+          "core_hours": 4,
+          "hardware": "AMD EPYC 9634, 1 core"
+        }
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Benson",
+        "text": "Tandem Repeats Finder by Gary Benson, with Yozen Hernandez, Yevgeniy Gelfand and Alfredo Rodriguez.",
+        "paper": "https://doi.org/10.1093/nar/27.2.573",
+        "year": 1999
+      },
+      "demo": {
+        "format": ".dat record",
+        "line": "10001 10468 6 78.0 6 95 3 801 33 50 0 16 1.46 TAACCC"
+      }
+    },
+    {
+      "name": "NuVCFtools",
+      "task": "Variant file filtering and statistics",
+      "based_on": {
+        "name": "VCFtools",
+        "url": "https://github.com/vcftools/vcftools"
+      },
+      "repo": "https://github.com/BioCode-Commons/NuVCFtools",
+      "description": "The BioCode Commons edition of VCFtools, the C++ and Perl toolkit for filtering and summarizing VCF files. The current release is the upstream implementation.",
+      "benchmark": "NuVCFtools",
+      "repo_benchmark_url": null,
+      "output_check": {
+        "status": "not_applicable",
+        "text": "No changes to the upstream code yet, so there is nothing to compare.",
+        "source": null,
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "credit": {
+        "short": "Danecek et al.",
+        "text": "VCFtools by Adam Auton and Anthony Marcketta, with the Perl module by Petr Danecek.",
+        "paper": "https://doi.org/10.1093/bioinformatics/btr330",
+        "year": 2011
+      },
+      "demo": null
+    }
+  ]
+}
