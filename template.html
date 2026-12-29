@@ -104,41 +104,35 @@
       </div>
     </section>
 
-    <section id="vision" class="wrap vision" aria-labelledby="vision-title">
-      <div class="rust-workflow">
-        <div class="workflow-head">
-          <div>
-            <span class="step-label">Our vision</span>
-            <h2 id="vision-title">Faster iteration in Rust</h2>
-          </div>
-          <p>We’re working toward a new workflow. Once large datasets establish a Rust version we trust, formal proofs can check each speedup against it.</p>
+    <section id="vision" class="section section-vision" aria-labelledby="vision-title">
+      <div class="wrap">
+        <p class="spot-kind"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16l5-6 3 3 6-9M12.5 4H17v4.5"/></svg>Our vision</p>
+        <div class="section-head">
+          <h2 id="vision-title">Faster iteration in Rust</h2>
+          <p class="section-meta">We’re working toward a new workflow. Same amount of time, many more speedups.</p>
         </div>
-        <figure class="tracks">
-          <div class="track">
-            <p class="track-label"><strong>Testing alone</strong> Each speedup waits for a full test.</p>
-            <div class="track-bars" aria-hidden="true"><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span></div>
-          </div>
-          <div class="track">
-            <p class="track-label"><strong>Rust and proofs</strong> Many speedups fit between two full tests.</p>
-            <div class="track-bars" aria-hidden="true"><span class="bar bar-port" style="width:5%"><i>Port</i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="track-loop" style="width:49%"><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span></div>
-          </div>
-          <dl class="track-key">
-            <div class="key-port"><dt>Port</dt><dd>Move the tool to Rust.</dd></div>
-            <div class="key-full"><dt>Full test</dt><dd>Compare with the original on large datasets and fuzzed inputs.</dd></div>
-            <div class="key-opt"><dt>Optimize</dt><dd>Rewrite one routine to run faster.</dd></div>
-            <div class="key-prove"><dt>Prove</dt><dd>Show the routine agrees with the trusted Rust version.</dd></div>
-          </dl>
-          <figcaption>Illustration of the planned workflow. Bar lengths and counts are not measurements.</figcaption>
+        <figure class="vision-graph">
+          {{VISION_GRAPH}}
+          <figcaption>
+            <span class="visually-hidden">Illustrative. Two ways to spend the same amount of time. Testing alone completes 4 speedups, with a full test after each one. Rust and proofs ports the tool and runs a full test, then completes 14 speedups with a formal proof after each one, and ends with another full test.</span>
+            <span class="race-key" aria-hidden="true"><span class="key-port">Port to Rust</span><span class="key-opt">Optimization run</span><span class="key-prove">Formal proof</span></span>
+            <button class="race-toggle" type="button" hidden>Replay</button>
+          </figcaption>
         </figure>
-        <aside aria-label="BWA example" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 2.2rem;background:var(--night-2);border-left:3px solid var(--accent-bright);padding:.85rem 1.15rem;margin-top:1.5rem;border-radius:0 6px 6px 0">
-          <h3 style="color:#fff;font-size:1.02rem;font-weight:600">First example: BWA</h3>
-          <span><b style="color:var(--accent-bright);font:500 1.2rem var(--mono)">2.13×</b> faster</span>
-          <span><b style="color:#fff;font:500 1.2rem var(--mono)">74</b> proof obligations</span>
-          <span><b style="color:#fff;font:500 1.2rem var(--mono)">1</b> full dataset</span>
-          <span class="step-label" style="margin-left:auto"><a style="color:inherit" href="https://github.com/E-bench/bio-formal-verification/blob/a911f3bda61234bb1f549da7fdeac6006cc0306e/README.md#measured-speedups" rel="noreferrer">Private report</a></span>
+        <aside class="vision-example" aria-label="BWA example">
+          <div>
+            <h3>First example: BWA</h3>
+            <p><b>2.13×</b> faster</p>
+          </div>
+          <div>
+            <dl class="run-times">
+              <div><dt>Original</dt><dd><i style="width:100%"></i>138 min</dd></div>
+              <div class="run-rust"><dt>With Rust</dt><dd><i style="width:46.8%"></i>65 min</dd></div>
+            </dl>
+            <p>One full sample, average of two runs. 74 proof obligations passed. <a href="https://github.com/E-bench/bio-formal-verification/blob/a911f3bda61234bb1f549da7fdeac6006cc0306e/README.md#measured-speedups" rel="noreferrer">Private report</a></p>
+          </div>
         </aside>
-
-        <a class="method-link" href="#verification">How we verify changes today <span aria-hidden="true">↓</span></a>
+        <p class="vision-more"><a class="method-link" href="#verification">How we verify changes today <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -464,6 +458,85 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
       reserve();
       show(0);
+    })();
+
+    // Draw the vision graph once when it scrolls into view. Without this script it shows the final result.
+    (function () {
+      var race = document.querySelector('.race');
+      var button = document.querySelector('.race-toggle');
+      if (!race || !('IntersectionObserver' in window)) return;
+      var plot = race.querySelector('.race-plot');
+      var LENGTH = 6;  // seconds
+      var time = 100, last = null, running = false;
+
+      // Faint copies show where both ways of working end up, so the graph is never empty.
+      race.querySelectorAll('.race-done, .race-plot svg').forEach(function (done) {
+        var ahead = done.cloneNode(true);
+        ahead.setAttribute('class', 'race-ahead');
+        done.parentNode.insertBefore(ahead, done);
+      });
+
+      var series = ['test', 'rust'].map(function (key) {
+        return {
+          dot: plot.querySelector('.race-dot.race-' + key),
+          // The line has one point for every half percent of time.
+          heights: plot.querySelector('.race-lines .race-line.race-' + key).getAttribute('d').slice(1).split('L')
+            .map(function (point) { return parseFloat(point.split(' ')[1]); })
+        };
+      });
+
+      // The totals stay on screen throughout, so a passing reader sees the outcome.
+      function draw(t) {
+        time = t;
+        race.style.setProperty('--t', t + '%');
+        race.classList.toggle('is-running', t < 100);
+        var tops = series.map(function (s) {
+          var n = Math.min(Math.floor(t * 2), s.heights.length - 2);
+          var top = s.heights[n] + (s.heights[n + 1] - s.heights[n]) * (t * 2 - n);
+          s.dot.style.top = top + '%';
+          return top;
+        });
+        race.style.setProperty('--lead', Math.min.apply(null, tops) + '%');
+      }
+
+      function tick(now) {
+        if (!running) return;
+        // A background tab pauses frames, so cap the step to resume where it stopped.
+        if (last !== null) draw(Math.min(100, time + Math.min(now - last, 500) / LENGTH / 10));
+        last = now;
+        if (time >= 100) stop('Replay');
+        else requestAnimationFrame(tick);
+      }
+      function play() {
+        if (time >= 100) draw(0);
+        running = true;
+        last = null;
+        button.textContent = 'Pause';
+        requestAnimationFrame(tick);
+      }
+      function stop(label) {
+        running = false;
+        button.textContent = label;
+      }
+
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        started = true;
+        if (running) stop('Play'); else play();
+      });
+
+      // Follow the reader's motion setting and the pause control in the opening section.
+      var started = paused;
+      if (started) return;
+      draw(0);
+      button.textContent = 'Play';
+      new IntersectionObserver(function (entries, observer) {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        observer.disconnect();
+        if (started) return;
+        started = true;
+        if (paused) { draw(100); stop('Replay'); } else play();
+      }, {threshold: 0.35}).observe(plot);
     })();
   </script>
 </body>

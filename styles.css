@@ -245,9 +245,6 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
 .table-note { font-size: 0.82rem; color: var(--muted); margin: 0.9rem 0 0; }
 
 /* Vision and verification */
-.vision { padding-top: 1.5rem; }
-.rust-workflow .method-link { display: inline-block; margin-top: 1.25rem; color: var(--accent-bright); }
-.rust-workflow .method-link:hover { color: #fff; }
 .verify-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .verify-grid .verify-card { display: flex; flex-direction: column; }
 .verify-grid .project-link { margin-top: auto; align-self: flex-start; }
@@ -258,31 +255,82 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
 .verify-visual .proof { color: var(--nt-g); font-size: 1rem; }
 .section-verify { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-results .verify-card { background: var(--card); }
-.rust-workflow { background: var(--night); padding: 1.9rem 2rem 2.1rem; border-radius: var(--radius); color: #d2dce4; }
-.workflow-head { display: grid; grid-template-columns: 1fr 1.85fr; align-items: center; gap: 1rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
-.workflow-head h2 { color: #fff; margin-top: 0.35rem; font-size: 1.7rem; line-height: 1.25; font-weight: 600; }
-.workflow-head .step-label { letter-spacing: 0.1em; text-transform: uppercase; }
-.rust-workflow p { margin: 0; max-width: 46rem; }
-/* Two work tracks, drawn like reads in a genome browser */
-.tracks { margin: 1.6rem 0 0; }
-.track { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
-.track + .track { margin-top: 1.4rem; }
-.track-label { font-size: 0.88rem; line-height: 1.4; }
-.track-label strong { display: block; color: #fff; font-size: 1.02rem; font-weight: 600; }
-.track-bars, .track-loop { display: flex; }
-.track-loop { position: relative; flex: none; }
-.bar { flex: none; padding-right: 3px; }
-.bar i { display: flex; align-items: center; justify-content: center; height: 2.1rem; border-radius: 5px; overflow: hidden; white-space: nowrap; background: var(--bar); color: var(--night); font: 500 0.78rem/1 var(--mono); }
-.bar-port, .key-port { --bar: #b9c6d2; }
-.bar-full, .key-full { --bar: var(--nt-c); }
+/* The band repeats the opening section's background. */
+.section-vision {
+  --v-ink: #fff; --v-text: rgba(255, 255, 255, 0.78); --v-muted: rgba(255, 255, 255, 0.7); --v-line: rgba(255, 255, 255, 0.16);
+  --v-accent: var(--accent-bright); --v-rust: var(--accent-bright); --v-test: #9db0c3; --v-ring: var(--night); --v-panel: rgba(255, 255, 255, 0.05); --v-baseline: #7e91a4;
+  margin-top: 3.25rem; padding-block: 3.5rem 3rem; color: var(--v-text);
+  background: radial-gradient(60rem 34rem at 85% 0%, #15405a 0%, transparent 62%), var(--night);
+}
+.section-vision .spot-kind { margin: 0 0 0.35rem; }
+.section-vision h2, .section-vision h3 { color: var(--v-ink); }
+.section-vision .section-meta { color: var(--v-text); font-size: 1rem; }
+.section-vision .spot-kind, .section-vision .method-link { color: var(--v-accent); }
+.section-vision .vision-example a { color: inherit; }
+.section-vision :focus-visible { outline-color: var(--v-accent); }
+.vision-more { margin: 1.1rem 0 0; }
+
+/* Two ways of working on one shared clock. --t is the share of time that has passed. */
+.vision-graph { margin: 0; }
+.race-note { align-self: flex-start; margin: 0.45rem 0 0 1.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--v-panel); border: 1px solid var(--v-line); color: var(--v-muted); font-size: 0.76rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.race-toggle { min-width: 3.4rem; padding: 0; border: 0; background: none; color: var(--v-accent); font: 600 0.82rem/1.75rem var(--sans); text-align: right; cursor: pointer; }
+.race-toggle:hover { text-decoration: underline; }
+.race { --t: 100%; --test: var(--v-test); --rust: var(--v-rust); position: relative; }
+/* The lines rise to the right, so the totals fill the open corner of the plot. */
+.race-totals { position: absolute; z-index: 1; left: 0; top: 0.4rem; display: flex; line-height: 1.3; }
+.race-totals div { display: flex; flex-direction: column; font-size: 0.94rem; color: var(--v-muted); }
+.race-totals div + div { margin-left: 1.75rem; padding-left: 1.75rem; border-left: 1px solid var(--v-line); }
+.race-totals b { min-width: 2ch; font: 500 4rem/1 var(--mono); letter-spacing: -0.06em; color: var(--v-ink); }
+.race-totals .race-rust b { color: var(--v-accent); }
+.race-way { font-weight: 600; color: var(--v-ink); }
+.race-plot { position: relative; height: 19rem; border-bottom: 1px solid var(--v-line); }
+.race-plot svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.race-plot .race-lines { clip-path: inset(-4px calc(100% - var(--t)) -4px -4px); }
+.race-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.race-line.race-test { stroke: var(--test); }
+.race-line.race-rust { stroke: var(--rust); stroke-width: 3; }
+.race-area { fill: url(#race-fade); }
+.race-plot stop { stop-color: var(--rust); }
+.race-dot { position: absolute; z-index: 1; left: var(--t); width: 13px; height: 13px; margin: -7px 0 0 -7px; border: 2px solid var(--v-ring); border-radius: 50%; box-shadow: 0 1px 3px rgba(19, 34, 50, 0.25); }
+.race-dot.race-test { background: var(--test); }
+.race-dot.race-rust { background: var(--rust); }
+.race-end { position: absolute; right: 0.9rem; margin-top: -1.75rem; font-size: 0.82rem; font-weight: 600; color: var(--v-ink); }
+.race-axis { display: flex; justify-content: space-between; margin: 0.4rem 0 0; font-size: 0.79rem; color: var(--v-muted); }
+.race-track { margin-top: 1.1rem; }
+.race-name { display: flex; align-items: baseline; gap: 0.55rem; margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--v-ink); }
+.race-name::before { content: ""; align-self: center; width: 1.1rem; height: 3px; border-radius: 2px; background: var(--test); }
+.race-name.race-rust::before { background: var(--rust); }
+.race-bars { position: relative; height: 1.75rem; border-radius: 6px; overflow: hidden; }
+.race-ahead, .race-done { position: absolute; inset: 0; }
+.race-ahead { opacity: 0.4; }
+.race-plot .race-ahead { opacity: 0.3; }
+.race-done { clip-path: inset(0 calc(100% - var(--t)) 0 0); }
+.is-running .race-plot::after, .is-running .race-bars::after { content: ""; position: absolute; left: var(--t); top: 0; bottom: 0; width: 1px; background: var(--v-ink); opacity: 0.45; }
+.is-running .race-plot::after { top: var(--lead); }
+.bar { position: absolute; top: 0; bottom: 0; padding-right: 2px; }
+.bar:last-child { padding-right: 0; }
+.bar i { display: flex; align-items: center; justify-content: center; height: 100%; border-radius: 2px; overflow: hidden; white-space: nowrap; background: var(--bar); color: var(--night); font: 500 0.8rem/1 var(--sans); }
+.bar-port, .key-port { --bar: #c3ced9; }
+.bar-full { --bar: #7fb0fb; }
 .bar-opt, .key-opt { --bar: var(--nt-g); }
-.bar-prove, .key-prove { --bar: var(--accent-bright); }
-.track-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.75rem; margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.track-key dt { color: #fff; font-weight: 600; font-size: 0.95rem; }
-.track-key dt::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.5rem; border-radius: 3px; background: var(--bar); vertical-align: -0.06rem; }
-.track-key dd { margin: 0.2rem 0 0; font-size: 0.86rem; line-height: 1.45; }
-.tracks figcaption { margin-top: 1.1rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.65); }
-.step-label { font: 500 0.8rem/1.5 var(--mono); color: var(--accent-bright); }
+.bar-prove, .key-prove { --bar: var(--nt-a); }
+.vision-graph figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.85rem; font-size: 0.79rem; color: var(--v-muted); }
+.race-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+.race-key > span::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 2px; background: var(--bar); }
+.race-key .key-port { display: none; }
+
+.vision-example { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 2rem; align-items: center; margin-top: 1.75rem; padding: 1.25rem 1.5rem; border: 1px solid var(--v-line); border-radius: var(--radius); background: var(--v-panel); }
+.vision-example h3 { font-size: 1.1rem; font-weight: 600; }
+.vision-example p { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--v-muted); }
+.vision-example b { margin-right: 0.3rem; font: 500 1.85rem/1.2 var(--mono); letter-spacing: -0.05em; color: var(--v-accent); }
+.vision-example dl { margin: 0; }
+.run-times div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; font-size: 0.88rem; }
+.run-times div + div { margin-top: 0.3rem; }
+.run-times dt { color: var(--v-muted); }
+.run-times dd { display: flex; align-items: center; gap: 0.7rem; margin: 0; padding-right: 4.5rem; white-space: nowrap; color: var(--v-ink); font: 500 0.85rem/1.5 var(--mono); letter-spacing: -0.03em; }
+.run-times i { flex: none; height: 8px; border-radius: 4px; background: var(--v-baseline); }
+.run-times .run-rust i { background: var(--v-rust); }
+.run-times + p { margin-top: 0.7rem; }
 .coverage-intro { color: var(--muted); font-size: 0.94rem; }
 
 .verify-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; background: var(--bg); }
@@ -329,7 +377,6 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
 /* Responsive */
 @media (max-width: 72rem) {
   .scale span:nth-child(even) { display: none; }
-  .track-bars .bar-port i { font-size: 0; }
   .verify-visual { gap: 0.4rem; font-size: 0.76rem; }
   .verify-visual .file { padding-inline: 0.45rem; }
 }
@@ -343,11 +390,9 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
   .spot-metrics dd { font-size: 1.55rem; }
   .spot-metrics dt { font-size: 0.76rem; }
   .site-header nav a[href="#spotlights"] { display: none; }
-  .workflow-head, .involved-grid, .detail { grid-template-columns: minmax(0, 1fr); }
+  .involved-grid, .detail { grid-template-columns: minmax(0, 1fr); }
   .detail { gap: 1rem; }
-  .results-pair, .track { grid-template-columns: minmax(0, 1fr); }
-  .track { gap: 0.6rem; }
-  .track-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results-pair { grid-template-columns: minmax(0, 1fr); }
   .verify-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -384,14 +429,23 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
   .demo { font-size: 0.72rem; padding: 1rem; }
   .spot-grid, .verify-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .spot-actions { gap: 0.25rem 1rem; }
-  .workflow-head { gap: 0.6rem; padding-bottom: 1rem; }
-  .verify-card, .rust-workflow { padding: 1.1rem; }
+  .verify-card { padding: 1.1rem; }
   .verify-visual { gap: 0.5rem; font-size: 0.76rem; }
   .verify-visual .file { padding-inline: 0.45rem; }
   .bar { padding-right: 1px; }
-  .bar i { border-radius: 3px; font-size: 0.7rem; }
-  .track-key { gap: 0.9rem 1rem; }
-  .vision { padding-top: 1rem; }
+  .bar i { border-radius: 2px; font-size: 0.72rem; }
+  .bar-port i { font-size: 0; }
+  .race-key .key-port { display: inline; }
+  .race-plot { height: 11.5rem; }
+  .race-totals { position: static; margin-bottom: 0.4rem; }
+  .race-totals div { font-size: 0.85rem; }
+  .race-totals b { font-size: 3rem; }
+  .race-totals div + div { margin-left: 1.1rem; padding-left: 1.1rem; }
+  .race-note { margin-left: auto; }
+  .race-end { display: none; }
+  .vision-example { padding: 1.1rem; }
+  .vision-example { grid-template-columns: minmax(0, 1fr); }
+  .section-vision { margin-top: 2.2rem; padding-block: 2.4rem; }
   .scale-stats { gap: 0.5rem; grid-template-columns: 1.25fr 1fr 1.25fr; }
   .scale-stats div { padding-left: 0.5rem; }
   .scale-stats strong { font-size: min(1.1rem, 5vw); }
@@ -411,7 +465,7 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing: -0
   .section-head { margin-bottom: 1.1rem; }
 }
 @media (max-width: 30rem) {
-  .bar-full i { font-size: 0.6rem; }
+  .bar-full i { font-size: 0.66rem; }
   .wrap { padding-inline: 1rem; }
   .header-inner { gap: 0.5rem; }
   .site-header .nav-github { padding-inline: 0.65rem; }

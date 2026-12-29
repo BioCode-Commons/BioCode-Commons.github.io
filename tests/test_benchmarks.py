@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import benchmarks as b
 import sync_benchmarks as sync
+from scripts.vision import curve, tracks
 from scripts.homepage import fuzz_results, load_tools, paired_totals, render_homepage, tested_tools, TOOLS_FILE
 
-PLACEHOLDERS = r'\{\{(?:SPOTLIGHTS|TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|FUZZ_RESULTS|PROOF_RESULTS|HERO_DEMO)\}\}'
+PLACEHOLDERS = r'\{\{(?:SPOTLIGHTS|TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|VISION_GRAPH|FUZZ_RESULTS|PROOF_RESULTS|HERO_DEMO)\}\}'
 
 class PublishedBenchmarks(unittest.TestCase):
     def setUp(self):
@@ -154,7 +155,7 @@ class PublishedBenchmarks(unittest.TestCase):
         vision = page.split('id="vision"')[1].split('</section>')[0]
         # The workflow is a direction. It must not read as something every tool already uses.
         self.assertIn('working toward a new workflow', vision)
-        self.assertIn('Illustration of the planned workflow', vision)
+        self.assertIn('Illustrative', vision)
         self.assertLess(page.index('id="verification"'), page.index('id="results"'))
         self.assertIn('href="#verification"', vision)
         methods = page.split('id="verification"')[1].split('</section>')[0]
@@ -164,6 +165,33 @@ class PublishedBenchmarks(unittest.TestCase):
         self.assertNotIn('local preview only', page.lower())
         self.assertNotIn('data-preview-switcher', page)
 
+    def test_vision_graph_compares_both_tracks_fairly(self):
+        (test_bars, test_points), (rust_bars, rust_points) = tracks()
+        self.assertEqual([[b[0] for b in bars].count('opt') for bars in (test_bars, rust_bars)], [4, 14])
+        for bars in (test_bars, rust_bars):
+            end = 0
+            for kind, start, width in bars:
+                self.assertAlmostEqual(start, end)
+                end = start + width
+            self.assertAlmostEqual(end, 100)
+        for kind in ('opt', 'full'):
+            widths = {round(b[2], 6) for b in test_bars + rust_bars if b[0] == kind}
+            self.assertEqual(len(widths), 1, kind)
+        # The first four gains match, and no line ever drops.
+        gains = [sorted({y for _, y in points})[:5] for points in (test_points, rust_points)]
+        self.assertEqual(gains[0], gains[1])
+        for points in (test_points, rust_points):
+            heights = [y for _, y in curve(points)]
+            self.assertTrue(all(b <= a + 1e-9 for a, b in zip(heights, heights[1:])))
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        vision = page.split('id="vision"')[1].split('</section>')[0]
+        self.assertRegex(vision, r'<b>14</b><span>speedups</span><span class="race-way">Rust and proofs<')
+        self.assertRegex(vision, r'<b>4</b><span>speedups</span><span class="race-way">Testing alone<')
+        self.assertIn('Testing alone completes 4 speedups', vision)
+        self.assertIn('then completes 14 speedups', vision)
+        self.assertEqual(vision.count('class="bar bar-opt"'), 18)
+        self.assertEqual(vision.count('class="bar bar-prove"'), 14)
+
     def test_bwa_example_is_in_the_published_vision(self):
         page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
         vision = page.split('id="vision"')[1].split('</section>')[0]
@@ -171,7 +199,8 @@ class PublishedBenchmarks(unittest.TestCase):
         self.assertNotIn('<!-- vision-example -->', page)
         row = vision.split('<aside ', 1)[1].split('</aside>', 1)[0]
         text = re.sub('<[^>]*>', '', row)
-        for label in ('First example: BWA', '2.13× faster', '74 proof obligations', '1 full dataset'):
+        for label in ('First example: BWA', '2.13× faster', '138 min', '65 min',
+                      '74 proof obligations', 'One full sample'):
             self.assertIn(label, text)
         self.assertLess(vision.index('</figure>'), vision.index('<aside '))
         self.assertLess(vision.index('</aside>'), vision.index('How we verify changes today'))

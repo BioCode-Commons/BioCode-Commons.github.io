@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from scripts.benchmarks import PROJECTS, render_table, validate
+from scripts.vision import vision_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS_FILE = ROOT / 'content' / 'tools.json'
@@ -576,6 +577,7 @@ def render_homepage(template, directory, tools_path=TOOLS_FILE):
     styles = (ROOT / 'styles.css').read_bytes()
     values = {
         'SPOTLIGHTS': spotlights(tools, records),
+        'VISION_GRAPH': vision_graph(),
         'TOOL_ROWS': '\n'.join(tool_rows(t, records.get(t['benchmark']), revisions.get(t['benchmark'], ''))
                                for t in tools),
         'SCALE_TICKS': scale_ticks(),
