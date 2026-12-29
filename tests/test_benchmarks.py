@@ -164,6 +164,20 @@ class PublishedBenchmarks(unittest.TestCase):
         self.assertNotIn('local preview only', page.lower())
         self.assertNotIn('data-preview-switcher', page)
 
+    def test_bwa_example_is_in_the_published_vision(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        vision = page.split('id="vision"')[1].split('</section>')[0]
+        self.assertEqual(page.count('First example: BWA'), 1)
+        self.assertNotIn('<!-- vision-example -->', page)
+        row = vision.split('<aside ', 1)[1].split('</aside>', 1)[0]
+        text = re.sub('<[^>]*>', '', row)
+        for label in ('First example: BWA', '2.13× faster', '74 proof obligations', '1 full dataset'):
+            self.assertIn(label, text)
+        self.assertLess(vision.index('</figure>'), vision.index('<aside '))
+        self.assertLess(vision.index('</aside>'), vision.index('How we verify changes today'))
+        self.assertRegex(row, r'href="https://github\.com/E-bench/bio-formal-verification/blob/'
+                              r'[0-9a-f]{40}/README\.md#measured-speedups"[^>]*>Private report</a>')
+
     def test_fuzzing_is_separate_from_output_checks_and_proofs(self):
         template = (ROOT / 'template.html').read_text()
         page = render_homepage(template, ROOT / 'benchmarks')
