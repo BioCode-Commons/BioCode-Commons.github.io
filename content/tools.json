@@ -1,5 +1,5 @@
 {
-  "_comment": "List tools alphabetically. Use the original project's authors or contributor group for credit. Speeds use validated benchmark feeds. Demo lines illustrate the output format. Output checks use separately reviewed, pinned reports. Each timing batch covers distinct pairs or configurations at one thread count. Seconds total both columns separately for one repetition (sum of medians for repeated measurements). Count all repetitions.",
+  "_comment": "List tools alphabetically. Use the original project's authors or contributor group for credit. Speeds use validated benchmark feeds. Demo lines illustrate the output format. Output checks use separately reviewed, pinned reports. Each timing batch covers distinct pairs or configurations at one thread count. Seconds total both columns separately for one repetition (sum of medians for repeated measurements). Count all repetitions. reviewed is the date of the editorial evidence review. Rust migration dates and file counts refer to the pinned project reports. Derive the unmapped total from the difference between source files and mappings. Optional fuzzing reports describe a specific audit and its scope. Never add fuzz cases to paired runs or timing totals.",
   "tools": [
     {
       "name": "Krinon",
@@ -8,19 +8,21 @@
       "repo": "https://github.com/BioCode-Commons/Krinon",
       "description": "An RNA-seq aligner with modular seed search, window clustering and alignment stitching, benchmarked against STAR.",
       "benchmark": null,
-      "repo_benchmark_url": "https://github.com/BioCode-Commons/Krinon/blob/4bba22cc8196140c63557b5f50951ae90db03525/README.md#current-performance",
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/Krinon/blob/e374047b2fd837cc84b7893b86ebce6877179a2e/README.md#historical-full-dataset-comparison-with-star",
       "output_check": {
-        "status": "not_published",
-        "text": "No output comparison with STAR has been published yet.",
-        "source": null,
-        "amount": null,
+        "status": "near",
+        "text": "The output check used two other Krinon builds, 2b01033 and bfee8a8. Both matched STAR 2.7.11b exactly on 535,604,104 of 535,736,296 reads. Nearly all other differences involved hit order, hit indices or ties.",
+        "source": "https://github.com/BioCode-Commons/Krinon/blob/e374047b2fd837cc84b7893b86ebce6877179a2e/README.md#correctness-report",
+        "amount": "535.7M reads",
         "scale": null
       },
       "formal": {
         "status": "not_published"
       },
       "credit": null,
-      "demo": null
+      "demo": null,
+      "reviewed": "2026-12-28",
+      "performance_note": "In one run on 535.7 million reads with 32 threads, Krinon build 8c9aad5 finished in 456 s and STAR 2.7.11b in 992 s (2.17×). Peak memory was 58.0 GiB for Krinon and 33.5 GiB for STAR."
     },
     {
       "name": "NuBWA",
@@ -94,7 +96,22 @@
         "paper": "https://doi.org/10.1109/IPDPS.2019.00041",
         "year": 2019
       },
-      "demo": null
+      "demo": null,
+      "reviewed": "2026-12-29",
+      "fuzzing": {
+        "summary": "Matched on clean corpus cases",
+        "text": "NuBWA 1.0.0 and BWA-MEM2 2.3 produced identical alignments on 4,529 clean cases. The audit also covers FASTQ parsing and decompression.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/bwa/bwa-mem2-ub-and-crashes/README.md",
+        "status": "matched",
+        "amount": "4,529 cases",
+        "finding": {
+          "count": 7,
+          "program": "BWA-MEM2 2.3",
+          "text": "Out-of-bounds writes, use of freed memory and number overflows. NuBWA fixes all seven."
+        },
+        "cases": 4529,
+        "case_kind": "corpus"
+      }
     },
     {
       "name": "NuExpansionHunter",
@@ -109,7 +126,7 @@
       "repo_benchmark_url": null,
       "output_check": {
         "status": "identical",
-        "text": "All 64 completed pairs matched on VCF, JSON, BAM headers and decoded BAM records. The comparison ignores BAM record order. At 32 threads the original hit the memory limit on 9 of 21 genomes. Only completed pairs count toward speedups.",
+        "text": "VCF, JSON, BAM headers and decoded BAM records matched for all completed pairs, ignoring BAM record order. These runs used streaming mode with BAM input. The report also describes identical output in seeking mode, the default, on four genomes with a 31-locus catalog. It does not say whether seeking mode was tested with CRAM input. At 32 threads the original reached the memory limit on 9 of 21 genomes, so speedups include completed pairs only.",
         "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/docs/08_Benchmark.md",
         "amount": "23 whole genomes",
         "scale": {
@@ -149,12 +166,17 @@
               "repeats": 1
             }
           ]
-        }
+        },
+        "mode": "streaming mode"
       },
       "formal": {
         "status": "partial",
         "source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md",
-        "text": "The proofs cover individual routines within stated bounds. They do not establish equivalence of the full program."
+        "text": "Seven entries in the proof register cover parts of alignment, read decoding and BAM packing. Each proof applies to specific operations and input bounds. For example, K-09 proves the scan step, while the compact result was tested separately.",
+        "summary": "Formal proofs cover selected operations within stated bounds.",
+        "result": "The proofs cover individual steps in alignment, read decoding and BAM packing. Four reported proof times range from 20 seconds to 110 minutes.",
+        "result_source": "https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/README.md",
+        "proof_entries": 7
       },
       "credit": {
         "short": "Dolzhenko et al.",
@@ -165,6 +187,21 @@
       "demo": {
         "format": "VCF record",
         "line": "chr4 3074877 . C <STR17>,<STR21> . PASS REPID=HTT;RU=CAG GT:REPCN 1/2:17/21"
+      },
+      "reviewed": "2026-12-29",
+      "fuzzing": {
+        "summary": "Matched on valid cases",
+        "text": "Two earlier builds ran 25.6 million and 20.5 million cases against ExpansionHunter 5.0.0 with no output or exit-status differences on valid inputs. Both campaigns used streaming mode. They did not cover CRAM input or seeking mode.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/expansionhunter/README.md",
+        "status": "matched",
+        "amount": "46.1M cases",
+        "finding": {
+          "count": 4,
+          "program": "ExpansionHunter 5.0.0",
+          "text": "Two crashes, an out-of-bounds read and a hang. NuExpansionHunter handles all four cases cleanly."
+        },
+        "cases": 46100000,
+        "case_kind": "generated"
       }
     },
     {
@@ -218,6 +255,14 @@
       "demo": {
         "format": "aligned FASTA",
         "line": ">seq_0042  aucgg-cuaag--ucgauuc-agcu-gaucc-ga"
+      },
+      "reviewed": "2026-12-28",
+      "fuzzing": {
+        "summary": "No confirmed bugs",
+        "text": "The audit summary reports no confirmed bugs or undefined behavior. It gives no case counts or separate report for this tool.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/README.md",
+        "status": "summary",
+        "amount": "summary only"
       }
     },
     {
@@ -247,7 +292,8 @@
         "paper": "https://doi.org/10.1093/bioinformatics/bts635",
         "year": 2013
       },
-      "demo": null
+      "demo": null,
+      "reviewed": "2026-12-29"
     },
     {
       "name": "NuTRF",
@@ -292,6 +338,14 @@
       "demo": {
         "format": ".dat record",
         "line": "10001 10468 6 78.0 6 95 3 801 33 50 0 16 1.46 TAACCC"
+      },
+      "reviewed": "2026-12-28",
+      "fuzzing": {
+        "summary": "No confirmed bugs",
+        "text": "The audit summary reports no confirmed bugs or undefined behavior. It gives no case counts or separate report for this tool.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/README.md",
+        "status": "summary",
+        "amount": "summary only"
       }
     },
     {
@@ -302,13 +356,13 @@
         "url": "https://github.com/vcftools/vcftools"
       },
       "repo": "https://github.com/BioCode-Commons/NuVCFtools",
-      "description": "The BioCode Commons edition of VCFtools, the C++ and Perl toolkit for filtering and summarizing VCF files. The current release is the upstream implementation.",
+      "description": "The BioCode Commons edition of VCFtools, a C++ and Perl toolkit for filtering and summarizing VCF files. The initial public import preserved the upstream implementation.",
       "benchmark": "NuVCFtools",
       "repo_benchmark_url": null,
       "output_check": {
-        "status": "not_applicable",
-        "text": "No changes to the upstream code yet, so there is nothing to compare.",
-        "source": null,
+        "status": "partial",
+        "text": "In the development audit, NuVCFtools and VCFtools 0.1.17 produced identical output bytes on the valid diploid samples tested.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/vcftools/README.md",
         "amount": null,
         "scale": null
       },
@@ -321,7 +375,15 @@
         "paper": "https://doi.org/10.1093/bioinformatics/btr330",
         "year": 2011
       },
-      "demo": null
+      "demo": null,
+      "reviewed": "2026-12-29",
+      "fuzzing": {
+        "summary": "Selected components fuzzed",
+        "text": "1,508,659 runs tested a single field reader. The audit also used randomized command-line comparisons. Malformed sample rows exposed problems in both programs.",
+        "source": "https://github.com/E-bench/audit-report/blob/401749e3b260d53d5a00f5955e0bee1d5e500a14/vcftools/README.md",
+        "status": "partial",
+        "amount": "1.5M parser runs"
+      }
     },
     {
       "name": "RuGATK",
@@ -331,13 +393,13 @@
         "url": "https://github.com/broadinstitute/gatk/tree/0cde69eed30339f5978cbb1ac6e5cf3662f9e1f8"
       },
       "repo": "https://github.com/BioCode-Commons/RuGATK",
-      "description": "An incremental Rust port of GATK for processing sequencing reads and variants.",
+      "description": "A Rust port of GATK for processing reads and variants. Some commands still rely on the original Java libraries.",
       "benchmark": null,
       "repo_benchmark_url": null,
       "output_check": {
         "status": "partial",
-        "text": "Tests compare selected components against GATK. Coverage varies by command.",
-        "source": "https://github.com/BioCode-Commons/RuGATK/blob/39ee6200f46028cee3f9c155fa6908d2a7fbbe88/README.md",
+        "text": "The project compares selected components against GATK. Coverage varies by command.",
+        "source": "https://github.com/BioCode-Commons/RuGATK/blob/c6c6c5dd2934047d2438d4e40111459106aaf76a/README.md",
         "amount": null,
         "scale": null
       },
@@ -350,7 +412,12 @@
         "paper": "https://github.com/broadinstitute/gatk",
         "year": null
       },
-      "demo": null
+      "demo": null,
+      "reviewed": "2026-12-29",
+      "migration": {
+        "updated": "2026-12-29",
+        "summary": "ReblockGVCF runs in Rust. HaplotypeCaller is partially ported."
+      }
     },
     {
       "name": "RuHTSJDK",
@@ -360,13 +427,13 @@
         "url": "https://github.com/samtools/htsjdk/tree/fb578787cd8aa2f5b3900b0f3150993d5841e013"
       },
       "repo": "https://github.com/BioCode-Commons/RuHTSJDK",
-      "description": "A Rust port of the HTSJDK library for reading and writing genomic data, used by RuGATK.",
+      "description": "A Rust port of the HTSJDK library for reading and writing genomic data, used by RuPicard and RuGATK.",
       "benchmark": null,
       "repo_benchmark_url": null,
       "output_check": {
         "status": "differences",
-        "text": "The project documents compatibility gaps in CRAM indexing and expression handling.",
-        "source": "https://github.com/BioCode-Commons/RuHTSJDK/blob/f3a1522d0d4efe1b9fd493b7022f0c6e0092dcc2/README.md",
+        "text": "Some APIs and edge cases still differ from HTSJDK. The project documents the supported subset of expression syntax.",
+        "source": "https://github.com/BioCode-Commons/RuHTSJDK/blob/426f75a449f6fe4b7d99fc71d44314b6c2620665/README.md",
         "amount": null,
         "scale": null
       },
@@ -377,6 +444,51 @@
         "short": "HTSJDK contributors",
         "text": "HTSJDK 5.0.0 by the HTSJDK contributors.",
         "paper": "https://github.com/samtools/htsjdk",
+        "year": null
+      },
+      "demo": null,
+      "reviewed": "2026-12-29",
+      "migration": {
+        "updated": "2026-12-28",
+        "summary": "All 796 upstream production files have Rust counterparts."
+      }
+    },
+    {
+      "name": "RuPicard",
+      "task": "Sequencing data processing",
+      "reviewed": "2026-12-29",
+      "based_on": {
+        "name": "Picard 3.5.0",
+        "url": "https://github.com/broadinstitute/picard"
+      },
+      "repo": "https://github.com/BioCode-Commons/RuPicard",
+      "description": "A Rust port of Picard for manipulating sequencing files and collecting quality metrics. The port uses RuHTSJDK.",
+      "migration": {
+        "updated": "2026-12-29",
+        "files": {
+          "total": 497,
+          "mapped": 496,
+          "passed": 488,
+          "under_review": 8
+        }
+      },
+      "benchmark": null,
+      "repo_benchmark_url": "https://github.com/BioCode-Commons/RuPicard/blob/dc406afbcceb932398137dd2350379eb2bbb1b5f/PORT_STATUS.md",
+      "output_check": {
+        "status": "partial",
+        "text": "The tests compare outputs and error handling with Picard. Coverage varies by command.",
+        "source": "https://github.com/BioCode-Commons/RuPicard/blob/dc406afbcceb932398137dd2350379eb2bbb1b5f/PORT_STATUS.md",
+        "amount": null,
+        "scale": null
+      },
+      "formal": {
+        "status": "not_published"
+      },
+      "performance_note": "Results vary by command. The report documents a slowdown in one FilterVcf workload.",
+      "credit": {
+        "short": "Picard contributors",
+        "text": "Picard 3.5.0 by the Picard contributors.",
+        "paper": "https://github.com/broadinstitute/picard",
         "year": null
       },
       "demo": null

@@ -19,7 +19,7 @@
       .demo, .chevron { display: none; }
       .hero-inner { grid-template-columns: minmax(0, 1fr); }
       .tools-table .detail-row[hidden] { display: table-row !important; }
-      @media (max-width: 60rem) { .tools-table .detail-row[hidden] { display: block !important; } }
+      @media (max-width: 68rem) { .tools-table .detail-row[hidden] { display: block !important; } }
     </style>
   </noscript>
 </head>
@@ -33,6 +33,8 @@
         BioCode Commons
       </a>
       <nav aria-label="Main">
+        <a href="#spotlights">Spotlights</a>
+        <a href="#vision">Our vision</a>
         <a href="#tools">Tools</a>
         <a href="#verification">Verification</a>
         <a href="#involved">Get involved</a>
@@ -49,10 +51,10 @@
             <span class="visually-hidden">Faster, maintained, modernized, open tools. Same answers.</span>
             <span aria-hidden="true"><span class="headline-line"><span class="rotator" data-words="Faster|Maintained|Modernized|Open"><span class="rotator-word">Faster</span></span> tools.</span><span class="headline-line accent">Same answers.</span></span>
           </h1>
-          <p>We maintain widely used bioinformatics software, speed it up, and check its output against the original.</p>
+          <p>We maintain and speed up bioinformatics tools. We’re bringing large-scale testing and formal proofs together in a new Rust workflow.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#tools">Browse the tools</a>
-            <a class="button button-ghost" href="https://github.com/BioCode-Commons">View on GitHub</a>
+            <a class="button button-ghost" href="#vision">Our vision <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="demo" aria-label="Example output comparison">
@@ -86,8 +88,50 @@
       <div class="wrap values-grid">
         <div class="value"><span class="value-mark nt-a"></span><h2>Maintained</h2><p>Long-term care for the software researchers rely on.</p></div>
         <div class="value"><span class="value-mark nt-c"></span><h2>Optimized</h2><p>Modern hardware and better algorithms.</p></div>
-        <div class="value"><span class="value-mark nt-g"></span><h2>Verified</h2><p>Output checked against the original program.</p></div>
+        <div class="value"><span class="value-mark nt-g"></span><h2>Verified</h2><p>Output comparisons, fuzz testing and proofs for individual routines.</p></div>
         <div class="value"><span class="value-mark nt-t"></span><h2>Credited</h2><p>We cite original authors and are building a record of contributions.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-spotlights" id="spotlights" aria-labelledby="spotlight-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="spotlight-title">Project spotlights</h2>
+        </div>
+        <div class="spot-grid">
+{{SPOTLIGHTS}}
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" class="wrap vision" aria-labelledby="vision-title">
+      <div class="rust-workflow">
+        <div class="workflow-head">
+          <div>
+            <span class="step-label">Our vision</span>
+            <h2 id="vision-title">Faster iteration in Rust</h2>
+          </div>
+          <p>We’re working toward a new workflow. Once large datasets establish a Rust version we trust, formal proofs can check each speedup against it.</p>
+        </div>
+        <figure class="tracks">
+          <div class="track">
+            <p class="track-label"><strong>Testing alone</strong> Each speedup waits for a full test.</p>
+            <div class="track-bars" aria-hidden="true"><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="bar bar-opt" style="width:2%"><i></i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span></div>
+          </div>
+          <div class="track">
+            <p class="track-label"><strong>Rust and proofs</strong> Many speedups fit between two full tests.</p>
+            <div class="track-bars" aria-hidden="true"><span class="bar bar-port" style="width:5%"><i>Port</i></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span><span class="track-loop" style="width:49%"><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span><span class="bar bar-opt" style="width:4.0816%"><i></i></span><span class="bar bar-prove" style="width:3.0612%"><i></i></span></span><span class="bar bar-full" style="width:23%"><i>Full test</i></span></div>
+          </div>
+          <dl class="track-key">
+            <div class="key-port"><dt>Port</dt><dd>Move the tool to Rust.</dd></div>
+            <div class="key-full"><dt>Full test</dt><dd>Compare with the original on large datasets and fuzzed inputs.</dd></div>
+            <div class="key-opt"><dt>Optimize</dt><dd>Rewrite one routine to run faster.</dd></div>
+            <div class="key-prove"><dt>Prove</dt><dd>Show the routine agrees with the trusted Rust version.</dd></div>
+          </dl>
+          <figcaption>Illustration of the planned workflow. Bar lengths and counts are not measurements.</figcaption>
+        </figure>
+        <!-- vision-example -->
+        <a class="method-link" href="#verification">How we verify changes today <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -108,6 +152,7 @@
                   <span class="scale" aria-hidden="true">{{SCALE_TICKS}}</span>
                 </th>
                 <th scope="col" class="col-check">Output check</th>
+                <th scope="col" class="col-fuzz">Fuzz testing</th>
                 <th scope="col" class="col-formal">Formal proof</th>
                 <th scope="col" class="col-more"><span class="visually-hidden">Details</span></th>
               </tr>
@@ -115,7 +160,7 @@
 {{TOOL_ROWS}}
           </table>
         </div>
-        <p class="table-note">Each bar shows the range of speedups on a log scale. The dot marks the median. Expand a tool for measurements, output checks and source reports.</p>
+        <p class="table-note">Each bar shows the range of speedups on a log scale. The dot marks the median. Select a tool to see what each check covered and the timing data.</p>
       </div>
     </section>
 
@@ -123,36 +168,58 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="verify-title">Verification methods</h2>
+          <p class="section-meta">Three checks, each covering what the others can miss</p>
         </div>
         <div class="verify-grid">
-          <article class="verify-card verify-card-data">
+          <article class="verify-card">
             <div class="verify-visual" aria-hidden="true">
               <span class="file">original</span><span class="op">=</span><span class="file file-new">optimized</span>
             </div>
-            <h3>Output testing</h3>
-            <p>We run both programs on the same inputs and compare the outputs byte for byte or record by record. Each report describes what matched and where the comparison applies.</p>
+            <h3>Large-scale output testing</h3>
+            <p>We run both programs on the same datasets and compare outputs byte by byte or record by record. A match applies to the inputs we tested.</p>
+            <a class="project-link" href="#tool-nubwa">See NuBWA’s genome comparisons <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="verify-card">
+            <div class="verify-visual" aria-hidden="true">
+              <span class="file">∅</span><span class="file">−1</span><span class="file">2³¹</span><span class="op">→</span><span class="file file-new">same?</span>
+            </div>
+            <h3>Fuzz testing</h3>
+            <p>We generate millions of unusual inputs that real datasets may miss, then compare how both programs handle them. This also finds crashes and memory errors.</p>
+            <a class="project-link" href="#tool-nuexpansionhunter">See NuExpansionHunter’s fuzz tests <span aria-hidden="true">→</span></a>
           </article>
           <article class="verify-card">
             <div class="verify-visual" aria-hidden="true">
               <span class="proof">∀ x ∈ D, f′(x) = f(x)</span>
             </div>
             <h3>Formal verification</h3>
-            <p>A proof covers every input within its stated bounds. NuExpansionHunter has proofs for selected routines. The scope of each proof is listed in the project report.</p>
-            <a href="https://github.com/BioCode-Commons/NuExpansionHunter/blob/8bee3085544f2d729e386fda6c1463f40aa2be3e/ehunter/verification/OBLIGATIONS.md">NuExpansionHunter proof obligations</a>
+            <p>We prove that two versions of a routine agree for every input within a defined range. Each proof states its assumptions. We still test the whole program to check how the routines work together.</p>
+            <a class="project-link" href="#tool-nuexpansionhunter">See NuExpansionHunter’s proof scope <span aria-hidden="true">→</span></a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="results" class="section section-results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="results-title">Results so far</h2>
+        </div>
         <article class="verify-card verify-card-scale">
-          <h3>Matching outputs on tested inputs</h3>
+          <h3>Large-scale output testing</h3>
+          <p class="coverage-intro">Timed runs where both programs produced matching outputs.</p>
 {{TEST_SCALE}}
           <p class="scale-note">Each pair compares both programs on the same input. Counts include repeat runs, so they differ from the timing rows above. Estimated core-hours sum elapsed time × threads for both programs before rounding. For NuMAFFT and NuTRF, we multiply the reported median times by three to account for repeated runs.</p>
         </article>
-        <ol class="pipeline" aria-label="How a tool moves through the process">
-          <li><span>01</span>Pinned upstream release</li>
-          <li><span>02</span>Refactor &amp; optimize</li>
-          <li><span>03</span>Human review</li>
-          <li><span>04</span>Output testing</li>
-          <li><span>05</span>Published evidence</li>
-        </ol>
+        <div class="results-pair">
+          <article class="verify-card verify-card-findings">
+            <h3>Fuzz testing</h3>
+{{FUZZ_RESULTS}}
+          </article>
+          <article class="verify-card verify-card-proofs">
+            <h3>Formal verification</h3>
+{{PROOF_RESULTS}}
+          </article>
+        </div>
       </div>
     </section>
 
@@ -188,21 +255,37 @@
   </footer>
 
   <script>
-    // Expand a tool row to show its details.
+    // A spotlight uses the same expandable row as the catalog. Keep links bookmarkable.
+    function setExpanded(group, open) {
+      group.querySelector('.tool-toggle').setAttribute('aria-expanded', String(open));
+      group.querySelector('.detail-row').hidden = !open;
+      group.classList.toggle('is-open', open);
+    }
+
     document.querySelectorAll('.tool').forEach(function (group) {
-      var button = group.querySelector('.tool-toggle');
-      var detail = group.querySelector('.detail-row');
-      function toggle() {
-        var open = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!open));
-        detail.hidden = open;
-        group.classList.toggle('is-open', !open);
-      }
-      button.addEventListener('click', function (event) { event.stopPropagation(); toggle(); });
       group.querySelector('.tool-row').addEventListener('click', function (event) {
-        if (!event.target.closest('a')) toggle();
+        if (!event.target.closest('a')) setExpanded(group, !group.classList.contains('is-open'));
       });
     });
+
+    function openProject() {
+      var group = document.getElementById(location.hash.slice(1));
+      if (!group || !group.classList.contains('tool')) return;
+      setExpanded(group, true);
+      group.querySelector('.tool-toggle').focus({preventScroll: true});
+      group.scrollIntoView({block: 'start'});
+    }
+    document.querySelectorAll('.project-link').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (link.hash === location.hash) {
+          event.preventDefault();
+          openProject();
+        }
+      });
+    });
+    window.addEventListener('hashchange', openProject);
+    if (location.hash) window.addEventListener('load', openProject);
 
     // The headline and example share one pause control.
     var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;

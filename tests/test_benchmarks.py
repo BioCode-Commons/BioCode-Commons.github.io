@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import benchmarks as b
 import sync_benchmarks as sync
-from scripts.homepage import load_tools, paired_totals, render_homepage, tested_tools, TOOLS_FILE
+from scripts.homepage import fuzz_results, load_tools, paired_totals, render_homepage, tested_tools, TOOLS_FILE
 
-PLACEHOLDERS = r'\{\{(?:TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|HERO_DEMO)\}\}'
+PLACEHOLDERS = r'\{\{(?:SPOTLIGHTS|TOOL_ROWS|SCALE_TICKS|TOOL_COUNT|COMPARISON_COUNT|STYLES_VERSION|TEST_SCALE|FUZZ_RESULTS|PROOF_RESULTS|HERO_DEMO)\}\}'
 
 class PublishedBenchmarks(unittest.TestCase):
     def setUp(self):
@@ -135,7 +135,7 @@ class PublishedBenchmarks(unittest.TestCase):
         proof = next(t['formal'] for t in data['tools'] if t['name'] == 'NuExpansionHunter')
         self.assertEqual(proof['status'], 'partial')
         rendered = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
-        row = rendered.split('id="detail-nuexpansionhunter"')[1].split('</dl>')[0]
+        row = rendered.split('id="detail-nuexpansionhunter"')[1].split('<tbody class="tool"')[0].split('</section>')[0]
         self.assertIn(proof['source'], row)
         self.assertIn(proof['text'], row)
         with tempfile.TemporaryDirectory() as directory:
@@ -145,6 +145,140 @@ class PublishedBenchmarks(unittest.TestCase):
                     path.write_text(json.dumps(data))
                     with self.assertRaises(ValueError):
                         load_tools(path)
+
+    def test_vision_sits_between_spotlights_and_catalog(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        self.assertIn('href="#vision"', page.split('id="spotlights"')[0].split('class="hero-actions"')[1])
+        self.assertLess(page.index('id="spotlights"'), page.index('id="vision"'))
+        self.assertLess(page.index('id="vision"'), page.index('id="tools"'))
+        vision = page.split('id="vision"')[1].split('</section>')[0]
+        # The workflow is a direction. It must not read as something every tool already uses.
+        self.assertIn('working toward a new workflow', vision)
+        self.assertIn('Illustration of the planned workflow', vision)
+        self.assertLess(page.index('id="verification"'), page.index('id="results"'))
+        self.assertIn('href="#verification"', vision)
+        methods = page.split('id="verification"')[1].split('</section>')[0]
+        self.assertIn('<h3>Large-scale output testing</h3>', methods)
+        self.assertIn('<h3>Fuzz testing</h3>', methods)
+        self.assertIn('<h3>Formal verification</h3>', methods)
+        self.assertNotIn('local preview only', page.lower())
+        self.assertNotIn('data-preview-switcher', page)
+
+    def test_fuzzing_is_separate_from_output_checks_and_proofs(self):
+        template = (ROOT / 'template.html').read_text()
+        page = render_homepage(template, ROOT / 'benchmarks')
+        reports = {'NuBWA': 'bwa/bwa-mem2-ub-and-crashes/README.md', 'NuExpansionHunter': 'expansionhunter/README.md',
+                   'NuMAFFT': 'README.md', 'NuTRF': 'README.md', 'NuVCFtools': 'vcftools/README.md'}
+        for tool in load_tools():
+            row = page.split('id="tool-' + tool['name'].lower() + '"')[1].split('</tbody>')[0]
+            self.assertEqual(row.count('<dt>Fuzz testing</dt>'), 1)
+            self.assertEqual(row.count('class="col-fuzz"'), 1)
+            if tool['name'] in reports:
+                self.assertTrue(tool['fuzzing']['source'].endswith('/' + reports[tool['name']]))
+                self.assertIn(tool['fuzzing']['source'], row)
+                self.assertIn(tool['fuzzing']['amount'], row)
+            else:
+                self.assertIn('No report listed yet', row)
+                self.assertNotIn('audit-report', row)
+
+    def test_bug_card_lists_only_bugs_our_version_handles(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        card = page.split('verify-card-findings')[1].split('</article>')[0]
+        self.assertEqual(re.findall(r'<strong>(\d+)</strong><div><h5>bugs in ([^<]+)</h5>', card),
+                         [('7', 'BWA-MEM2 2.3'), ('4', 'ExpansionHunter 5.0.0')])
+        self.assertIn('<strong>46.1M</strong><span>generated cases</span>', card)
+
+    def test_fuzz_case_total_excludes_corpus_and_component_runs(self):
+        tools = load_tools()
+        reports = {t['name']: t['fuzzing'] for t in tools if 'fuzzing' in t}
+        self.assertEqual(reports['NuExpansionHunter']['case_kind'], 'generated')
+        self.assertEqual(reports['NuBWA']['case_kind'], 'corpus')
+        self.assertIn('separate corpus of 4,529 cases', fuzz_results(tools))
+        # A small corpus can disappear in rounding. Vary it enough to expose a mixed total.
+        with patch.dict(reports['NuBWA'], {'cases': 2000000}):
+            card = fuzz_results(tools)
+            self.assertIn('<strong>46.1M</strong><span>generated cases</span>', card)
+            self.assertIn('separate corpus of 2,000,000 cases', card)
+            self.assertIn('<strong>2</strong><span>tools with matched outputs</span>', card)
+
+    def test_krinon_distinguishes_timing_and_comparison_builds(self):
+        tool = next(t for t in load_tools() if t['name'] == 'Krinon')
+        self.assertIn('8c9aad5', tool['performance_note'])
+        for revision in ('2b01033', 'bfee8a8'):
+            self.assertIn(revision, tool['output_check']['text'])
+        self.assertEqual(tool['output_check']['status'], 'near')
+        self.assertIsNone(tool['output_check']['scale'])
+
+    def test_proof_results_need_an_entry_count_and_pinned_source(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        self.assertIn('<strong>7</strong><span>entries with proofs</span>', page.split('id="results"')[1])
+        data = json.loads(TOOLS_FILE.read_text())
+        formal = next(t for t in data['tools'] if t['name'] == 'NuExpansionHunter')['formal']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            results = page.split('id="results"')[1]
+            for field in ('source', 'result_source'):
+                self.assertIn(formal[field], results)
+            for change in ({'proof_entries': 0}, {'proof_entries': True}, {'result': ''},
+                           {'result_source': formal['result_source'].replace('8bee3085544f2d729e386fda6c1463f40aa2be3e', 'main')}):
+                with self.subTest(change=change), patch.dict(formal, change):
+                    path.write_text(json.dumps(data))
+                    with self.assertRaises(ValueError):
+                        load_tools(path)
+
+    def test_summary_audit_cannot_support_a_match(self):
+        data = json.loads(TOOLS_FILE.read_text())
+        tools = {t['name']: t for t in data['tools']}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            for name, change in (('NuMAFFT', {'status': 'matched'}), ('NuBWA', {'status': 'summary'}),
+                                 ('NuBWA', {'status': 'proved'}), ('NuBWA', {'amount': ''}),
+                                 ('NuBWA', {'case_kind': 'unknown'}), ('NuBWA', {'cases': True}),
+                                 ('NuBWA', {'amount': '4,999 cases'}), ('NuVCFtools', {'cases': 1000}),
+                                 ('NuTRF', {'finding': {'count': 1, 'program': 'x', 'text': 'y'}}),
+                                 ('NuBWA', {'finding': 'wrong type'}),
+                                 ('NuBWA', {'finding': {'count': True, 'program': 'x', 'text': 'y'}})):
+                with self.subTest(name=name, change=change), patch.dict(tools[name]['fuzzing'], change):
+                    path.write_text(json.dumps(data))
+                    with self.assertRaises(ValueError):
+                        load_tools(path)
+
+    def test_expansionhunter_match_states_its_mode(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        self.assertIn('In streaming mode, outputs matched', page.split('id="vision"')[0])
+        self.assertIn('matched on', page)
+        self.assertIn('23 whole genomes in streaming mode', page)
+        row = page.split('id="tool-nuexpansionhunter"')[1].split('</tbody>')[0]
+        self.assertIn('<span class="status-amount">streaming mode</span>', row)
+        self.assertIn('It does not say whether seeking mode was tested with CRAM input.', row)
+
+    def test_fuzzing_reports_require_scoped_pinned_evidence(self):
+        data = json.loads(TOOLS_FILE.read_text())
+        tools = {t['name']: t for t in data['tools']}
+        report = tools['NuExpansionHunter']['fuzzing']
+        unpinned = re.sub('[a-f0-9]{40}', 'main', report['source'])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            for change in ({'text': None}, {'source': unpinned}, tools['NuBWA']['fuzzing']):
+                with patch.dict(report, change):
+                    path.write_text(json.dumps(data))
+                    with self.assertRaises(ValueError):
+                        load_tools(path)
+            check = tools['NuVCFtools']['output_check']
+            self.assertEqual(check['status'], 'partial')
+            self.assertIsNone(check['scale'])
+            with patch.dict(check, {'source': report['source']}):
+                path.write_text(json.dumps(data))
+                with self.assertRaises(ValueError):
+                    load_tools(path)
+            with patch.dict(tools['NuSTAR'], {'fuzzing': report}):
+                path.write_text(json.dumps(data))
+                with self.assertRaises(ValueError):
+                    load_tools(path)
+            with patch.dict(report, {'text': '<b>scope</b>'}):
+                path.write_text(json.dumps(data))
+                page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks', path)
+                self.assertIn('&lt;b&gt;scope&lt;/b&gt;', page)
 
     def test_invalid_timing_batches(self):
         batch = dict(label='test', pairs=1, threads=8, repeats=3,
@@ -160,8 +294,8 @@ class PublishedBenchmarks(unittest.TestCase):
     def test_project_scope_and_evidence(self):
         tools = {t['name']: t for t in load_tools()}
         self.assertEqual(set(tools), {'Krinon', 'NuBWA', 'NuExpansionHunter', 'NuMAFFT',
-                                      'NuSTAR', 'NuTRF', 'NuVCFtools', 'RuGATK', 'RuHTSJDK'})
-        for name in ('NuSTAR', 'RuGATK', 'RuHTSJDK'):
+                                      'NuSTAR', 'NuTRF', 'NuVCFtools', 'RuGATK', 'RuHTSJDK', 'RuPicard'})
+        for name in ('NuSTAR', 'RuGATK', 'RuHTSJDK', 'RuPicard'):
             self.assertIsNone(tools[name]['output_check']['scale'])
             self.assertIsNotNone(tools[name]['output_check']['source'])
         with tempfile.TemporaryDirectory() as directory:
@@ -174,6 +308,61 @@ class PublishedBenchmarks(unittest.TestCase):
                 path.write_text(json.dumps({'tools': list(data.values())}))
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     load_tools(path)
+
+    def test_spotlight_links_and_project_evidence(self):
+        page = render_homepage((ROOT / 'template.html').read_text(), ROOT / 'benchmarks')
+        section = page.split('id="spotlights"')[1].split('</section>')[0]
+        targets = re.findall(r'class="project-link" href="#tool-([a-z]+)"', section)
+        self.assertEqual(targets, ['nuexpansionhunter', 'rupicard', 'rugatk'])
+        self.assertIn('10 tools', page)
+        for slug in targets:
+            self.assertEqual(page.count(f'id="tool-{slug}"'), 1)
+            self.assertIn(f'aria-controls="detail-{slug}"', page)
+        for tool in load_tools():
+            slug = tool['name'].lower()
+            detail = page.split(f'id="detail-{slug}"')[1].split('<tbody class="tool"')[0].split('</section>')[0]
+            for label in ('Performance', 'Output comparison', 'Formal verification', tool['reviewed']):
+                self.assertIn(label, detail)
+            if tool.get('migration'):
+                self.assertIn('Rust migration', detail)
+                self.assertIn(tool['output_check']['source'], detail)
+                self.assertIn(tool['migration']['updated'], detail)
+        self.assertIn('488</b> passed file checks', section)
+        self.assertIn('8</b> under review', section)
+        self.assertIn('1</b> unmapped', section)
+        self.assertNotIn('100%', section)
+
+    def test_spotlight_uses_validated_speed_and_separate_output_scope(self):
+        template = (ROOT / 'template.html').read_text()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'NuExpansionHunter.json'
+            for source in (ROOT / 'benchmarks').glob('*.json'):
+                (Path(directory) / source.name).write_bytes(source.read_bytes())
+            self.data['rows'] = [dict(self.data['rows'][0], baseline_seconds=6, candidate_seconds=2)]
+            path.write_text(json.dumps(self.data))
+            card = render_homepage(template, directory).split('id="spotlights"')[1].split('</article>')[0]
+            self.assertIn('<dd>3.0×</dd>', card)
+            self.assertIn('<dd>64</dd>', card)
+            path.write_text(json.dumps(dict(schema_version=1, project='NuExpansionHunter', status='unpublished')))
+            card = render_homepage(template, directory).split('id="spotlights"')[1].split('</article>')[0]
+            self.assertNotIn('median speedup', card)
+            self.assertIn('<dd>64</dd>', card)
+
+    def test_port_status_consistency(self):
+        data = json.loads(TOOLS_FILE.read_text())
+        project = next(t for t in data['tools'] if t['name'] == 'RuPicard')
+        migration = project['migration']
+        files = migration['files']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tools.json'
+            for values, change in ((files, {'passed': True}), (files, {'total': 490}),
+                                   (files, {'under_review': -1}), (files, {'mapped': 493}),
+                                   (migration, {'updated': '2026-14-02'}),
+                                   (migration, {'updated': '2027-01-01'})):
+                with self.subTest(change=change), patch.dict(values, change):
+                    path.write_text(json.dumps(data))
+                    with self.assertRaises(ValueError):
+                        load_tools(path)
 
     def test_registry_rules(self):
         tools = load_tools()
